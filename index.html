@@ -4,174 +4,317 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhamad Riziki — Data Analyst | SQL · Dashboard · Automation</title>
-<meta name="description" content="Portofolio Muhamad Riziki: data analyst dengan 7+ tahun pengalaman pelaporan penjualan telekomunikasi, dashboard web, dan automasi data.">
+<meta name="description" content="Muhamad Riziki — 7+ tahun mengolah data penjualan telekomunikasi di Telkomsel Branch Ambon. SQL, dashboard web, dan automasi data.">
+<meta property="og:title" content="Muhamad Riziki — Data Analyst | SQL · Dashboard · Automation">
+<meta property="og:description" content="Mengubah data penjualan menjadi dashboard dan automasi yang dipakai tim setiap hari. Lihat demo dashboard interaktif.">
+<meta property="og:url" content="https://rezaikhy.github.io/">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314b8a6'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Segoe UI,Arial' font-weight='700' text-anchor='middle' fill='%230b1220'%3EMR%3C/text%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
-:root{--brand:#0f766e;--brand2:#134e4a;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;--bg:#f6f8f9}
-body{margin:0;font-family:Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
-a{color:var(--brand)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-nav{position:sticky;top:0;z-index:5;background:#fffe;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:18px;align-items:center;height:52px;font-size:14px}
-nav b{margin-right:auto}nav a{text-decoration:none;color:var(--ink)}nav a:hover{color:var(--brand)}
-.hero{background:linear-gradient(120deg,var(--brand2),var(--brand));color:#fff;padding:56px 0 48px}
-.hero h1{margin:0;font-size:38px}.hero .role{font-size:18px;opacity:.92;margin:6px 0 14px}
-.hero p{max-width:660px;margin:0 0 20px;opacity:.95}
-.cta{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-block;padding:10px 16px;border-radius:9px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid #fff8;color:#fff}
-.btn.p{background:#fff;color:var(--brand2);border-color:#fff}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-26px}
-.stat{background:#fff;border-radius:12px;padding:16px;box-shadow:0 2px 8px #0001;text-align:center}
-.stat b{display:block;font-size:26px;color:var(--brand2)}.stat span{font-size:13px;color:var(--mut)}
-section{padding:40px 0 8px}
-h2{font-size:24px;margin:0 0 18px}h2 small{font-size:14px;font-weight:400;color:var(--mut)}
-.proj{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.pc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column}
-.pc.star{grid-column:1/-1;border:2px solid var(--brand)}
-.pc h3{margin:0 0 4px;font-size:17px}.pc .k{font-size:12px;color:var(--brand);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-.pc p{margin:8px 0;font-size:14px}.pc ul{margin:4px 0 10px;padding-left:18px;font-size:14px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
-.tag{font-size:12px;background:#ecfdf5;color:var(--brand2);border-radius:20px;padding:2px 10px}
-.links{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
-.links a,.links span{font-size:13px;font-weight:600;padding:7px 12px;border-radius:8px;text-decoration:none}
-.links a{background:var(--brand);color:#fff}.links span{background:#f1f5f9;color:var(--mut)}
-.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.sk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
-.sk h3{margin:0 0 8px;font-size:15px}
-.tl{border-left:3px solid var(--brand);padding-left:20px}
-.job{position:relative;margin-bottom:22px}
-.job:before{content:"";position:absolute;left:-28px;top:6px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--brand)}
-.job h3{margin:0;font-size:16px}.job .m{font-size:13px;color:var(--mut)}.job ul{margin:6px 0 0;padding-left:18px;font-size:14px}
-.edu{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.contact{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;text-align:center;margin-bottom:30px}
-footer{text-align:center;font-size:12px;color:var(--mut);padding:0 0 26px}
-@media(max-width:800px){.stats,.skills,.proj,.edu{grid-template-columns:1fr 1fr}.pc.star{grid-column:auto}.hero h1{font-size:30px}nav a.h{display:none}}
-@media(max-width:520px){.stats,.skills,.proj,.edu{grid-template-columns:1fr}}
+:root{--bg:#0b1220;--bg2:#0f1a2e;--card:#121d33;--line:#22304d;--ink:#e6edf7;--mut:#94a3b8;--acc:#2dd4bf;--acc2:#38bdf8;--warm:#fbbf24}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--acc)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+::selection{background:var(--acc);color:var(--bg)}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.s{background:#0b1220d9;backdrop-filter:blur(10px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:62px;font-size:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-style:normal;color:var(--bg);font-size:13px;font-weight:800}
+nav a.l{color:var(--mut);text-decoration:none}nav a.l:hover{color:var(--ink)}
+.nb{padding:8px 14px;border-radius:9px;background:var(--acc);color:var(--bg)!important;font-weight:700;text-decoration:none}
+/* hero */
+.hero{position:relative;padding:130px 0 80px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-30% -10% auto;height:120%;background:radial-gradient(600px 380px at 15% 30%,#14b8a633,transparent 70%),radial-gradient(520px 360px at 85% 20%,#38bdf826,transparent 70%);pointer-events:none}
+.hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.25;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);pointer-events:none}
+.hg{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--mut);background:#121d3399}
+.badge b{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px #22c55e33;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px #22c55e10}}
+h1{font-size:54px;line-height:1.08;margin:18px 0 14px;letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:#c3cfdf;max-width:560px;margin:0 0 26px}
+.role{font-weight:600;color:var(--ink)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:11px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--bg);box-shadow:0 10px 30px -10px #2dd4bf99}
+.btn.g{border:1px solid var(--line);color:var(--ink);background:#121d3399}
+.social{display:flex;gap:18px;margin-top:26px;font-size:14px;color:var(--mut)}.social a{color:var(--mut);text-decoration:none}.social a:hover{color:var(--acc)}
+/* mock dashboard */
+.mock{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 80px -30px #000c,0 0 0 1px #ffffff08 inset;overflow:hidden;transform:perspective(1200px) rotateY(-6deg) rotateX(3deg);transition:transform .5s}
+.mock:hover{transform:none}
+.mbar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mut)}
+.mbar i{width:10px;height:10px;border-radius:50%;background:#334155}.mbar i:nth-child(1){background:#f87171}.mbar i:nth-child(2){background:#fbbf24}.mbar i:nth-child(3){background:#34d399}
+.mbar span{margin-left:10px;background:#0b1220;border-radius:6px;padding:3px 10px;flex:1}
+.mbody{padding:16px;display:grid;gap:12px}
+.mk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mk div{background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:10px}
+.mk small{display:block;font-size:11px;color:var(--mut)}.mk b{font-size:19px}.mk em{font-style:normal;font-size:11px;color:#34d399}
+.mchart{background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:10px}
+.mchart svg{display:block;width:100%;height:120px}
+.draw{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.2s .4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.mbars{display:grid;gap:7px;background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:11px;color:var(--mut)}
+.mbars div{display:grid;grid-template-columns:70px 1fr 40px;align-items:center;gap:8px}
+.mbars s{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--acc),var(--acc2));text-decoration:none;transform-origin:left;animation:grow 1.4s ease both}
+@keyframes grow{from{transform:scaleX(0)}}
+/* sections */
+section{padding:84px 0}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.eyebrow{color:var(--acc);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h2{font-size:36px;line-height:1.15;margin:8px 0 12px;letter-spacing:-.01em}
+.sub{color:var(--mut);max-width:640px;margin:0 0 36px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative;z-index:2;margin-top:-30px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
+.stat b{display:block;font-size:34px;font-weight:800;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:13px;color:var(--mut)}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.val{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;transition:border-color .2s,transform .2s}
+.val:hover{border-color:var(--acc);transform:translateY(-4px)}
+.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:#2dd4bf1a;color:var(--acc);margin-bottom:14px}
+.ico svg{width:24px;height:24px}
+.val h3{margin:0 0 6px;font-size:19px}.val p{margin:0;color:var(--mut);font-size:15px}
+/* projects */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;background:linear-gradient(135deg,#123a3a55,#12233f55);border:1px solid var(--line);border-radius:20px;padding:34px;margin-bottom:22px}
+.feat h3{font-size:26px;margin:6px 0 10px}
+.feat ul{padding-left:0;list-style:none;margin:16px 0}.feat li{padding-left:28px;position:relative;margin:9px 0;color:#c3cfdf}
+.feat li:before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:6px;background:#2dd4bf22;color:var(--acc);font-size:12px;display:grid;place-items:center;font-weight:800}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.tag{font-size:12.5px;border:1px solid var(--line);color:#c3cfdf;border-radius:99px;padding:3px 11px;background:#0b122099}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.pc:hover{border-color:#2dd4bf88;transform:translateY(-4px)}
+.pc .k{font-size:12px;font-weight:700;color:var(--acc2);text-transform:uppercase;letter-spacing:.08em}
+.pc h3{margin:6px 0 8px;font-size:20px}.pc p{margin:0 0 6px;color:var(--mut);font-size:15px}
+.pc .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.soon{font-size:12.5px;color:var(--mut);border:1px dashed var(--line);border-radius:8px;padding:4px 10px}
+.lock{color:var(--warm);border-color:#fbbf2455}
+/* timeline */
+.tl{position:relative;padding-left:34px}
+.tl:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--acc),var(--line))}
+.job{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.job:before{content:"";position:absolute;left:-31px;top:22px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.job.now:before{background:var(--acc);box-shadow:0 0 0 5px #2dd4bf33}
+.job .t{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.job h3{margin:0;font-size:18px}.job .d{font-size:13px;color:var(--mut);white-space:nowrap}
+.job .c{color:var(--acc);font-size:14px;font-weight:600}
+.job ul{margin:8px 0 0;padding-left:18px;color:#c3cfdf;font-size:15px}
+/* skills */
+.sk{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.sg h3{margin:0 0 12px;font-size:17px;display:flex;gap:10px;align-items:center}
+.lv{margin:10px 0}.lv div{display:flex;justify-content:space-between;font-size:14px}.lv small{color:var(--mut)}
+.lv i{display:block;height:6px;border-radius:3px;background:#0b1220;margin-top:5px;overflow:hidden}
+.lv i:after{content:"";display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:3px}
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.ec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.ec h3{margin:0 0 4px;font-size:18px}.ec .d{color:var(--mut);font-size:14px}
+.score{display:flex;gap:14px;margin-top:12px}.score div{background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12px;color:var(--mut)}.score b{display:block;font-size:20px;color:var(--ink)}
+/* contact */
+.contact{background:linear-gradient(135deg,#0f766e,#0369a1);border-radius:24px;padding:48px;text-align:center;position:relative;overflow:hidden}
+.contact h2{margin-top:0}.contact p{color:#e0f2fe;max-width:560px;margin:0 auto 24px}
+.contact .btn.p{background:#fff;color:#0b1220}.contact .btn.g{border-color:#ffffff66;background:#ffffff1a}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:34px 0}
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.draw{stroke-dashoffset:0}html{scroll-behavior:auto}}
+@media(max-width:960px){.hg,.feat{grid-template-columns:1fr}.mock{transform:none}h1{font-size:42px}.stats{grid-template-columns:repeat(2,1fr)}.vals,.sk{grid-template-columns:1fr 1fr}nav a.l{display:none}}
+@media(max-width:600px){h1{font-size:34px}h2{font-size:28px}.vals,.sk,.pgrid,.edu{grid-template-columns:1fr}.hero{padding-top:100px}.feat,.contact{padding:24px}section{padding:60px 0}.mk b{font-size:15px}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Muhamad Riziki</b><a class="h" href="#proyek">Proyek</a><a class="h" href="#skill">Skill</a><a class="h" href="#pengalaman">Pengalaman</a><a href="#kontak">Kontak</a></div></nav>
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top"><i>MR</i>Muhamad Riziki</a>
+  <a class="l" href="#layanan">Keahlian</a><a class="l" href="#proyek">Proyek</a><a class="l" href="#pengalaman">Pengalaman</a><a class="l" href="#skill">Skill</a>
+  <a class="nb" href="#kontak">Hubungi</a>
+</div></nav>
 
-<header class="hero"><div class="wrap">
-  <h1>Muhamad Riziki</h1>
-  <div class="role">Data Analyst · SQL · Dashboard · Automation</div>
-  <p>Sejak 2019 saya mengolah data penjualan dan distribusi telekomunikasi di Telkomsel Branch Ambon:
-     menulis query SQL, menyusun laporan pencapaian revenue, dan membangun dashboard serta tool
-     automasi yang dipakai tim setiap hari.</p>
-  <div class="cta"><a class="btn p" href="demo-dashboard/">Lihat demo dashboard →</a><a class="btn" href="#kontak">Hubungi saya</a></div>
+<header class="hero" id="top"><div class="wrap hg">
+  <div>
+    <span class="badge"><b></b>Terbuka untuk peluang Data / BI Analyst</span>
+    <h1>Mengubah data penjualan menjadi <span>keputusan yang cepat.</span></h1>
+    <p class="lead">Halo, saya <span class="role">Muhamad Riziki</span>. Sejak 2019 saya mengolah data penjualan dan distribusi di
+      <b>Telkomsel Branch Ambon</b> dengan SQL dan Excel, lalu membangun dashboard web dan automasi yang dipakai tim setiap hari.</p>
+    <div class="cta">
+      <a class="btn p" href="demo-dashboard/">Coba demo dashboard →</a>
+      <a class="btn g" href="#proyek">Lihat proyek</a>
+    </div>
+    <div class="social">
+      <a href="https://www.linkedin.com/in/muhamad-riziki-69b399168" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/rezaikhy" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="mailto:riziki12044@gmail.com">Email ↗</a>
+    </div>
+  </div>
+  <div class="mock" aria-hidden="true">
+    <div class="mbar"><i></i><i></i><i></i><span>rezaikhy.github.io/demo-dashboard</span></div>
+    <div class="mbody">
+      <div class="mk"><div><small>Revenue MTD</small><b>Rp 2,33 M</b><em>▲ 4,2%</em></div><div><small>Achievement</small><b>91,1%</b><em style="color:#fbbf24">target berjalan</em></div><div><small>Paying User</small><b>29.991</b><em>160 outlet</em></div></div>
+      <div class="mchart"><svg viewBox="0 0 400 120" preserveAspectRatio="none">
+        <defs><linearGradient id="gA" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".35"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></linearGradient></defs>
+        <path d="M0 80 L40 72 L80 78 L120 55 L160 60 L200 88 L240 70 L280 52 L320 58 L360 34 L400 40 L400 120 L0 120Z" fill="url(#gA)"/>
+        <path d="M0 92 L40 85 L80 95 L120 80 L160 84 L200 100 L240 92 L280 78 L320 86 L360 70 L400 74" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4"/>
+        <path class="draw" d="M0 80 L40 72 L80 78 L120 55 L160 60 L200 88 L240 70 L280 52 L320 58 L360 34 L400 40" fill="none" stroke="#2dd4bf" stroke-width="3"/>
+      </svg></div>
+      <div class="mbars">
+        <div>Area Utara<s style="width:93%"></s>93%</div>
+        <div>Area Selatan<s style="width:92%;animation-delay:.15s"></s>92,9%</div>
+        <div>Area Barat<s style="width:89%;animation-delay:.3s"></s>89,4%</div>
+        <div>Area Timur<s style="width:88%;animation-delay:.45s"></s>88,1%</div>
+      </div>
+    </div>
+  </div>
 </div></header>
 
 <div class="wrap">
-  <div class="stats">
-    <div class="stat"><b>7+ tahun</b><span>data & pelaporan penjualan</span></div>
-    <div class="stat"><b>4</b><span>dashboard web internal aktif</span></div>
-    <div class="stat"><b>4,4 / 5</b><span>nilai hard skill bootcamp Full-Stack</span></div>
-    <div class="stat"><b>3,63</b><span>IPK S1 Teknik Informatika</span></div>
+  <div class="stats rv">
+    <div class="stat"><b data-n="7" data-s="+">7+</b><span>tahun data & pelaporan penjualan</span></div>
+    <div class="stat"><b data-n="4">4</b><span>dashboard web internal aktif</span></div>
+    <div class="stat"><b data-n="4.4" data-d="1">4,4</b><span>/5 hard skill bootcamp Full-Stack</span></div>
+    <div class="stat"><b data-n="3.63" data-d="2">3,63</b><span>IPK S1 Teknik Informatika</span></div>
   </div>
-
-  <section id="proyek">
-    <h2>Proyek <small>— data asli perusahaan tidak dipublikasikan; demo memakai data fiktif</small></h2>
-    <div class="proj">
-      <article class="pc star">
-        <div class="k">Dashboard · Data Engineering</div>
-        <h3>Sales Monitoring Dashboard</h3>
-        <p>Versi demo dari dashboard monitoring yang saya bangun dan rawat untuk tim branch
-           (pencapaian outlet, program poin, kampanye, dan pangsa pasar).</p>
-        <ul>
-          <li>Pipeline Excel → JSON dengan Python/Node.js, diperbarui rutin dari laporan sumber.</li>
-          <li>Login per pengguna; data dienkripsi <b>PBKDF2-SHA256 + AES-GCM</b> sehingga aman di hosting statis (GitHub Pages).</li>
-          <li>KPI, tren harian vs bulan lalu, pencapaian per area, kelas outlet, tabel bisa difilter & diurutkan, export PDF.</li>
-        </ul>
-        <div class="tags"><span class="tag">JavaScript</span><span class="tag">Web Crypto</span><span class="tag">Python</span><span class="tag">Node.js</span><span class="tag">GitHub Pages</span><span class="tag">SVG chart</span></div>
-        <div class="links"><a href="demo-dashboard/">Buka demo (login: demo / demo2026)</a></div>
-      </article>
-
-      <article class="pc">
-        <div class="k">Workflow Automation</div>
-        <h3>Automated Data Distribution System</h3>
-        <p>Mendistribusikan data kampanye dari satu spreadsheet induk ke banyak spreadsheet tujuan
-           sesuai rencana distribusi, menggantikan copy-paste manual.</p>
-        <ul><li>Log riwayat, pelacakan posisi, reset otomatis saat data habis.</li>
-            <li>Tidak berjalan di hari Minggu & libur nasional.</li></ul>
-        <div class="tags"><span class="tag">Google Apps Script</span><span class="tag">Google Sheets</span></div>
-        <div class="links"><span>Repo segera</span></div>
-      </article>
-
-      <article class="pc">
-        <div class="k">Full-Stack · AI Agents</div>
-        <h3>Virtual AI Office</h3>
-        <p>Aplikasi web kantor virtual tempat agen AI mengerjakan tugas bertahap
-           (riset → produksi → posting → analisa) dengan persetujuan pemilik di tiap tahap.</p>
-        <ul><li>Login, audit log, penjadwal tugas rutin, migrasi database, notifikasi.</li>
-            <li>Test otomatis termasuk “penjaga biaya” agar tidak memakai layanan berbayar.</li></ul>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLite</span><span class="tag">unittest</span></div>
-        <div class="links"><span>Repo segera</span></div>
-      </article>
-
-      <article class="pc">
-        <div class="k">Automation</div>
-        <h3>Automasi Input Data ke Google Form</h3>
-        <p>Membaca baris data dari Excel lalu mengisi form secara otomatis, dengan log tiap input,
-           untuk mengurangi pekerjaan input berulang.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">Selenium</span></div>
-        <div class="links"><span>Repo segera</span></div>
-      </article>
-
-      <article class="pc">
-        <div class="k">Reporting (internal)</div>
-        <h3>Laporan Kinerja Rutin</h3>
-        <p>Laporan harian & bulanan untuk manajemen branch: tren revenue harian, FB share & gross add,
-           paying user, program dealer, score card, dan materi presentasi performa.</p>
-        <div class="tags"><span class="tag">SQL</span><span class="tag">Excel</span><span class="tag">PowerPoint</span></div>
-        <div class="links"><span>Rahasia perusahaan — dibahas saat wawancara</span></div>
-      </article>
-    </div>
-  </section>
-
-  <section id="skill">
-    <h2>Skill</h2>
-    <div class="skills">
-      <div class="sk"><h3>Data & Analisis</h3><div class="tags"><span class="tag">SQL</span><span class="tag">Excel (Pivot, Power Query)</span><span class="tag">Python · pandas</span><span class="tag">Data cleaning</span><span class="tag">KPI & pelaporan</span></div></div>
-      <div class="sk"><h3>Web & Visualisasi</h3><div class="tags"><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">Node.js · Express</span><span class="tag">React</span><span class="tag">Flask</span><span class="tag">Dashboard</span></div></div>
-      <div class="sk"><h3>Tools & Lainnya</h3><div class="tags"><span class="tag">Git · GitHub</span><span class="tag">Google Apps Script</span><span class="tag">Selenium</span><span class="tag">AI-assisted development</span><span class="tag">Pajak & keuangan dasar</span></div></div>
-    </div>
-  </section>
-
-  <section id="pengalaman">
-    <h2>Pengalaman</h2>
-    <div class="tl">
-      <div class="job"><h3>Telkomsel Branch Ambon</h3><div class="m">Mei 2019 – sekarang · Pengolahan data & pelaporan</div>
-        <ul><li>Mengolah data database dengan SQL untuk laporan pencapaian revenue per item transaksi dan distribusi.</li>
-            <li>Membangun dashboard web dan tool automasi pendukung pekerjaan tim.</li></ul></div>
-      <div class="job"><h3>Bawaslu Kab. Seram Bagian Timur</h3><div class="m">Jan – Sep 2018 · Staf pengelola keuangan & IT support</div>
-        <ul><li>Pencatatan BKU, PPh/PPN, input ke SAS dan e-Filing, serta audit LPJ.</li></ul></div>
-      <div class="job"><h3>Samsat Kota Ternate</h3><div class="m">Mar – Des 2017 · Admin & IT support</div>
-        <ul><li>Berkas BPKB/STNK/blokir dan dukungan sistem Samsat Online pusat Provinsi Maluku Utara.</li></ul></div>
-      <div class="job"><h3>LPKIA</h3><div class="m">Agu 2012 – Des 2013 · Instruktur komputer</div>
-        <ul><li>Mengajar Ms. Office dan aplikasi perkantoran.</li></ul></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Pendidikan & Pelatihan</h2>
-    <div class="edu">
-      <div class="sk"><h3>Binar Academy — Full-Stack Web (2022)</h3>
-        Bootcamp 6 bulan, lulus. Node.js, Express, SQL/ORM, REST API, React, Redux, Firebase, CI/CD.
-        Nilai akhir hard skill 4,4, soft skill 3,9 (Memuaskan).</div>
-      <div class="sk"><h3>Universitas Muhammadiyah Maluku Utara (2012–2016)</h3>
-        S1 Teknik Informatika, IPK 3,63.</div>
-    </div>
-  </section>
-
-  <section id="kontak">
-    <div class="contact"><h2>Kontak</h2>
-      <p>Terbuka untuk posisi Data Analyst, BI Analyst, atau Reporting & Automation (remote/hybrid).</p>
-      <div class="links" style="justify-content:center">
-        <a href="mailto:riziki12044@gmail.com">riziki12044@gmail.com</a>
-        <a href="https://www.linkedin.com/in/muhamad-riziki-69b399168" target="_blank" rel="noopener">LinkedIn</a>
-      </div></div>
-  </section>
 </div>
-<footer>© 2026 Muhamad Riziki · Dibuat dengan HTML/CSS murni</footer>
+
+<section id="layanan"><div class="wrap">
+  <div class="eyebrow rv">Apa yang saya kerjakan</div>
+  <h2 class="rv">Dari data mentah sampai dashboard yang dipakai tim</h2>
+  <p class="sub rv">Saya menggabungkan pemahaman bisnis penjualan telko dengan kemampuan teknis, jadi laporan tidak berhenti di file Excel.</p>
+  <div class="vals">
+    <div class="val rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+      <h3>Olah & analisis data</h3><p>Query SQL, Excel (Pivot, Power Query), dan Python untuk membersihkan, menggabungkan, dan menghitung KPI penjualan.</p></div>
+    <div class="val rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 15l3-4 3 2 4-6"/></svg></div>
+      <h3>Dashboard & laporan</h3><p>Dashboard web yang bisa dibuka di HP, dengan filter, peringkat outlet, tren harian, dan export PDF untuk manajemen.</p></div>
+    <div class="val rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></svg></div>
+      <h3>Automasi pekerjaan rutin</h3><p>Script dan Google Apps Script yang menggantikan copy-paste manual: distribusi data, input form, dan update dashboard.</p></div>
+  </div>
+</div></section>
+
+<section id="proyek" class="alt"><div class="wrap">
+  <div class="eyebrow rv">Proyek pilihan</div>
+  <h2 class="rv">Bukti kerja, bukan sekadar daftar skill</h2>
+  <p class="sub rv">Data asli perusahaan bersifat rahasia. Demo di bawah memakai data fiktif dengan cara kerja yang sama.</p>
+
+  <article class="feat rv">
+    <div>
+      <div class="eyebrow">⭐ Proyek unggulan · Live demo</div>
+      <h3>Sales Monitoring Dashboard</h3>
+      <p style="color:#c3cfdf;margin:0">Versi demo dari dashboard yang saya bangun dan rawat untuk tim branch: pencapaian outlet, program poin, kampanye, dan pangsa pasar.</p>
+      <ul>
+        <li>Pipeline Excel → JSON dengan Python/Node.js, diperbarui rutin.</li>
+        <li>Login per pengguna; data dienkripsi <b>PBKDF2 + AES-GCM</b>, aman di hosting statis gratis.</li>
+        <li>KPI, tren harian vs bulan lalu, pencapaian per area, filter & export PDF.</li>
+      </ul>
+      <div class="tags"><span class="tag">JavaScript</span><span class="tag">Web Crypto</span><span class="tag">Python</span><span class="tag">Node.js</span><span class="tag">GitHub Pages</span></div>
+      <div class="cta"><a class="btn p" href="demo-dashboard/">Buka demo →</a><span class="soon">login: demo / demo2026</span></div>
+    </div>
+    <div class="mock" aria-hidden="true" style="transform:none">
+      <div class="mbar"><i></i><i></i><i></i><span>🔒 Data terenkripsi · AES-GCM 256</span></div>
+      <div class="mbody">
+        <div class="mk"><div><small>Outlet</small><b>160</b><em>58 capai target</em></div><div><small>Kelas</small><b>4</b><em>Platinum → Bronze</em></div><div><small>Ukuran</small><b>32 KB</b><em>tanpa library</em></div></div>
+        <div class="mbars"><div>PLATINUM<s style="width:25%;background:#9ca3af"></s>16</div><div>GOLD<s style="width:50%;background:#fbbf24"></s>32</div><div>SILVER<s style="width:75%;background:#cbd5e1"></s>48</div><div>BRONZE<s style="width:100%;background:#d97706"></s>64</div></div>
+      </div>
+    </div>
+  </article>
+
+  <div class="pgrid">
+    <article class="pc rv"><div class="k">Workflow Automation</div><h3>Automated Data Distribution</h3>
+      <p>Mendistribusikan data kampanye dari spreadsheet induk ke banyak spreadsheet tujuan sesuai rencana, lengkap dengan log, pelacakan posisi, dan libur nasional.</p>
+      <div class="tags"><span class="tag">Google Apps Script</span><span class="tag">Google Sheets</span></div>
+      <div class="ft"><span class="soon">Repo segera</span></div></article>
+    <article class="pc rv"><div class="k">Full-Stack · AI Agents</div><h3>Virtual AI Office</h3>
+      <p>Kantor virtual tempat agen AI mengerjakan tugas bertahap dengan persetujuan pemilik. Login, audit log, penjadwal, migrasi database, dan test otomatis.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLite</span><span class="tag">unittest</span></div>
+      <div class="ft"><span class="soon">Repo segera</span></div></article>
+    <article class="pc rv"><div class="k">Automation</div><h3>Automasi Input Google Form</h3>
+      <p>Membaca baris data dari Excel lalu mengisi form otomatis dengan log tiap input, mengurangi pekerjaan input berulang.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">Selenium</span></div>
+      <div class="ft"><span class="soon">Repo segera</span></div></article>
+    <article class="pc rv"><div class="k">Reporting · Internal</div><h3>Laporan Kinerja Rutin</h3>
+      <p>Tren revenue harian, FB share & gross add, paying user, program dealer, score card, dan materi presentasi performa branch.</p>
+      <div class="tags"><span class="tag">SQL</span><span class="tag">Excel</span><span class="tag">PowerPoint</span></div>
+      <div class="ft"><span class="soon lock">🔒 Rahasia perusahaan</span></div></article>
+  </div>
+</div></section>
+
+<section id="pengalaman"><div class="wrap">
+  <div class="eyebrow rv">Perjalanan karir</div>
+  <h2 class="rv">Pengalaman</h2>
+  <p class="sub rv">Dari IT support dan keuangan, ke pengolahan data penjualan telekomunikasi.</p>
+  <div class="tl">
+    <div class="job now rv"><div class="t"><h3>Admin Mobile Consumer</h3><span class="d">Sep 2022 – sekarang</span></div><div class="c">Telkomsel · Branch Ambon</div>
+      <ul><li>Mengolah data penjualan, distribusi, dan program outlet untuk laporan kinerja branch.</li>
+          <li>Membangun dan merawat dashboard monitoring web (fundamental, program poin, kampanye, pangsa pasar).</li>
+          <li>Mengotomatiskan alur data Excel → dashboard dan distribusi data kampanye.</li></ul></div>
+    <div class="job rv"><div class="t"><h3>Admin CSO</h3><span class="d">Mei 2019 – Agt 2022</span></div><div class="c">Telkomsel · Branch Ambon · Kontrak</div>
+      <ul><li>Mengolah data database dengan SQL untuk laporan pencapaian revenue per item transaksi dan distribusi.</li>
+          <li>Membuat aplikasi pendukung pekerjaan tim.</li></ul></div>
+    <div class="job rv"><div class="t"><h3>Staff Accounting & IT Support</h3><span class="d">Jan 2018 – Sep 2018</span></div><div class="c">Bawaslu Kab. Seram Bagian Timur · Kontrak</div>
+      <ul><li>Pencatatan BKU, PPh/PPN, input SAS dan e-Filing, audit LPJ, dan pengelolaan database keuangan.</li></ul></div>
+    <div class="job rv"><div class="t"><h3>Admin BPKB & IT Support</h3><span class="d">Mar 2017 – Des 2017</span></div><div class="c">Samsat Kota Ternate · Kontrak</div>
+      <ul><li>Administrasi BPKB/STNK/blokir dan dukungan sistem Samsat Online pusat Provinsi Maluku Utara.</li></ul></div>
+    <div class="job rv"><div class="t"><h3>Instruktur Komputer</h3><span class="d">Agu 2012 – Des 2013</span></div><div class="c">LPKIA</div>
+      <ul><li>Mengajar Ms. Office dan aplikasi perkantoran.</li></ul></div>
+  </div>
+</div></section>
+
+<section id="skill" class="alt"><div class="wrap">
+  <div class="eyebrow rv">Skill & pendidikan</div>
+  <h2 class="rv">Toolkit saya</h2>
+  <div class="sk">
+    <div class="sg rv"><h3>📊 Data & Analisis</h3>
+      <div class="lv"><div>SQL<small>harian</small></div><i style="--w:90%"></i></div>
+      <div class="lv"><div>Excel · Pivot · Power Query<small>harian</small></div><i style="--w:92%"></i></div>
+      <div class="lv"><div>Python · pandas<small>proyek</small></div><i style="--w:65%"></i></div>
+      <div class="lv"><div>KPI & pelaporan penjualan<small>7+ thn</small></div><i style="--w:90%"></i></div></div>
+    <div class="sg rv"><h3>🖥️ Web & Visualisasi</h3>
+      <div class="lv"><div>HTML · CSS · JavaScript<small>produksi</small></div><i style="--w:80%"></i></div>
+      <div class="lv"><div>Node.js · Express<small>bootcamp</small></div><i style="--w:65%"></i></div>
+      <div class="lv"><div>React · Redux<small>bootcamp</small></div><i style="--w:55%"></i></div>
+      <div class="lv"><div>Flask · SQLite<small>proyek</small></div><i style="--w:60%"></i></div></div>
+    <div class="sg rv"><h3>⚙️ Automasi & Tools</h3>
+      <div class="lv"><div>Google Apps Script<small>produksi</small></div><i style="--w:75%"></i></div>
+      <div class="lv"><div>Git · GitHub Pages<small>produksi</small></div><i style="--w:72%"></i></div>
+      <div class="lv"><div>Selenium<small>proyek</small></div><i style="--w:60%"></i></div>
+      <div class="lv"><div>AI-assisted development<small>harian</small></div><i style="--w:80%"></i></div></div>
+  </div>
+  <div class="edu">
+    <div class="ec rv"><div class="eyebrow">Bootcamp · 2022</div><h3>Binar Academy — Full-Stack Web</h3><div class="d">6 bulan · Lulus · Node.js, Express, SQL/ORM, REST API, React, Redux, Firebase, CI/CD</div>
+      <div class="score"><div><b>4,4</b>Hard skill</div><div><b>3,9</b>Soft skill</div><div><b>5,0</b>CI/CD & Firebase</div></div></div>
+    <div class="ec rv"><div class="eyebrow">S1 · 2012–2016</div><h3>Universitas Muhammadiyah Maluku Utara</h3><div class="d">Teknik Informatika</div>
+      <div class="score"><div><b>3,63</b>IPK</div></div></div>
+  </div>
+</div></section>
+
+<section id="kontak"><div class="wrap">
+  <div class="contact rv">
+    <h2>Mari bicara soal data tim Anda</h2>
+    <p>Terbuka untuk posisi Data Analyst, BI Analyst, atau Reporting & Automation — remote, hybrid, atau di Ambon.</p>
+    <div class="cta" style="justify-content:center">
+      <a class="btn p" href="mailto:riziki12044@gmail.com">✉ riziki12044@gmail.com</a>
+      <a class="btn g" style="color:#fff" href="https://www.linkedin.com/in/muhamad-riziki-69b399168" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</div></section>
+
+<footer>© 2026 Muhamad Riziki · Dibuat dengan HTML, CSS & JavaScript murni · <a href="https://github.com/rezaikhy/rezaikhy.github.io">Kode sumber</a></footer>
+
+<script>
+// nav berlatar saat digulir
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('s', scrollY > 20), {passive: true});
+// animasi muncul + hitung angka
+const fmt = (v, d) => v.toLocaleString('id-ID', {minimumFractionDigits: d, maximumFractionDigits: d});
+const count = el => { const n = +el.dataset.n, d = +(el.dataset.d || 0), s = el.dataset.s || '', t0 = performance.now();
+  const step = t => { const p = Math.min((t - t0) / 1200, 1), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(n * e, d) + s; if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step); };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return;
+  e.target.classList.add('in'); if (!reduce) e.target.querySelectorAll('[data-n]').forEach(count); io.unobserve(e.target); }), {threshold: .15});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
 </body>
 </html>
