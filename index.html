@@ -15,6 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b1220">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314b8a6'/%3E%3Ctext x='32' y='42' font-size='28' font-family='Segoe UI,Arial' font-weight='700' text-anchor='middle' fill='%230b1220'%3EMR%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#0b1220;--bg2:#0f1a2e;--card:#121d33;--line:#22304d;--ink:#e6edf7;--mut:#94a3b8;--acc:#2dd4bf;--acc2:#38bdf8;--warm:#fbbf24}
@@ -112,9 +113,9 @@ h2{font-size:36px;line-height:1.15;margin:8px 0 12px;letter-spacing:-.01em}
 .sk{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .sg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
 .sg h3{margin:0 0 12px;font-size:17px;display:flex;gap:10px;align-items:center}
-.lv{margin:10px 0}.lv div{display:flex;justify-content:space-between;font-size:14px}.lv small{color:var(--mut)}
-.lv i{display:block;height:6px;border-radius:3px;background:#0b1220;margin-top:5px;overflow:hidden}
-.lv i:after{content:"";display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:3px}
+.lv{padding:10px 0;border-bottom:1px solid var(--line)}.lv:last-child{border-bottom:0}.lv div{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px}
+.lv small{font-size:12px;font-weight:600;border-radius:99px;padding:2px 10px;white-space:nowrap;background:#2dd4bf1a;color:var(--acc)}
+.lv small.p{background:#38bdf81a;color:var(--acc2)}.lv small.b{background:#94a3b81a;color:var(--mut)}
 .edu{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
 .ec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
 .ec h3{margin:0 0 4px;font-size:18px}.ec .d{color:var(--mut);font-size:14px}
@@ -125,7 +126,7 @@ h2{font-size:36px;line-height:1.15;margin:8px 0 12px;letter-spacing:-.01em}
 .contact .btn.p{background:#fff;color:#0b1220}.contact .btn.g{border-color:#ffffff66;background:#ffffff1a}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:34px 0}
 /* reveal */
-.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.draw{stroke-dashoffset:0}html{scroll-behavior:auto}}
 @media(max-width:960px){.hg,.feat{grid-template-columns:1fr}.mock{transform:none}h1{font-size:42px}.stats{grid-template-columns:repeat(2,1fr)}.vals,.sk{grid-template-columns:1fr 1fr}nav a.l{display:none}}
@@ -136,6 +137,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:34px 0}
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#top"><i>MR</i>Muhamad Riziki</a>
   <a class="l" href="#layanan">Keahlian</a><a class="l" href="#proyek">Proyek</a><a class="l" href="#pengalaman">Pengalaman</a><a class="l" href="#skill">Skill</a>
+  <a class="l" href="cv.pdf" download>CV</a>
   <a class="nb" href="#kontak">Hubungi</a>
 </div></nav>
 
@@ -147,7 +149,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:34px 0}
       <b>Telkomsel Branch Ambon</b> dengan SQL dan Excel, lalu membangun dashboard web dan automasi yang dipakai tim setiap hari.</p>
     <div class="cta">
       <a class="btn p" href="demo-dashboard/">Coba demo dashboard →</a>
-      <a class="btn g" href="#proyek">Lihat proyek</a>
+      <a class="btn g" href="cv.pdf" download>⬇ Unduh CV (PDF)</a>
     </div>
     <div class="social">
       <a href="https://www.linkedin.com/in/muhamad-riziki-69b399168" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -229,15 +231,15 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:34px 0}
     <article class="pc rv"><div class="k">Workflow Automation</div><h3>Automated Data Distribution</h3>
       <p>Mendistribusikan data kampanye dari spreadsheet induk ke banyak spreadsheet tujuan sesuai rencana, lengkap dengan log, pelacakan posisi, dan libur nasional.</p>
       <div class="tags"><span class="tag">Google Apps Script</span><span class="tag">Google Sheets</span></div>
-      <div class="ft"><span class="soon">Repo segera</span></div></article>
+      <div class="ft"><span class="soon">🔒 Kode privat · demo atas permintaan</span></div></article>
     <article class="pc rv"><div class="k">Full-Stack · AI Agents</div><h3>Virtual AI Office</h3>
       <p>Kantor virtual tempat agen AI mengerjakan tugas bertahap dengan persetujuan pemilik. Login, audit log, penjadwal, migrasi database, dan test otomatis.</p>
       <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">SQLite</span><span class="tag">unittest</span></div>
-      <div class="ft"><span class="soon">Repo segera</span></div></article>
+      <div class="ft"><span class="soon">🔒 Kode privat · demo atas permintaan</span></div></article>
     <article class="pc rv"><div class="k">Automation</div><h3>Automasi Input Google Form</h3>
       <p>Membaca baris data dari Excel lalu mengisi form otomatis dengan log tiap input, mengurangi pekerjaan input berulang.</p>
       <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">Selenium</span></div>
-      <div class="ft"><span class="soon">Repo segera</span></div></article>
+      <div class="ft"><span class="soon">🔒 Kode privat · demo atas permintaan</span></div></article>
     <article class="pc rv"><div class="k">Reporting · Internal</div><h3>Laporan Kinerja Rutin</h3>
       <p>Tren revenue harian, FB share & gross add, paying user, program dealer, score card, dan materi presentasi performa branch.</p>
       <div class="tags"><span class="tag">SQL</span><span class="tag">Excel</span><span class="tag">PowerPoint</span></div>
@@ -271,20 +273,20 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:34px 0}
   <h2 class="rv">Toolkit saya</h2>
   <div class="sk">
     <div class="sg rv"><h3>📊 Data & Analisis</h3>
-      <div class="lv"><div>SQL<small>harian</small></div><i style="--w:90%"></i></div>
-      <div class="lv"><div>Excel · Pivot · Power Query<small>harian</small></div><i style="--w:92%"></i></div>
-      <div class="lv"><div>Python · pandas<small>proyek</small></div><i style="--w:65%"></i></div>
-      <div class="lv"><div>KPI & pelaporan penjualan<small>7+ thn</small></div><i style="--w:90%"></i></div></div>
+      <div class="lv"><div>SQL<small>harian</small></div></div>
+      <div class="lv"><div>Excel · Pivot · Power Query<small>harian</small></div></div>
+      <div class="lv"><div>Python · pandas<small class="p">proyek</small></div></div>
+      <div class="lv"><div>KPI & pelaporan penjualan<small>7+ thn</small></div></div></div>
     <div class="sg rv"><h3>🖥️ Web & Visualisasi</h3>
-      <div class="lv"><div>HTML · CSS · JavaScript<small>produksi</small></div><i style="--w:80%"></i></div>
-      <div class="lv"><div>Node.js · Express<small>bootcamp</small></div><i style="--w:65%"></i></div>
-      <div class="lv"><div>React · Redux<small>bootcamp</small></div><i style="--w:55%"></i></div>
-      <div class="lv"><div>Flask · SQLite<small>proyek</small></div><i style="--w:60%"></i></div></div>
+      <div class="lv"><div>HTML · CSS · JavaScript<small>produksi</small></div></div>
+      <div class="lv"><div>Node.js · Express<small class="b">bootcamp</small></div></div>
+      <div class="lv"><div>React · Redux<small class="b">bootcamp</small></div></div>
+      <div class="lv"><div>Flask · SQLite<small class="p">proyek</small></div></div></div>
     <div class="sg rv"><h3>⚙️ Automasi & Tools</h3>
-      <div class="lv"><div>Google Apps Script<small>produksi</small></div><i style="--w:75%"></i></div>
-      <div class="lv"><div>Git · GitHub Pages<small>produksi</small></div><i style="--w:72%"></i></div>
-      <div class="lv"><div>Selenium<small>proyek</small></div><i style="--w:60%"></i></div>
-      <div class="lv"><div>AI-assisted development<small>harian</small></div><i style="--w:80%"></i></div></div>
+      <div class="lv"><div>Google Apps Script<small>produksi</small></div></div>
+      <div class="lv"><div>Git · GitHub Pages<small>produksi</small></div></div>
+      <div class="lv"><div>Selenium<small class="p">proyek</small></div></div>
+      <div class="lv"><div>AI-assisted development<small>harian</small></div></div></div>
   </div>
   <div class="edu">
     <div class="ec rv"><div class="eyebrow">Bootcamp · 2022</div><h3>Binar Academy — Full-Stack Web</h3><div class="d">6 bulan · Lulus · Node.js, Express, SQL/ORM, REST API, React, Redux, Firebase, CI/CD</div>
@@ -301,6 +303,7 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:34px 0}
     <div class="cta" style="justify-content:center">
       <a class="btn p" href="mailto:riziki12044@gmail.com">✉ riziki12044@gmail.com</a>
       <a class="btn g" style="color:#fff" href="https://www.linkedin.com/in/muhamad-riziki-69b399168" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn g" style="color:#fff" href="cv.pdf" download>⬇ CV PDF</a>
     </div>
   </div>
 </div></section>
