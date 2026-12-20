@@ -10,6 +10,10 @@ const hemi = new T3.HemisphereLight('#ffffff', '#555544', 1.5), sun = new T3.Dir
 sun.castShadow = true; sun.shadow.mapSize.set(1536, 1536); sun.shadow.bias = -.0012; sun.shadow.normalBias = .6;
 scene.add(hemi, sun, sun.target);
 sun.shadow.autoUpdate = false; let tick = 0;
+/* kamera orang ketiga; kabut selalu terpasang (jauh sekali di tampilan atas) supaya material tidak dibangun ulang */
+const persp = new T3.PerspectiveCamera(60, 1, 2, 1100), v3 = new T3.Vector3(), sinar3 = new T3.Raycaster(), langit = new T3.Color();
+scene.fog = new T3.Fog('#000', 5000, 6000);
+let aktif = camera, tiga = false, arah = -.8, jd = 62, jt = 34, bgZona = null;
 let vw = 1, vh = 1, k = 4, cx = 0, cz = 0, world = null, quality = 2;
 const rand = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0];
 const cols = {}, lin = h => cols[h] ??= new T3.Color(h).toArray();
@@ -74,6 +78,10 @@ const AMBON = {
   huruf(p, w) { B('#6b675a', 118, 4, 12, 0, 0, 0); [...'AMBON'].forEach((h, i) => w.kisi[h].forEach((b, y) => [...b].forEach((v, x) => { if (+v) B(i % 2 ? '#cfcabb' : '#9c3527', 6.2, 5.2, 6, -50 + i * 23 + x * 6, 24 - y * 5, 0) }))) },
   kantor() { const c = '#aaa28c'; B('#8a8778', 222, 3, 78, 0, 0, 0); B(c, 208, 46, 58, 0, 3, -6); B('#6d4035', 216, 5, 66, 0, 49, -6); B('#7d5044', 120, 8, 40, 0, 54, -6); for (let i = 0; i < 13; i++) B('#c9c3ae', 4, 46, 4, -102 + i * 17, 3, 28); for (const y of [9, 30]) jendela(200, 23.6, y, 12, 12); B('#4a3325', 18, 20, 2, 0, 3, 24.4); for (let i = 0; i < 3; i++) B('#2b3a3d', 1.4, 12, 9, 104.4, 28, -24 + i * 18); S(CYL, '#b9b5a3', 1.6, 40, 1.6, 0, 58, 10); B('#a3382a', 15, 4.4, .6, 8, 92, 10); B('#d9d5c8', 15, 4.4, .6, 8, 87.6, 10) },
   gong() { S(CYL, '#85816f', 78, 4, 46, 0, 0, 0); S(CYL, '#97927f', 62, 4, 36, 0, 4, 0); for (const x of [-25, 25]) B('#6b2f27', 5, 50, 5, x, 8, 0); B('#7a3a30', 66, 5, 7, 0, 56, 0); S(CYL, '#b98f35', 42, 3.4, 42, 0, 32, 0, 0, Math.PI / 2); S(CYL, '#8f6c25', 34, 4, 34, 0, 32, 0, 0, Math.PI / 2); S(CYL, '#d0a848', 13, 7, 13, 0, 31, 1, 0, Math.PI / 2) },
+  hanggar() { const c = '#8f9aa0', d = '#6f7a80'; B(c, 190, 34, 78, 0, 0, -2); S(CYL, '#9aa5a9', 78, 190, 66, 0, 34, -2, 0, 0, Math.PI / 2); for (let i = -2; i < 3; i++) S(CYL, d, 80, 4, 68, i * 44, 34, -2, 0, 0, Math.PI / 2); B('#262d31', 116, 34, 2, 0, 0, 37.4); for (let x = -50; x <= 50; x += 20) B('#39444a', 2, 34, 3, x, 0, 37.8); B('#c9a34a', 120, 4, 3, 0, 34, 38) },
+  parkir() { const c = '#d6d8d3'; S(CYL, c, 18, 134, 18, -6, 16, 0, 0, 0, Math.PI / 2); S(ICO, c, 30, 18, 18, 61, 25, 0); S(CONE, c, 18, 30, 18, -88, 25, 0, 0, 0, Math.PI / 2); B('#3f6f9f', 128, 3, 18.6, -6, 23, 0); S(ICO, '#1f2b31', 14, 8, 14, 64, 30, 0); for (const z of [1, -1]) { B(c, 34, 3, 56, -4, 19, z * 30); S(CYL, '#9aa0a2', 10, 20, 10, 8, 14, z * 22, 0, 0, Math.PI / 2); B(c, 16, 2, 24, -74, 26, z * 12); B('#23292b', 4, 14, 4, -10, 2, z * 10); S(CYL, '#191a19', 9, 5, 9, -10, 4, z * 13, Math.PI / 2) } B('#b9382b', 22, 30, 3, -78, 30, 0, 0, 0, -.3); for (let i = 0; i < 11; i++) B('#22303a', 5, 4, 18.4, -52 + i * 9, 29, 0); B('#23292b', 3, 14, 3, 48, 4, 0) },
+  terminal() { const c = '#c9c3ae'; B('#8a8778', 352, 3, 80, 0, 0, 0); B(c, 340, 40, 62, 0, 3, -4); B('#6d4035', 352, 6, 72, 0, 43, -4); B('#7d5044', 250, 8, 46, 0, 49, -4); for (let i = 0; i < 18; i++) B('#5f8796', 13, 26, 2, -154 + i * 18, 8, 28); for (let i = 0; i < 19; i++) B('#b9b39e', 3, 40, 4, -163 + i * 18, 3, 29); B('#4a3325', 30, 24, 3, 0, 3, 29); B('#2b3236', 112, 10, 3, 0, 44, 33) },
+  atc() { const c = '#c2bdae'; S(CYL, '#8a8778', 56, 4, 44, 0, 0, 0); S(CYL, c, 20, 96, 20, 0, 4, 0); for (const y of [34, 68]) S(CYL, '#a3382a', 21, 6, 21, 0, y, 0); S(CYL, '#59636a', 34, 5, 34, 0, 100, 0); S(CYL, '#5f8796', 40, 16, 40, 0, 105, 0); S(CYL, '#59636a', 46, 5, 46, 0, 121, 0); S(CYL, '#d9d5c8', 2, 22, 2, 0, 126, 0); S(ICO, '#a3382a', 5, 5, 5, 0, 150, 0) },
   kios(p) { const c = { '#b5452f': '#8d3f2e', '#3f7f8f': '#41707a', '#c9972f': '#a07c2e', '#6d7d4b': '#5f6f43', '#5b5f78': '#50546b' }[p.a[0]]; for (const x of [-20, 20]) for (const z of [-11, 11]) B('#4a3b2d', 1.6, z > 0 ? 20 : 25, 1.6, x, 0, z); for (let i = 0; i < 6; i++) B(i % 2 ? '#a9a491' : c, 7.6, 1, 29, -19 + i * 7.6, 22, 0, 0, .18); B('#6f5238', 38, 8, 11, 0, 0, 5); for (let i = 0; i < 7; i++) S(ICO, pick(['#a3382a', '#b8772a', '#6a8a3a', '#b98f35']), 5, 4, 5, -15 + i * 5, 8, rand(2, 8)) },
   angkot(p) { const c = { '#3f7f5a': '#3b6650', '#3f6f9f': '#3d5a75', '#c9972f': '#95762f' }[p.a[0]]; for (const [x, z] of [[-10, 6.5], [10, 6.5], [-10, -6.5], [10, -6.5]]) S(CYL, '#191a19', 6.4, 3, 6.4, x, 1.6, z, 0, Math.PI / 2); B(c, 32, 7, 14, 0, 3, 0); B('#b9b5a3', 32.3, 1.2, 14.3, 0, 8, 0); B('#23292b', 29, 5, 14.2, -1, 10, 0); B(c, 30, 2, 14, -1, 15, 0); for (const x of [-15, -5, 5]) B(c, 1.6, 5, 14.5, x, 10, 0); B('#d8cfa6', .8, 2, 3, 16.2, 5, 4.6); B('#d8cfa6', .8, 2, 3, 16.2, 5, -4.6) },
   palem() { const h = rand(34, 44), a = rand(0, TAU), x = Math.cos(a) * 5, z = Math.sin(a) * 5; strut('#5f4c37', 1.7, 0, 0, 0, x * .4, h * .55, z * .4); strut('#6b5740', 1.4, x * .4, h * .5, z * .4, x, h, z); for (let i = 0; i < 7; i++) { const t = a + i / 7 * TAU, c = pick(['#4f6b3a', '#5c7a43', '#456033']), u = Math.cos(t), w = Math.sin(t); strut(c, 1.9, x, h, z, x + u * 10, h + 3, z + w * 10); strut(c, 1.5, x + u * 9, h + 3, z + w * 9, x + u * 18, h - 5, z + w * 18) } S(ICO, '#6b5031', 5, 4, 5, x, h - 4, z) }
@@ -102,7 +110,8 @@ function groundTex(z, hg, off) {
   const patch = (cs, n, r, x0 = 0, y0 = 0, w = MW, h = hg, a = .35) => { g.save(); g.beginPath(); g.rect(x0, y0, w, h); g.clip(); g.globalAlpha = a; for (let i = 0; i < n; i++) { const x = rand(x0, x0 + w), y = rand(y0, y0 + h), q = rand(r * .4, r), m = 5 + Math.random() * 3 | 0; g.fillStyle = pick(cs); g.beginPath(); for (let j = 0; j < m; j++) { const t = j / m * TAU, u = q * rand(.6, 1.1); g.lineTo(x + Math.cos(t) * u, y + Math.sin(t) * u) } g.fill() } g.restore() };
   const crack = (n, col) => { g.strokeStyle = col; g.lineWidth = .7; for (let i = 0; i < n; i++) { let x = rand(0, MW), y = rand(0, hg); g.beginPath(); g.moveTo(x, y); for (let j = 0; j < 6; j++) g.lineTo(x += rand(-9, 9), y += rand(2, 10)); g.stroke() } };
   const slabs = (x, y, w, h, q, cs, line) => { for (let b = y; b < y + h; b += q) for (let a = x; a < x + w; a += q) { R(pick(cs), a, b, Math.min(q, x + w - a), Math.min(q, y + h - b)); g.strokeStyle = line; g.lineWidth = .8; g.strokeRect(a, b, q, q) } };
-  if (z == 0) { const D = world.denah;
+  if (z == 4) { g.imageSmoothingEnabled = false; g.drawImage(world.ground, 0, 0) }
+  else if (z == 0) { const D = world.denah;
     R('#45463f', 0, 0, MW, hg); patch(['#3d3e38', '#4c4d45', '#41433d'], 260, 46); crack(70, '#33342f');
     const worn = (x, y, w, h) => { R('#b5b19f', x, y, w, h); for (let i = 0; i < 5; i++) R('#45463f', x + rand(0, w), y + rand(0, h), rand(1, 4), rand(1, 4)) };
     for (const x of D.jx) for (let y = D.laut + 6; y < MH; y += 30) if (!D.jy.some(q => y > q * 16 - 26 && y < q * 16 + 74)) worn((x + 2) * 16 - 1.5, y, 3, 15);
@@ -152,9 +161,9 @@ function build(w) {
   if (group) { scene.remove(group); group.traverse(o => { o.geometry?.dispose(); o.material?.map?.dispose(); o.material?.dispose() }) }
   LAMPU.count = 0; for (const l of w.lights) if (l[3] == 'lampu' && LAMPU.count < 90) LAMPU.setMatrixAt(LAMPU.count++, m1.compose(v1.set(l[0] + 6, 45, l[1]), q1.identity(), v2.set(23, 45, 23))); LAMPU.instanceMatrix.needsUpdate = true;
   world = w; MW = w.MW; MH = w.MH; group = new T3.Group(); petak = {}; at(0, 0); decN = 0; dec.count = 0;
-  const z = w.z, hg = z == 1 ? 592 : MH, off = z ? 0 : w.denah.laut, L = [['#dfe6e0', '#5a5a48', 2, '#ffe9c8', 2.7], ['#e4ecec', '#66665a', 1.9, '#fff2dc', 2.5], ['#a3b6cf', '#3f4c44', 2.4, '#b6c9ea', 2.1], ['#f2dfbd', '#75644a', 1.6, '#ffd9a0', 2.8]][z];
+  const z = w.z, hg = z == 1 ? 592 : MH, off = z ? 0 : w.denah.laut, L = [['#dfe6e0', '#5a5a48', 2, '#ffe9c8', 2.7], ['#e4ecec', '#66665a', 1.9, '#fff2dc', 2.5], ['#a3b6cf', '#3f4c44', 2.4, '#b6c9ea', 2.1], ['#f2dfbd', '#75644a', 1.6, '#ffd9a0', 2.8], ['#e2eaea', '#5c6248', 2, '#fff0d2', 2.6]][z];
   hemi.color.set(L[0]); hemi.groundColor.set(L[1]); hemi.intensity = L[2]; sun.color.set(L[3]); sun.intensity = L[4];
-  const out = ['#55624a', '#6c6b63', '#445139', '#a8946c'][z]; scene.background = new T3.Color(z < 2 ? '#38545c' : out);
+  const out = ['#55624a', '#6c6b63', '#445139', '#a8946c', '#55624a'][z]; scene.background = bgZona = new T3.Color(z < 2 ? '#38545c' : out);
   plane(MW, hg - off, MW / 2, 0, (hg + off) / 2, new T3.MeshLambertMaterial({ map: groundTex(z, hg, off) }));
   const lam = c => new T3.MeshLambertMaterial({ color: c }); if (z) plane(2600, hg + 900, MW / 2, -.6, hg / 2 - 450, lam(out)); else plane(4200, MH - off, MW / 2, -.6, (MH + off) / 2, lam(out)); if (z != 1) plane(2600, 900, MW / 2, -.6, MH + 450, lam(out));
   if (z == 0) { const D = w.denah, lt = D.laut;
@@ -185,7 +194,9 @@ function build(w) {
 }
 
 /* ---------- tokoh: semua bagian tubuh memakai 4 mesh instanced ---------- */
-const MAX = 2200, KIND = { limb: flat(new T3.CylinderGeometry(1, .74, 1, 6).translate(0, -.5, 0)), trunk: flat(new T3.CylinderGeometry(1, .8, 1, 8)), ball: flat(new T3.IcosahedronGeometry(1, 1)), cube: flat(new T3.BoxGeometry(1, 1, 1)) }, IN = {};
+/* kubus bersudut tumpul supaya badan, kendaraan, dan senjata tidak terlihat kotak-kotak */
+const tumpul = (r = .14) => { const g = new T3.BoxGeometry(1, 1, 1, 3, 3, 3), p = g.attributes.position, n = g.attributes.normal, a = new T3.Vector3(), c = new T3.Vector3(), q = .5 - r; for (let i = 0; i < p.count; i++) { a.fromBufferAttribute(p, i); c.set(Math.max(-q, Math.min(q, a.x)), Math.max(-q, Math.min(q, a.y)), Math.max(-q, Math.min(q, a.z))); a.sub(c).normalize(); n.setXYZ(i, a.x, a.y, a.z); c.addScaledVector(a, r); p.setXYZ(i, c.x, c.y, c.z) } return g };
+const MAX = 2600, KIND = { limb: new T3.CylinderGeometry(1, .74, 1, 10).translate(0, -.5, 0), trunk: new T3.CylinderGeometry(1, .84, 1, 14), ball: new T3.SphereGeometry(1, 12, 9), cube: tumpul() }, IN = {};
 for (const n in KIND) {
   const m = new T3.InstancedMesh(KIND[n], new T3.MeshLambertMaterial(), MAX); m.instanceColor = new T3.InstancedBufferAttribute(new Float32Array(MAX * 3), 3); m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; m.renderOrder = 2;
   /* siluet tokoh yang tertutup gedung: lolos hanya bila ada benda di depannya */
@@ -239,18 +250,21 @@ function G(col, x, y, z, sx, sy, sz, ry = 0) { if (gn >= 900) return; glow.setMa
 function human(M, o, ph, amp) {
   const c = (o.kn || 0) * (1 - Math.min(1, amp * 1.6)), pr = o.pr || 0, dn = 3.1 * c; amp *= 1 - pr * .45;
   const bob = Math.abs(Math.cos(ph)) * amp * .7, w = o.w || 1, B0 = J(M, 0, bob, 0), H = new T3.Matrix4().copy(B0);
-  for (const s of [1, -1]) { const a = Math.sin(ph) * s * amp, t = J(H, 0, 8.3 - dn, 1.45 * w * s, pr * .22 * -s, 0, a + (s > 0 ? 1.35 : -.1) * c); A('limb', t, o.pant, 0, .3, 0, 1.45 * w, 4.6, 1.4 * w); const kn = J(t, 0, -4.1, 0, 0, 0, -Math.max(0, -Math.cos(ph) * s) * amp * 1.5 - amp * .15 - (s > 0 ? 1.35 : 1.45) * c); A('limb', kn, o.shin || o.pant, 0, .2, 0, 1.1 * w, 4, 1.05 * w); A('cube', kn, o.boot || '#26231f', .6, -3.9, 0, 3.2, 1.1, 1.7) }
+  for (const s of [1, -1]) { const a = Math.sin(ph) * s * amp, t = J(H, 0, 8.3 - dn, 1.45 * w * s, pr * .22 * -s, 0, a + (s > 0 ? 1.35 : -.1) * c); A('limb', t, o.pant, 0, .3, 0, 1.45 * w, 4.6, 1.4 * w); const kn = J(t, 0, -4.1, 0, 0, 0, -Math.max(0, -Math.cos(ph) * s) * amp * 1.5 - amp * .15 - (s > 0 ? 1.35 : 1.45) * c); A('limb', kn, o.shin || o.pant, 0, .2, 0, 1.1 * w, 4, 1.05 * w); A('cube', kn, o.boot || '#26231f', .7, -3.9, 0, 3.3, 1.35, 1.8); A('ball', t, o.pant, 0, .1, 0, 1.35 * w, 1.2, 1.3 * w); if (o.vest) { A('ball', kn, '#2b2c24', .75 * w, -.1, 0, .75, .95, .95); A('trunk', kn, o.boot || '#26231f', 0, -3.2, 0, 1.12 * w, 1.1, 1.08 * w) } }
   const pegang = o.arms == 'gun', ai = o.ai || 0, rc = o.rc || 0, g = pegang && o.gun ? PEGANG[o.gun.jenis] : null, sr = pegang ? (g && g.gaya ? .25 : .5) * Math.max(ai, .35) * (1 - pr) : 0, cond = (o.lean || 0) + .16 * c + amp * .22 * (1 - pr) * (o.gun ? 1 : 0) + ai * .1 * (1 - pr) - rc * .07 * (1 - pr) - pr * .12;
   const Lr = new T3.Matrix4().makeRotationFromEuler(e1.set(0, -sr, -cond)).setPosition(pr * -rc * .25, 8 - dn - pr * rc * .4, 0), L = new T3.Matrix4().multiplyMatrices(H, Lr);
   A('trunk', L, o.pant, 0, .3, 0, 1.75 * w, 1.6, 2.5 * w); A('trunk', L, o.coat, 0, 3.4, 0, 1.95 * w, 5.8, 3 * w);
   if (o.vest) { A('cube', L, o.vest, .1, 3.6, 0, 4.1 * w, 4.2, 5 * w); for (const z of [-1.5, 0, 1.5]) A('cube', L, o.pouch || o.vest, 2.2 * w, 2.5, z, .9, 1.5, 1.2) }
+  if (o.arms == 'grab') { A('cube', L, o.skin, 1.75 * w, 2.3, .9 * w, .55, 1.9, 1.5); A('cube', L, '#6e1d17', 1.85 * w, 4.4, -1.1 * w, .4, 1.3, 1.1); A('cube', L, '#6e1d17', -1.8 * w, 3.1, .7 * w, .45, 2, .7) }
   if (o.pack) A('cube', L, o.pack, -2.7 * w, 3.9, 0, 2.2, 4.8, 4); if (o.tank) for (const z of [-1.1, 1.1]) A('trunk', L, o.tank, -2.9, 4, z, 1.1, 5.6, 1.1);
   if (o.cross) { A('cube', L, '#b9382b', -3.9, 4, 0, .3, 3, 1); A('cube', L, '#b9382b', -3.9, 4, 0, .3, 1, 3) }
-  A('limb', L, o.skin, 0, 7.4, 0, .8, 1.5, .8); const hd = J(L, .25 + (o.hx || 0) + ai * .35, 8.5 - ai * .25, ai * .25, pegang ? ai * .22 * (1 - pr) : 0, (o.look || 0) + sr, (o.tilt || 0) + pr * 1.15 + (pegang ? cond * .7 * (1 - pr) - rc * .03 : 0));
-  A('ball', hd, o.skin, 0, 0, 0, 1.55, 1.85, 1.45);
+  A('limb', L, o.skin, 0, 7.4, 0, .8, 1.5, .8); A('trunk', L, o.coat, 0, 6.35, 0, 1.25 * w, .9, 1.6 * w); for (const z of [1, -1]) A('ball', L, o.coat, 0, 5.8, 2.6 * w * z, 1.25 * w, 1.05, 1.2 * w);
+  A('trunk', L, o.belt || '#2a2620', 0, .9, 0, 1.85 * w, .7, 2.6 * w); if (o.vest) { A('cube', L, o.pouch || o.vest, .2, .9, 2.55 * w, 1.6, 1.3, .9); A('cube', L, o.pouch || o.vest, .2, .9, -2.55 * w, 1.6, 1.3, .9); for (const z of [1.5, -1.5]) A('cube', L, o.vest, .1, 5.7, z * w, 3.9 * w, .8, 1.1) } const hd = J(L, .25 + (o.hx || 0) + ai * .35, 8.5 - ai * .25, ai * .25, pegang ? ai * .22 * (1 - pr) : 0, (o.look || 0) + sr, (o.tilt || 0) + pr * 1.15 + (pegang ? cond * .7 * (1 - pr) - rc * .03 : 0));
+  A('ball', hd, o.skin, 0, 0, 0, 1.55, 1.85, 1.45); A('cube', hd, o.skin, 1.45, -.25, 0, .55, .7, .45); for (const z of [1.42, -1.42]) A('ball', hd, o.skin, -.1, -.05, z, .36, .52, .24);
+  if (!o.mask) { for (const z of [.55, -.55]) A('cube', hd, o.eye || '#2a2320', 1.4, .22, z, .3, o.eye ? .36 : .24, .42); if (o.arms == 'grab') A('cube', hd, '#3b1512', 1.32, -.95, 0, .4, .42, .85); else A('cube', hd, '#7d5a46', 1.4, -.85, 0, .24, .16, .75) }
   if (o.beret) { A('ball', hd, o.beret, -.15, 1.2, .25, 1.95, .8, 1.95); A('cube', L, o.beret, .1, 7, 0, 3.2, 1.1, 3.4) }
   else if (o.helm) { A('ball', hd, o.helm, -.1, .65, 0, 1.95, 1.55, 1.9); A('cube', hd, o.helm, 1.2, .75, 0, 1.6, .35, 2.8); if (o.mask) { A('cube', hd, '#1d2322', 1.2, -.1, 0, .9, 1.1, 2.1); A('trunk', hd, '#3a3d39', 1.6, -1, 0, .55, .9, .55) } }
-  else { A('ball', hd, o.hair, -.35, .6, 0, 1.6, 1.5, 1.6); if (o.eye) for (const z of [.55, -.55]) A('cube', hd, o.eye, 1.4, .1, z, .35, .4, .45) }
+  else { A('ball', hd, o.hair, -.35, .6, 0, 1.6, 1.5, 1.6) }
   if (!pegang) { for (const s of [1, -1]) { let az, ay = 0, el; if (o.arms == 'grab') { az = 1.35 + Math.sin(ph * .5 + s) * .22 + (o.swing || 0); el = .15; ay = .1 * s } else { az = -Math.sin(ph) * s * amp * .9; el = .35 + amp * .4 }
     const sh = J(L, 0, 6, 2.9 * w * s, 0, ay, az); A('limb', sh, o.coat, 0, .4, 0, 1.12 * w, 3.5, 1.08 * w); const e = J(sh, 0, -2.9, 0, 0, 0, el); A('limb', e, o.sleeve || o.coat, 0, .2, 0, .9 * w, 2.9, .85 * w); A('ball', e, o.glove || o.skin, 0, -3, 0, .75 * w, .8 * w, .75 * w) } return }
   const bR = V3(0, 6, 2.8 * w).applyMatrix4(Lr), bL = V3(0, 6, -2.8 * w).applyMatrix4(Lr), kR = V3(pr, pr - 1, .75), kL = V3(pr, pr - 1, -.45); let tR, tL;
@@ -424,7 +438,7 @@ function frame(s, dt) { KIPAS.count = 0;
   const besi = u => MOTOR[u.k] || u.k == 'panser' || u.k == 'turet'; for (const u of s.U) if (!besi(u)) { tebal(u); unit(u, dt) } garis = 0; for (const c of s.C) { flash = c.fl > 0 ? .35 : 0; team = lin('#86b0c4'); const a = heading(c); human(root(c.x, 0, c.y, a), c.st ? CIV[c.v] : { ...CIV[c.v], kn: 1, lean: .25 }, (c.an || 0) * 1.5, c.am * .7) }
   if (s.lost) { flash = 0; team = lin('#86b0c4'); human(root(s.lost.x, 0, s.lost.y, .8), { ...LOOK[s.lost.k], gun: GUN[GW[s.lost.k]], arms: 'gun', kn: 0, pr: 0, rl: 0, rc: 0, ai: 0 }, 0, 0) }
   for (const z of s.Z) if (near(z)) zombie(z); else { z.x3 = z.x; z.y3 = z.y }
-  for (const n in IN) IN[n].x.count = IN[n].n; /* kendaraan, mayat, dan benda tidak diberi siluet */
+  for (const n in IN) IN[n].x.count = tiga ? 0 : IN[n].n; /* kendaraan, mayat, dan benda tidak diberi siluet */
   for (const u of s.U) if (besi(u)) { tebal(u); unit(u, dt) } garis = 0;
   flash = 0; for (const z of s.corps) if (near(z)) { z.ft = Math.min(1, (z.ft || 0) + dt * 2.6); zombie(z, z.ft * z.ft) }
   flash = 0;
@@ -458,18 +472,24 @@ function frame(s, dt) { KIPAS.count = 0;
   kilat.intensity = kuat * 55;
   kab.count = kn; span(kab.instanceMatrix, kn * 16); span(kab.instanceColor, kn * 3); kab.instanceMatrix.needsUpdate = kab.instanceColor.needsUpdate = true;
   glow.count = gn; span(glow.instanceMatrix, gn * 16); span(glow.instanceColor, gn * 3); glow.instanceMatrix.needsUpdate = glow.instanceColor.needsUpdate = true;
-  sun.target.position.set(Math.round(cx / 4) * 4, 0, Math.round(cz / 4) * 4); sun.position.copy(sun.target.position).add(v1.set(...(s.hari ? s.hari.arah : [-210, 250, -60])));
+  sun.target.position.set(Math.round((cx + (tiga ? Math.cos(arah) * 140 : 0)) / 4) * 4, 0, Math.round((cz + (tiga ? Math.sin(arah) * 140 : 0)) / 4) * 4); sun.position.copy(sun.target.position).add(v1.set(...(s.hari ? s.hari.arah : [-210, 250, -60])));
   if (s.hari) { const h = s.hari; sun.color.set(h.wm); sun.intensity = 2.6 * h.mt; hemi.color.set(h.wl); hemi.intensity = 2 * h.lg }
   sun.shadow.needsUpdate = !(tick++ & 1); /* bayangan cukup diperbarui tiap dua bingkai */
-  ren.render(scene, camera)
+  if (tiga && s.hari) { langit.set(s.hari.wl).multiplyScalar(Math.max(.12, 1 - (s.gelap || 0) * 1.7)); scene.background = langit; scene.fog.color.copy(langit); scene.fog.near = 240; scene.fog.far = 700 } else { scene.background = bgZona; scene.fog.near = 5000; scene.fog.far = 6000 }
+  ren.render(scene, aktif)
 }
 /* ---------- kamera dan konversi titik ---------- */
-function place(x, z) { cx = x; cz = z; camera.left = -vw / 2 / k; camera.right = vw / 2 / k; camera.top = vh / 2 / k; camera.bottom = -vh / 2 / k; camera.position.set(x + CE * Q * 700, SE * 700, z + CE * Q * 700); camera.lookAt(x, 0, z); camera.updateProjectionMatrix() }
-const proj = (x, z, h = 0) => { const a = x - cx, b = z - cz; return [vw / 2 + (a - b) * Q * k, vh / 2 + ((a + b) * Q * SE - h * CE) * k] };
-const unproj = (X, Y) => { const u = (X - vw / 2) / k, v = (Y - vh / 2) / k / SE; return [cx + (u + v) * Q, cz + (v - u) * Q] };
+function place(x, z) { cx = x; cz = z; if (tiga) {
+  /* mundur di belakang komandan; kalau tertutup gedung, mendekat dan naik */
+  const c = Math.cos(arah), s = Math.sin(arah); let d = 66 / zm, h = 45 / zm; for (let t = 10; t <= d; t += 6) if (world && world.solid(x - c * t, z - s * t) == 2) { const n = Math.max(20, t - 8); h += (d - n) * .9; d = n; break }
+  for (let t = 14; t <= d; t += 8) if (world && world.solid(x - c * t, z - s * t) == 1) { h = Math.max(h, 66 / zm); break }
+  jd += (d - jd) * .2; jt += (h - jt) * .12; persp.position.set(x - c * jd, jt, z - s * jd); persp.lookAt(x + c * 40, 11, z + s * 40); persp.updateMatrixWorld(); return }
+  camera.left = -vw / 2 / k; camera.right = vw / 2 / k; camera.top = vh / 2 / k; camera.bottom = -vh / 2 / k; camera.position.set(x + CE * Q * 700, SE * 700, z + CE * Q * 700); camera.lookAt(x, 0, z); camera.updateProjectionMatrix() }
+const proj = (x, z, h = 0) => { if (tiga) { v3.set(x, h, z).applyMatrix4(persp.matrixWorldInverse); if (v3.z > -3) return [vw / 2 + v3.x * 200, vh + 5000]; v3.applyMatrix4(persp.projectionMatrix); return [(v3.x + 1) / 2 * vw, (1 - v3.y) / 2 * vh] } const a = x - cx, b = z - cz; return [vw / 2 + (a - b) * Q * k, vh / 2 + ((a + b) * Q * SE - h * CE) * k] };
+const unproj = (X, Y) => { if (tiga) { sinar3.setFromCamera({ x: X / vw * 2 - 1, y: 1 - Y / vh * 2 }, persp); const o = sinar3.ray.origin, d = sinar3.ray.direction, t = d.y < -.03 ? -o.y / d.y : 400; return [o.x + d.x * t, o.z + d.z * t] } const u = (X - vw / 2) / k, v = (Y - vh / 2) / k / SE; return [cx + (u + v) * Q, cz + (v - u) * Q] };
 let zm = 1; const zoom = z => { zm = z; skala() };
-function size() { vw = innerWidth; vh = innerHeight; ren.setPixelRatio(quality == 2 ? Math.min(devicePixelRatio || 1, 2) : 1); ren.setSize(vw, vh, false); cv.style.width = vw + 'px'; cv.style.height = vh + 'px'; skala() }
-function skala() { k = Math.max(1.5, Math.min(vw / 150, vh / (vh < 520 ? 150 : 215))) * zm; const r = Math.min(420, Math.hypot(vw / k / 2, vh / k / 2 / SE) + 30), c = sun.shadow.camera; c.left = c.bottom = -r; c.right = c.top = r; c.near = 20; c.far = 800; c.updateProjectionMatrix() }
+function size() { vw = innerWidth; vh = innerHeight; ren.setPixelRatio(quality == 2 ? Math.min(devicePixelRatio || 1, 2) : 1); ren.setSize(vw, vh, false); cv.style.width = vw + 'px'; cv.style.height = vh + 'px'; persp.aspect = vw / vh; persp.updateProjectionMatrix(); skala() }
+function skala() { k = Math.max(1.5, Math.min(vw / 150, vh / (vh < 520 ? 150 : 215))) * zm; const r = tiga ? 260 : Math.min(420, Math.hypot(vw / k / 2, vh / k / 2 / SE) + 30), c = sun.shadow.camera; c.left = c.bottom = -r; c.right = c.top = r; c.near = 20; c.far = 800; c.updateProjectionMatrix() }
 /* turunkan mutu otomatis kalau laptop tidak kuat: resolusi dulu, lalu bayangan */
 let slow = 0; function perf(ms) { if (ms > 250) return; slow = Math.max(0, slow + (ms > 30 ? 1 : -1.5)); if (slow > 70 && quality) { slow = 0; quality--; if (!quality) { sun.castShadow = false } size() } }
 /* foto prajurit untuk tombol dan markas */
@@ -483,5 +503,5 @@ function portrait(kd) {
   scene.background = bg; sun.castShadow = sh; sun.position.copy(sp); sun.target.position.copy(tp); if (group) group.visible = gv; hemi.intensity = hi; sun.intensity = si; hemi.color.setHex(hc); sun.color.setHex(sc);
   const c = document.createElement('canvas'); c.width = W2; c.height = H2; const g = c.getContext('2d'), im = g.createImageData(W2, H2); for (let y = 0; y < H2; y++) for (let x = 0; x < W2; x++) { const i = (y * W2 + x) * 4, o = ((H2 - 1 - y) * W2 + x) * 4; for (let q = 0; q < 3; q++) im.data[i + q] = 255 * Math.pow(b[o + q] / 255, 1 / 2.2); im.data[i + 3] = b[o + 3] } g.putImageData(im, 0, 0); return c.toDataURL()
 }
-return { zoom, build, frame, place, proj, unproj, size, perf, stain, portrait, SE, get k() { return k }, get view() { return [vw / k / 2, vh / k / 2 / SE] }, get info() { return { calls: ren.info.render.calls, tri: ren.info.render.triangles, quality } } }
+return { set3(on) { if (on != tiga) { tiga = on; aktif = on ? persp : camera; jd = 62; jt = 34; skala() } }, putar(d) { arah += d }, get tiga() { return tiga }, get arah() { return arah }, set arah(a) { arah = a }, zoom, build, frame, place, proj, unproj, size, perf, stain, portrait, SE, get k() { return k }, get view() { return [vw / k / 2, vh / k / 2 / SE] }, get info() { return { calls: ren.info.render.calls, tri: ren.info.render.triangles, quality } } }
 };
