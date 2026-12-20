@@ -32,7 +32,7 @@ img.foto{image-rendering:auto}
 .plate{background:var(--olive);border:2px solid #11140b;border-radius:4px;box-shadow:inset 0 2px #66734a,inset 0 -3px #272e1a}
 /* HUD */
 #hud{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
-#hud button{pointer-events:auto}
+#hud button{pointer-events:auto;touch-action:none}
 #top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 #vit{width:min(46vw,230px);padding:6px 8px 8px}
 .bar{height:16px;background:#14170d;border:2px solid #0c0e08;margin-top:4px;position:relative;overflow:hidden}
@@ -44,13 +44,13 @@ img.foto{image-rendering:auto}
 #mis b{display:block;font-size:14px}#mw{display:block;font-weight:700;font-size:14px}
 #boss{width:min(80vw,460px);margin:0 auto auto;padding-top:8px;text-align:center;font-weight:700;text-shadow:0 2px 3px #000}
 #bot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:flex-end}
-#squad,#ord,#act,#grp{display:flex;gap:6px}
-#grp{flex-wrap:wrap}#grp button{min-height:40px;padding:4px 9px;font-size:14px}#grp button small{margin-left:4px;opacity:.75}#grp button[aria-pressed=true]{background:var(--khaki);color:var(--ink)}
+#squad,#ord,#act,#grp,#fmt{display:flex;gap:6px}
+#grp,#fmt{flex-wrap:wrap}#fmt:empty{display:none}#fmt button{min-height:34px;padding:2px 8px;font-size:13px}#fmt button[aria-pressed=true]{background:var(--khaki);color:var(--ink)}#grp button{min-height:40px;padding:4px 9px;font-size:14px}#grp button small{margin-left:4px;opacity:.75}#grp button[aria-pressed=true]{background:var(--khaki);color:var(--ink)}
 #squad em{position:absolute;left:2px;top:2px;min-width:15px;font-size:12px;line-height:15px;font-weight:700;font-style:normal;color:#11140b;border-radius:2px;text-align:center}
 #zoom{position:absolute;right:max(10px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 84px);display:flex;gap:6px}#zoom button{width:40px;min-height:38px;padding:0;font-size:20px}#zoom #bmenu{width:auto;padding:0 10px;font-size:14px}
 /* menu lebih ringkas, dan bisa disembunyikan: tinggal HP, tombol Menu, dan zoom */
 #ord button,#act button{min-height:42px;padding:4px 10px;font-size:15px}#act img{height:20px}#bot button,#zoom button{opacity:.9}
-#hud.ringkas :is(#squad,#grp,#ord,#act,#mis){display:none}#hud.ringkas #zoom{top:max(10px,env(safe-area-inset-top))}#hud.ringkas #bmenu{background:var(--khaki);color:var(--ink)}
+#hud.ringkas :is(#squad,#grp,#fmt,#ord,#act,#mis){display:none}#hud.ringkas #zoom{top:max(10px,env(safe-area-inset-top))}#hud.ringkas #bmenu{background:var(--khaki);color:var(--ink)}
 #squad{flex-wrap:wrap}
 #squad button{width:44px;height:52px;padding:2px;position:relative;overflow:hidden}
 #squad img{margin:0 auto;height:30px;max-width:44px;object-fit:contain}
@@ -119,10 +119,11 @@ dl{display:grid;grid-template-columns:1fr auto;margin:8px 0 0;gap:2px 6px}dd{mar
   <div id="vit" class="plate"><div><span id="lv"></span><span id="amo"></span><span id="coin"></span></div><div class="bar"><i id="hpb"></i><b id="hpt"></b></div><div class="bar xp"><i id="xpb"></i><b id="xpt"></b></div></div>
   <div id="mis"><b id="mn"></b><span id="mt"></span><span id="mw"></span></div>
  </div>
- <div id="zoom"><button data-a="menu" id="bmenu" title="Tombol V">Menu</button><button data-a="perbesar" aria-label="Perbesar" title="Tombol +">+</button><button data-a="perkecil" aria-label="Perkecil" title="Tombol -">−</button></div>
+ <div id="zoom"><button data-a="menu" id="bmenu" title="Tombol V">Menu</button></div>
  <div id="boss" hidden>Titan<div class="bar"><i id="bossb"></i></div></div>
  <div id="bot">
   <div id="squad"></div>
+  <div id="fmt" role="group" aria-label="Formasi grup"></div>
   <div id="grp"></div>
   <div id="ord">
    <button data-a="ikut" title="Tombol 1">Ikut</button><button data-a="tahan" title="Tombol 2">Tahan</button><button data-a="serbu" title="Tombol 3">Serbu</button><button data-a="lindung" title="Tombol 4">Lindung</button><button data-a="tiarap" title="Tombol C">Tiarap</button>
@@ -134,7 +135,7 @@ dl{display:grid;grid-template-columns:1fr auto;margin:8px 0 0;gap:2px 6px}dd{mar
 <div id="rot" hidden><i></i><h2>Putar HP ke layar tidur</h2><p>Medan tempur terlihat lebih luas kalau HP dimiringkan.</p><button class="main" data-a="putar">Putar dan layar penuh</button><button data-a="tegak">Tetap main tegak</button></div>
 <div id="lay"></div>
 <script src="three.min.js"></script>
-<script src="view3d.js?v=5"></script>
+<script src="view3d.js?v=6"></script>
 <script>
 {
 'use strict';
@@ -387,12 +388,12 @@ const rate=u=>B[u.w||u.k].rate*(1+.08*gear('magasin'))*(boost>0?1.8:1);
 const spd=u=>B[u.k].sp*(1+.05*gear('sepatu'))*(boost>0?1.3:1)*(u.st==2?.38:1);
 const diff=()=>1+.27*S.stage;
 const save=()=>{try{localStorage.setItem('komando-terakhir',JSON.stringify(S))}catch{}};
-const unit=(k,lv,x,y,ref)=>{const u={k,lv,x,y,ref,w:k,gr:ref?.gr||0,vs:0,fly:B[k].alt||0,h:B[k].alt||0,r:B[k].r||0,cd:R0(),an:0,d:0,aim:0,o:'ikut',down:0,rev:0,fl:0,mv:0};u.hp=maxHp(u);return u};
+const unit=(k,lv,x,y,ref)=>{const u={k,lv,x,y,ref,w:k,gr:ref?.gr||0,fm:ref?.fm||'',vs:0,fly:B[k].alt||0,h:B[k].alt||0,r:B[k].r||0,cd:R0(),an:0,d:0,aim:0,o:'ikut',down:0,rev:0,fl:0,mv:0};u.hp=maxHp(u);return u};
 const zed=(k,x,y)=>{const b=ZB[k],h=b.hp*(k=='titan'||k=='sarang'?1+.3*(S.stage>>2)+.05*S.stage:diff());const z={k,x,y,hp:h,max:h,cd:1,an:R0()*9,d:0,fl:0,sp:b.sp*(.85+R0()*.3),v:R0()*3|0,slow:0,t:3,mv:1};Z.push(z);return z};
 const alive=()=>U.filter(u=>!u.down);
 function startStage(dm){
  demo=!!dm;const z=dm?0:S.stage%4;build(z,dm?7:100+S.stage*31);
- U=[];Z=[];bul=[];acid=[];pick_=[];parts=[];texts=[];booms=[];rings=[];crates=[];C=[];corps=[];fires=[];bara=[];box=null;sel.clear();heli=null;boost=0;joy=null;
+ U=[];Z=[];bul=[];acid=[];pick_=[];parts=[];texts=[];booms=[];rings=[];crates=[];C=[];corps=[];fires=[];bara=[];box=null;sel.clear();heli=null;boost=0;joy=cubit=jari2=null;
  P=unit('cmd',1,spawnP.x,spawnP.y);if(!dm&&S.w in SENJ)P.w=S.w;U.push(P);
  (dm?[{k:'penembak',lv:3},{k:'medis',lv:3},{k:'basoka',lv:2},{k:'kal50',lv:3},{k:'tank',lv:1},{k:'heli',lv:1}]:S.squad).forEach((s,i)=>U.push(unit(s.k,s.lv,spawnP.x-24+i%4*16,spawnP.y+(i>3?-18:8),s)));
  if(dm){P.x=22*T;P.y=43*T;U.forEach((u,i)=>{if(i){const a=i*1.25;u.x=P.x+Math.cos(a)*44;u.y=P.y+Math.sin(a)*30;u.o='tahan';u.px=u.x;u.py=u.y;u.f=null}})}
@@ -426,7 +427,21 @@ function pilihUnit(u){const a=u.gr&&!modePilih?anggota(u.gr):[u],ada=a.every(q=>
 function gabung(){const a=[...sel].filter(u=>!u.down);if(a.length<2){say('Pilih dulu minimal 2 prajurit atau kendaraan');return}const n=[1,2,3,4].find(n=>!U.some(u=>u.gr==n&&!sel.has(u)));if(!n){say('Maksimal 4 grup');return}
  for(const u of a)setGrup(u,n);snd('ord');say('Grup '+n+' dibentuk: '+a.length+' unit');drawSquad()}
 function pisah(){const a=[...sel].filter(u=>u.gr);if(!a.length){say('Pilih grup yang mau dipisah');return}for(const u of a)setGrup(u,0);sel.clear();snd('ord');say('Grup dipisah');drawSquad()}
-function setGrup(u,n){u.gr=n;u.vs=0;if(u.ref)u.ref.gr=n}
+function setGrup(u,n){u.gr=n;u.vs=0;setForm(u,'')}
+const FORM={'':'Bebas',baris:'Baris',kolom:'Kolom',baji:'Baji',kotak:'Kotak',lingkar:'Lingkar'};
+function setForm(u,f){u.fm=f;if(u.ref){u.ref.gr=u.gr;u.ref.fm=f}}
+/* grup yang sedang dipilih utuh, atau 0 */
+const grupPilih=()=>{const a=[...sel],n=a[0]?.gr;return n&&a.every(u=>u.gr==n)?n:0};
+function formasi(f){const n=grupPilih();if(!n){say('Pilih satu grup dulu');return}const a=anggota(n);for(const u of a)setForm(u,f);say('Grup '+n+': formasi '+FORM[f]);
+ if(f&&a.every(u=>u.o=='tahan'||u.o=='lindung'))order('tahan',a.reduce((t,u)=>t+u.x,0)/a.length,a.reduce((t,u)=>t+u.y,0)/a.length);else{snd('ord');drawSquad()}}
+/* posisi ke-i dari n anggota: [maju, samping] terhadap arah hadap grup */
+function petak(f,i,n,s){const c=f=='kotak'?Math.ceil(Math.sqrt(n)):6,b=Math.ceil(i/2),q=i/n*6.28,l=Math.max(s,n*s/6.28);
+ if(f=='kolom')return[((n-1)/2-i)*s,0];if(f=='baji')return[(n/4-b)*s*.85,(i%2?1:-1)*b*s*.85];if(f=='lingkar')return[Math.cos(q)*l,Math.sin(q)*l];
+ const k=Math.floor(i/c),isi=Math.min(c,n-k*c);return[((Math.ceil(n/c)-1)/2-k)*s,(i%c-(isi-1)/2)*s]} // baris (maksimal 6 sejajar) dan kotak
+/* tempat tiap anggota grup berformasi; ring = grup mengelilingi titik (belakang, kiri, kanan, depan) */
+function susun(a,x,y,arah,ring){const M=new Map();for(let n=1;n<5;n++){const g=a.filter(u=>u.gr==n&&u.fm);if(!g.length)continue;
+ const s=Math.max(17,...g.map(u=>u.r*2+12)),P_=g.map((u,i)=>petak(u.fm,i,g.length,s)),o=[0,[-1,0],[0,-1],[0,1],[1,0]][n],j=ring?24+Math.max(...P_.map(q=>-q[0]*o[0]-q[1]*o[1])):0,c=Math.cos(arah),t=Math.sin(arah);
+ g.forEach((u,i)=>{const d=P_[i][0]+o[0]*j,e=P_[i][1]+o[1]*j;for(const w of[1,.7,.4,0]){const px=x+(c*d-t*e)*w,py=y+(t*d+c*e)*w;if(!w||!hit(px,py)&&clear(x,y,px,py,1)){M.set(u,{x:px,y:py});break}}})}return M}
 function go(e,x,y,s,f){let dx=x-e.x,dy=y-e.y;if(e.fly){const d=hyp(dx,dy);if(d<1){e.mv=0;return}s=Math.min(s,d);e.mv=1;e.d=dx<0?1:0;e.x+=dx/d*s;e.y+=dy/d*s;return}
  if(f&&!(clear(e.x-4,e.y,x,y,1)&&clear(e.x+4,e.y,x,y,1))){const cx=e.x/T|0,cy=e.y/T|0,c=cy*W+cx;let b=f[c]<0?9999:f[c],bx=0,by=0;
   for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const a=cx+i,q=cy+j;if(a<0||q<0||a>=W||q>=H)continue;const v=f[q*W+a];if(v<0||v>=b)continue;if(i&&j&&(G[cy*W+a]||G[q*W+cx]))continue;b=v;bx=i;by=j}
@@ -460,7 +475,8 @@ function use(k){if(state!='main'||!(S.bag[k]>0))return false;
 const troop=()=>U.filter(u=>u!=P&&!u.down&&u.k!='turet');
 function order(o,x,y){if(state!='main')return;const taken=new Set();let ada=0;const a=troop().filter(u=>!sel.size||sel.has(u));if(!a.length)return;
  const vs=a.length>1&&a[0].gr&&a.every(u=>u.gr==a[0].gr)?Math.min(...a.map(spd)):0; // satu grup bergerak secepat anggota paling lambat
- const f=x!=null?field(x,y):null;a.forEach((u,i)=>{u.o=o;u.cp=null;u.vs=vs;if(o!='tahan'&&o!='lindung')u.pr=0;const cv=!mesin(u)&&(o=='lindung'?findCover(u,u.x,u.y,130,taken):f&&o=='tahan'?findCover(u,x,y,38,taken):null);
+ let arah=a[0].ha||0;if(x!=null){const mx=a.reduce((t,u)=>t+u.x,0)/a.length,my=a.reduce((t,u)=>t+u.y,0)/a.length,z=near({x,y},260);if(hyp(x-mx,y-my)>20)arah=Math.atan2(y-my,x-mx);else if(z)arah=Math.atan2(z.y-y,z.x-x);for(const u of a)u.ha=arah}
+ const f=x!=null?field(x,y):null,tp=f&&o=='tahan'?susun(a,x,y,arah,a.some(u=>u.gr!=a[0].gr||!u.gr)):null;a.forEach((u,i)=>{u.o=o;u.cp=null;u.vs=vs;if(o!='tahan'&&o!='lindung')u.pr=0;const t0=tp?.get(u);if(t0){u.px=t0.x;u.py=t0.y;u.f=f;return}const cv=!mesin(u)&&(o=='lindung'?findCover(u,u.x,u.y,130,taken):f&&o=='tahan'?findCover(u,x,y,38,taken):null);
   if(cv){ada++;u.px=cv.x;u.py=cv.y;u.f=field(cv.x,cv.y)}else if(o=='tahan'||o=='lindung'){if(f){const r=a.length>1?16+(a.length>6?i%2*15:0):0,q=i/a.length*6.28;let px=x+Math.cos(q)*r,py=y+Math.sin(q)*r*.7;if(hit(px,py)||!clear(x,y,px,py,1)){const c=freeCell(x,y);px=(c%W)*T+8;py=(c/W|0)*T+9}u.px=px;u.py=py;u.f=f}else{u.px=u.x;u.py=u.y;u.f=null}}});
  if(o=='lindung'&&!ada)say('Tidak ada tempat berlindung di dekat sini');
  if(f)rings.push({x,y,r:14,m:2,c:'#fff3c9'});snd('ord');drawSquad()}
@@ -507,6 +523,7 @@ function step(dt){
  if(V)[ix,iy]=[(ix+iy)*.707,(iy-ix)*.707]; // arah layar ke arah dunia isometrik
  const l=hyp(ix,iy);P.mv=l>.15;if(P.mv&&!demo){const k=Math.min(1,l)/l*spd(P)*dt;move(P,ix*k,iy*k);if(Math.abs(ix)>.1)P.d=ix<0?1:0}
  /* pasukan */
+ if(P.mv){const w=Math.atan2(iy,ix)-(P.ha||0);P.ha=(P.ha||0)+Math.atan2(Math.sin(w),Math.cos(w))*Math.min(1,dt*2.5)}const ikutF=susun(troop().filter(u=>u.o=='ikut'),P.x,P.y,P.ha||0,true);
  const ancam=near(P,210);P.diam=P.mv?0:(P.diam||0)+dt;
  U.forEach((u,i)=>{u.fl-=dt;u.cd-=dt;u.mz-=dt;u.rc=Math.max(0,(u.rc||0)-dt*(u.rc>1.2?7:10));u.kc=Math.max(0,(u.kc||0)-dt*3);if(u.fly)u.h+=clamp((u.down?0:u.fly)-u.h,-90*dt,30*dt);
   if(u.down){const h=U.some(q=>!q.down&&(q==P||q.k=='medis')&&hyp(q.x-u.x,q.y-u.y)<24);u.rev=h?u.rev+dt:Math.max(0,u.rev-dt);if(u.rev>2.2){u.down=0;u.hp=maxHp(u)*.5;txt(u.x,u.y-28,'Bangkit!','#a8f07a');drawSquad()}return}
@@ -514,8 +531,8 @@ function step(dt){
    if(u.o=='tahan'||u.o=='lindung'){if(hyp(u.px-u.x,u.py-u.y)>4)go(u,u.px,u.py,s,u.f||=field(u.px,u.py))}
    else{const t=u.o=='serbu'&&(z||near(u,9999));
     if(t){if(!z||hyp(z.x-u.x,z.y-u.y)>rng(u)*.8){u.ft=(u.ft||0)-dt;if(u.ft<=0||!u.f2){u.ft=.7;u.f2=field(t.x,t.y)}go(u,t.x,t.y,s,u.f2)}}
-    else if(ancam&&P.diam>.8&&!mesin(u)&&(u.cp||(u.cq=(u.cq||0)-dt)<=0&&(u.cq=1.2,u.cp=findCover(u,P.x,P.y,64,new Set(U.filter(v=>v.cp).map(v=>v.cp.c)))))){if(hyp(u.cp.x-u.x,u.cp.y-u.y)>3)go(u,u.cp.x,u.cp.y,s,u.cp.f||=field(u.cp.x,u.cp.y))} // komandan berhenti: cari perlindungan sendiri
-    else{if(P.diam<.8||!ancam)u.cp=null;const q=i*2.4,r=20+i*3+(u.r?16:0),x=P.x+Math.cos(q)*r,y=P.y+Math.sin(q)*r*.7,d=hyp(x-u.x,y-u.y);if(d>(u.mv2?4:14)){u.mv2=1;hit(x,y)?go(u,P.x,P.y,hyp(P.x-u.x,P.y-u.y)>22?s:0,F0):go(u,x,y,s*(d>60?1.25:1),F0)}else u.mv2=0}}}
+    else if(!ikutF.has(u)&&ancam&&P.diam>.8&&!mesin(u)&&(u.cp||(u.cq=(u.cq||0)-dt)<=0&&(u.cq=1.2,u.cp=findCover(u,P.x,P.y,64,new Set(U.filter(v=>v.cp).map(v=>v.cp.c)))))){if(hyp(u.cp.x-u.x,u.cp.y-u.y)>3)go(u,u.cp.x,u.cp.y,s,u.cp.f||=field(u.cp.x,u.cp.y))} // komandan berhenti: cari perlindungan sendiri
+    else{if(P.diam<.8||!ancam)u.cp=null;const q=i*2.4,r=20+i*3+(u.r?16:0),{x,y}=ikutF.get(u)||{x:P.x+Math.cos(q)*r,y:P.y+Math.sin(q)*r*.7},d=hyp(x-u.x,y-u.y);if(d>(u.mv2?4:14)){u.mv2=1;hit(x,y)?go(u,P.x,P.y,hyp(P.x-u.x,P.y-u.y)>22?s:0,F0):go(u,x,y,s*(d>60?1.25:1),F0)}else u.mv2=0}}}
   if(u.mv)u.an+=dt*(u.st==2?5:9);
   if(!mesin(u))pose(u,z,dt);else if(u.mv&&!u.fly&&!demo)for(const q of Z)if(q.sp&&q.k!='titan'&&hyp(q.x-u.x,q.y-u.y)<u.r+5)harm(q,(u.k=='tank'?150:70)*dt); // melindas
   u.siap=u.mv?0:(u.siap||0)+dt;
@@ -693,6 +710,7 @@ function hud(){const h=maxHp(P);hudH=innerWidth<=700&&innerHeight>innerWidth?$('
  U.forEach((u,i)=>{const e=$('u'+i);if(e)e.style.width=u.hp/maxHp(u)*100+'%'})}
 function drawSquad(){const gs=[1,2,3,4].filter(n=>anggota(n).length);$('squad').className=U.length>9?'banyak':'';
  $('grp').innerHTML=gs.map(n=>`<button data-a="grup" data-n="${n}" style="border-color:${WARNA[n]}" aria-pressed="${anggota(n).every(u=>sel.has(u))}" aria-label="Pilih grup ${n}">Grup ${n}<small>${anggota(n).length}</small></button>`).join('')+`<button data-a="semua" aria-pressed="${sel.size>0&&sel.size==troop().length}" title="Tombol X">Semua</button><button data-a="pilih" aria-pressed="${modePilih}" title="Tombol Z">Pilih</button><button data-a="gabung" title="Tombol Q" ${sel.size>1?'':'disabled'}>Gabung</button><button data-a="pisah" title="Tombol E" ${[...sel].some(u=>u.gr)?'':'disabled'}>Pisah</button>`;
+ const gp=grupPilih(),fa=gp&&anggota(gp)[0].fm;$('fmt').innerHTML=gp?Object.keys(FORM).map(f=>`<button data-a="formasi" data-f="${f}" aria-pressed="${fa==f}">${FORM[f]}</button>`).join(''):'';
  $('squad').innerHTML=U.map((u,i)=>i&&u.k!='turet'?`<button data-a="sel" data-i="${i}" class="${u.down?'down':''}" aria-pressed="${sel.has(u)}" aria-label="${B[u.k].n}, perintah ${u.o}" title="${B[u.k].n}: ${u.o}"><span>${{ikut:'I',tahan:'T',serbu:'S',lindung:'L'}[u.o]}</span>${u.gr?`<em style="background:${WARNA[u.gr]}">G${u.gr}</em>`:''}${icon(u.k)}<div class="bar"><i id="u${i}" style="width:${u.hp/maxHp(u)*100}%"></i></div></button>`:'').join('');
  const a=troop().filter(u=>!sel.size||sel.has(u));for(const b of $('ord').children)b.setAttribute('aria-pressed',b.dataset.a=='tiarap'?(sel.size?[...sel]:[P]).some(u=>u.pr):a.length>0&&a.every(u=>u.o==b.dataset.a))}
 function drawAct(){$('act').innerHTML=['granat','medkit','udara','turet'].map((k,i)=>`<button data-a="use" data-k="${k}" ${S.bag[k]>0?'':'disabled'} aria-label="${ITEM[k].n}" title="${ITEM[k].n} (${'GHFT'[i]})">${icon(k,ITEM[k].s)}${S.bag[k]||0}</button>`).join('')+'<button data-a="bag" title="Tombol I">Tas</button>'}
@@ -703,7 +721,7 @@ const cekArah=()=>{$('rot').hidden=tegak||!sentuh||innerWidth>=innerHeight};
 async function penuh(){try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:'hide'});if(sentuh&&!tegak)await screen.orientation.lock('landscape')}catch{}}
 let V3;function gfx(on){if(on&&V3===undefined)try{V3=window.View3D($('v'),MW,MH)}catch(e){console.warn('3D tidak tersedia',e.message);V3=null}
  V=on?V3:null;$('v').hidden=!V;V?.zoom(zoom);size()}
-function help(){layer(`<div class="pan" style="max-width:600px"><h1>Cara main</h1><h2>Bergerak</h2><p>HP: mainkan dengan layar tidur, geser jempol kiri untuk bergerak, tombol ada di kanan. Komputer: WASD atau tombol panah. Semua prajurit menembak otomatis.</p><h2>Mengatur pasukan</h2><p><b>Ikut</b> (1) mengawal komandan, <b>Tahan</b> (2) berjaga di tempat, <b>Serbu</b> (3) memburu zombi, <b>Lindung</b> (4) mencari tembok atau mobil terdekat, <b>Tiarap</b> (C) untuk semua atau prajurit terpilih. Ketuk medan untuk mengirim pasukan ke titik itu. Ketuk prajurit atau fotonya dulu kalau perintahnya hanya untuk dia. Di komputer, seret mouse untuk memilih sekelompok prajurit dan tekan Esc untuk membatalkan pilihan.</p><h2>Grup dan zoom</h2><p>Pilih beberapa unit lewat fotonya, tombol <b>Pilih</b> lalu seret di medan, atau seret mouse. Tekan <b>Gabung</b> (Q) untuk menjadikannya satu grup, dan ketuk satu anggota untuk memilih seluruh grup. <b>Pisah</b> (E) mengembalikan mereka jadi perorangan. Zoom dengan cubitan dua jari, roda mouse, atau tombol + dan −. Tombol <b>Menu</b> (V) menyembunyikan atau menampilkan panel; ketukan di medan dan joystick tetap jalan.</p><h2>Berlindung</h2><p>Ketuk di dekat mobil, karung pasir, atau tembok supaya pasukan berlindung di baliknya: luka jauh berkurang dan bidikan lebih rapat. Tiarap paling akurat dan menghindari ludah asam, tetapi lambat dan rawan digigit.</p><h2>Bertahan</h2><p>Granat (G), medkit (H), serangan udara (F), menara senapan (T), tas (I), suara (M), layar penuh (L). Berdiri di dekat prajurit yang tumbang untuk membangkitkannya. Buka peti hijau dan jemput prajurit yang memberi tanda SOS.</p><h2>Senjata dan kendaraan</h2><p>Di markas kamu bisa mengganti senjata komandan, merekrut pasukan basoka atau kaliber .50, dan membeli kendaraan. Kaliber .50 hanya menembak saat diam. Kendaraan darat melindas zombi. Drone dan helikopter terbang melewati gedung dan hanya bisa kena ludah asam. Kendaraan yang rusak diperbaiki dengan berdiri di dekatnya.</p><h2>Evakuasi</h2><p>Dekati warga yang berteriak minta tolong supaya mereka ikut, lalu antar ke helikopter untuk bonus koin. Warga yang tergigit sampai habis HP-nya berubah jadi zombi.</p><div class="row" style="margin-top:18px"><button class="main" data-a="back">Mengerti</button></div></div>`,1)}
+function help(){layer(`<div class="pan" style="max-width:600px"><h1>Cara main</h1><h2>Bergerak</h2><p>HP: mainkan dengan layar tidur, geser jempol kiri untuk bergerak, tombol ada di kanan. Komputer: WASD atau tombol panah. Semua prajurit menembak otomatis.</p><h2>Mengatur pasukan</h2><p><b>Ikut</b> (1) mengawal komandan, <b>Tahan</b> (2) berjaga di tempat, <b>Serbu</b> (3) memburu zombi, <b>Lindung</b> (4) mencari tembok atau mobil terdekat, <b>Tiarap</b> (C) untuk semua atau prajurit terpilih. Ketuk medan untuk mengirim pasukan ke titik itu. Ketuk prajurit atau fotonya dulu kalau perintahnya hanya untuk dia. Di komputer, seret mouse untuk memilih sekelompok prajurit dan tekan Esc untuk membatalkan pilihan.</p><h2>Grup dan zoom</h2><p>Pilih beberapa unit lewat fotonya, tombol <b>Pilih</b> lalu seret di medan, atau seret mouse. Tekan <b>Gabung</b> (Q) untuk menjadikannya satu grup, dan ketuk satu anggota untuk memilih seluruh grup. <b>Pisah</b> (E) mengembalikan mereka jadi perorangan. Saat satu grup terpilih, muncul pilihan <b>formasi</b> (R): Baris, Kolom, Baji, Kotak, Lingkar, atau Bebas yang mencari perlindungan sendiri. Zoom di HP: rapatkan atau renggangkan dua jari di medan. Di komputer: roda mouse, atau tombol + dan − di keyboard. Tombol <b>Menu</b> (V) menyembunyikan atau menampilkan panel; ketukan di medan dan joystick tetap jalan.</p><h2>Berlindung</h2><p>Ketuk di dekat mobil, karung pasir, atau tembok supaya pasukan berlindung di baliknya: luka jauh berkurang dan bidikan lebih rapat. Tiarap paling akurat dan menghindari ludah asam, tetapi lambat dan rawan digigit.</p><h2>Bertahan</h2><p>Granat (G), medkit (H), serangan udara (F), menara senapan (T), tas (I), suara (M), layar penuh (L). Berdiri di dekat prajurit yang tumbang untuk membangkitkannya. Buka peti hijau dan jemput prajurit yang memberi tanda SOS.</p><h2>Senjata dan kendaraan</h2><p>Di markas kamu bisa mengganti senjata komandan, merekrut pasukan basoka atau kaliber .50, dan membeli kendaraan. Kaliber .50 hanya menembak saat diam. Kendaraan darat melindas zombi. Drone dan helikopter terbang melewati gedung dan hanya bisa kena ludah asam. Kendaraan yang rusak diperbaiki dengan berdiri di dekatnya.</p><h2>Evakuasi</h2><p>Dekati warga yang berteriak minta tolong supaya mereka ikut, lalu antar ke helikopter untuk bonus koin. Warga yang tergigit sampai habis HP-nya berubah jadi zombi.</p><div class="row" style="margin-top:18px"><button class="main" data-a="back">Mengerti</button></div></div>`,1)}
 let lepasI=null;
 const rekrut=f=>`<div class="list">${Object.keys(B).filter(k=>B[k].p&&f(k)).map(k=>`<div class="it">${icon(k)}<div><b>${B[k].n}</b><small>${B[k].d}</small></div><button data-a="buy" data-k="${k}" ${S.coin<B[k].p||full(k)?'disabled':''}>${B[k].mesin?'Beli':'Rekrut'}<br>${B[k].p}</button></div>`).join('')}</div>`;
 function camp(note=''){demo||(state='markas');const z=ZONES[S.stage%4],sq=S.squad;
@@ -727,7 +745,7 @@ const A={
  new(){S=fresh();A.go()},ikut(){order('ikut')},tahan(){order('tahan')},serbu(){order('serbu')},lindung(){order('lindung')},tiarap(){prone()},
  sel(d){const u=U[d.i];if(u.down)return;pilihUnit(u);hud()},
  menu(){const h=$('hud').classList.toggle('ringkas');try{localStorage.setItem('kt-menu',h?'0':'1')}catch{}hud()},
- semua(){const a=troop();if(sel.size==a.length)sel.clear();else sel=new Set(a);drawSquad()},pilih(){modePilih=!modePilih;if(modePilih)say('Seret di medan untuk memilih banyak');drawSquad()},gabung,pisah,
+ semua(){const a=troop();if(sel.size==a.length)sel.clear();else sel=new Set(a);drawSquad()},pilih(){modePilih=!modePilih;if(modePilih)say('Seret di medan untuk memilih banyak');drawSquad()},gabung,pisah,formasi(d){formasi(d.f)},
  grup(d){const a=anggota(+d.n),sama=sel.size==a.length&&a.every(u=>sel.has(u));sel=new Set(sama?[]:a);drawSquad()},perbesar(){aturZoom(zoom*1.25)},perkecil(){aturZoom(zoom/1.25)},use(d){use(d.k)},bag,close,
  pick(d){bagSel=d.k;bag()},usebag(d){close();use(d.k)},
  up(d){const u=S.squad[d.i];if(S.coin>=50*u.lv){S.coin-=50*u.lv;u.lv++;save()}camp()},
@@ -740,18 +758,20 @@ $('hud').addEventListener('pointerdown',e=>{if(e.pointerType=='mouse')return;con
 document.addEventListener('click',e=>{audio();if(performance.now()-tPakai<500)return;const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const y=$('lay').scrollTop,a=b.dataset.a;A[a](b.dataset);if(/^(up|buy|shop|senj|lepas)$/.test(a))$('lay').scrollTop=y;b.blur()});
 addEventListener('keydown',e=>{keys[e.code]=1;if(/^Arrow/.test(e.code)&&state=='main')e.preventDefault();if(e.repeat)return;
  if(state=='tas'&&(e.code=='KeyI'||e.code=='Escape'))return close();if(state!='main')return;
- ({Digit1:A.ikut,Digit2:A.tahan,Digit3:A.serbu,Digit4:A.lindung,KeyC:A.tiarap,KeyG:()=>use('granat'),KeyH:()=>use('medkit'),KeyF:()=>use('udara'),KeyT:()=>use('turet'),Escape:()=>{sel.clear();drawSquad()},KeyI:bag,KeyL:()=>A.layar(),KeyV:A.menu,KeyQ:gabung,KeyE:pisah,KeyX:A.semua,KeyZ:A.pilih,Equal:A.perbesar,NumpadAdd:A.perbesar,Minus:A.perkecil,NumpadSubtract:A.perkecil,KeyM:()=>{mute=!mute;say(mute?'Suara mati':'Suara nyala')}})[e.code]?.()});
-addEventListener('keyup',e=>keys[e.code]=0);addEventListener('blur',()=>{keys={};joy=box=null});
+ ({Digit1:A.ikut,Digit2:A.tahan,Digit3:A.serbu,Digit4:A.lindung,KeyC:A.tiarap,KeyG:()=>use('granat'),KeyH:()=>use('medkit'),KeyF:()=>use('udara'),KeyT:()=>use('turet'),Escape:()=>{sel.clear();drawSquad()},KeyI:bag,KeyL:()=>A.layar(),KeyV:A.menu,KeyQ:gabung,KeyR:()=>{const k=Object.keys(FORM),n=grupPilih();formasi(n?k[(k.indexOf(anggota(n)[0].fm)+1)%k.length]:'')},KeyE:pisah,KeyX:A.semua,KeyZ:A.pilih,Equal:A.perbesar,NumpadAdd:A.perbesar,Minus:A.perkecil,NumpadSubtract:A.perkecil,KeyM:()=>{mute=!mute;say(mute?'Suara mati':'Suara nyala')}})[e.code]?.()});
+addEventListener('keyup',e=>keys[e.code]=0);addEventListener('blur',()=>{keys={};joy=box=cubit=jari2=null});
 const wpos=e=>V?V.unproj(e.clientX,e.clientY):[e.clientX/cv._s+cam.x,e.clientY/cv._s+cam.y];
 /* unit terdekat dari titik layar; lo = kelonggaran dalam piksel, lebih besar untuk jari */
 function diTitik(X,Y,lo){const n=V?V.k:cv._s;let b=null,bs=1;for(const u of troop()){const[x,y]=toScr(u.x,u.y,(u.r?8:10)+u.h),d=hyp((x-X)/Math.max(lo,(u.r?20:8)*n),(y-Y)/Math.max(lo,11*n));if(d<bs){bs=d;b=u}}return b}
 function tap(e){const[x,y]=wpos(e),u=diTitik(e.clientX,e.clientY,e.pointerType=='mouse'?14:26);if(u&&e.button!=2)pilihUnit(u);else order('tahan',x,y)}
 cv.addEventListener('contextmenu',e=>e.preventDefault());
 let jari2=null;
-cv.addEventListener('pointerdown',e=>{if(state!='main'||box)return;if(joy&&!joy.on){cubit={a:{id:joy.id,x:joy.x,y:joy.y},b:{id:e.pointerId,x:e.clientX,y:e.clientY},z:zoom};cubit.d=hyp(cubit.a.x-cubit.b.x,cubit.a.y-cubit.b.y)||1;joy=null;return}if(cubit)return;if(joy){jari2={id:e.pointerId,x:e.clientX,y:e.clientY};return}audio();cv.setPointerCapture(e.pointerId);if(e.pointerType=='mouse'||modePilih){if(e.button==2)tap(e);else box={id:e.pointerId,x:e.clientX,y:e.clientY,x1:e.clientX,y1:e.clientY,on:false};return}joy={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0,on:false}});
+function mulaiCubit(id,x,y,e){cubit={a:{id,x,y},b:{id:e.pointerId,x:e.clientX,y:e.clientY},z:zoom,d:Math.max(30,hyp(x-e.clientX,y-e.clientY))};joy=box=jari2=null}
+cv.addEventListener('pointerdown',e=>{if(state!='main'||cubit)return;if(e.pointerType!='mouse'&&box)return mulaiCubit(box.id,box.x1,box.y1,e);if(box)return;if(joy&&(!joy.on||performance.now()-joy.t<250))return mulaiCubit(joy.id,joy.cx,joy.cy,e);if(joy){jari2={id:e.pointerId,x:e.clientX,y:e.clientY};return}audio();cv.setPointerCapture(e.pointerId);if(e.pointerType=='mouse'||modePilih){if(e.button==2)tap(e);else box={id:e.pointerId,x:e.clientX,y:e.clientY,x1:e.clientX,y1:e.clientY,on:false};return}joy={id:e.pointerId,t:performance.now(),cx:e.clientX,cy:e.clientY,x:e.clientX,y:e.clientY,dx:0,dy:0,on:false}});
 cv.addEventListener('mousemove',e=>{cv.style.cursor=state=='main'&&!box&&diTitik(e.clientX,e.clientY,14)?'pointer':''});
 cv.addEventListener('wheel',e=>{if(state!='main')return;e.preventDefault();aturZoom(zoom*Math.exp(-clamp(e.deltaY,-120,120)*.0015))},{passive:false});
-cv.addEventListener('pointermove',e=>{if(cubit){const q=cubit.a.id==e.pointerId?cubit.a:cubit.b.id==e.pointerId?cubit.b:null;if(q){q.x=e.clientX;q.y=e.clientY;aturZoom(cubit.z*hyp(cubit.a.x-cubit.b.x,cubit.a.y-cubit.b.y)/cubit.d)}return}if(box&&box.id==e.pointerId){box.x1=e.clientX;box.y1=e.clientY;if(hyp(box.x1-box.x,box.y1-box.y)>8)box.on=true;return}if(!joy||joy.id!=e.pointerId)return;const x=e.clientX-joy.x,y=e.clientY-joy.y,d=hyp(x,y);if(d>12)joy.on=true;if(joy.on){const k=Math.min(1,d/46)/(d||1);joy.dx=x*k;joy.dy=y*k}});
+cv.addEventListener('pointermove',e=>{if(cubit){const q=cubit.a.id==e.pointerId?cubit.a:cubit.b.id==e.pointerId?cubit.b:null;if(q){q.x=e.clientX;q.y=e.clientY;aturZoom(cubit.z*hyp(cubit.a.x-cubit.b.x,cubit.a.y-cubit.b.y)/cubit.d)}return}if(box&&box.id==e.pointerId){box.x1=e.clientX;box.y1=e.clientY;if(hyp(box.x1-box.x,box.y1-box.y)>8)box.on=true;return}if(joy&&jari2&&jari2.id==e.pointerId){if(hyp(e.clientX-jari2.x,e.clientY-jari2.y)>16)mulaiCubit(joy.id,joy.cx,joy.cy,e);return} // jari kedua bergeser saat joystick dipakai: cubit
+ if(!joy||joy.id!=e.pointerId)return;joy.cx=e.clientX;joy.cy=e.clientY;const x=e.clientX-joy.x,y=e.clientY-joy.y,d=hyp(x,y);if(d>12)joy.on=true;if(joy.on){const k=Math.min(1,d/46)/(d||1);joy.dx=x*k;joy.dy=y*k}});
 const lift=e=>{if(cubit){if(e.pointerId==cubit.a.id||e.pointerId==cubit.b.id)cubit=null;return}if(jari2&&jari2.id==e.pointerId){const j=jari2;jari2=null;if(e.type=='pointerup'&&hyp(e.clientX-j.x,e.clientY-j.y)<14)tap(e);return}
  if(box&&box.id==e.pointerId){const b=box;box=null;if(e.type!='pointerup'||state!='main')return;if(!b.on)return tap(e);
   sel=new Set(troop().filter(u=>{const[x,y]=toScr(u.x,u.y,10+u.h);return x>Math.min(b.x,b.x1)-8&&x<Math.max(b.x,b.x1)+8&&y>Math.min(b.y,b.y1)-8&&y<Math.max(b.y,b.y1)+8}));modePilih=false;drawSquad();return}
@@ -772,7 +792,7 @@ function selfTest(){const keep=S;for(let s=0;s<8;s++){S=fresh();S.stage=s;startS
  S=fresh();S.squad=['panser','tank','heli','rantis'].map(k=>({k,lv:1}));console.assert(full('drone')&&full('tank')&&!full('basoka'),'batas kendaraan');
  for(const k of Object.keys(WP)){if(k=='turet')continue;S=fresh();S.squad=k=='cmd'?[]:[{k,lv:1}];startStage();const u=U.at(-1);P.x=352;P.y=560;u.x=352;u.y=545;u.siap=9;u.cd=0;u.cn=0;crates=[];C=[];let luka=0;for(let i=0;i<90;i++){Z=[zed('raksasa',352,495)];Z[0].sp=0;Z[0].cd=9;Z[0].hp=1e5;const h=Z[0].hp;step(.033);luka+=h-Z[0]?.hp||0}console.assert(luka>0,'senjata melukai zombi: '+k)}
  S=fresh();startStage();{crates=[];const z=zed('raksasa',P.x,P.y-60);z.sp=0;const h=z.hp;nyala(z.x,z.y,2);const n=bara.length;for(let i=0;i<20;i++)step(.033);console.assert(n==1&&z.hp<h&&z.bakar>0,'api di tanah membakar')}
- S=fresh();S.squad=['penembak','medis','tank'].map(k=>({k,lv:1}));startStage();sel=new Set(U.slice(1));gabung();sel.clear();pilihUnit(U[1]);console.assert(sel.size==3&&U[3].gr==1&&S.squad[0].gr==1,'gabung grup');pisah();pilihUnit(U[1]);console.assert(sel.size==1&&!U[3].gr,'pisah grup');sel.clear();
+ S=fresh();S.squad=['penembak','medis','tank'].map(k=>({k,lv:1}));startStage();sel=new Set(U.slice(1));gabung();sel.clear();pilihUnit(U[1]);console.assert(sel.size==3&&U[3].gr==1&&S.squad[0].gr==1,'gabung grup');for(const f of Object.keys(FORM)){formasi(f);order('tahan',P.x,P.y);console.assert(U.slice(1).every(u=>u.fm==f&&!hit(u.px,u.py)&&hyp(u.px-P.x,u.py-P.y)<90),'formasi '+f);if(f)console.assert(new Set(U.slice(1).map(u=>(u.px|0)+','+(u.py|0))).size>1,'formasi menumpuk '+f)}pisah();pilihUnit(U[1]);console.assert(sel.size==1&&!U[3].gr,'pisah grup');sel.clear();
  for(let q=0;q<24;q+=.5){jam=q;const s=suasana();console.assert(s.mt>0&&s.lg>0&&s.gelap>=0&&!/NaN/.test(s.wm+s.wg+s.arah),'cahaya jam '+q)}
  S=fresh();S.squad=[{k:'heli',lv:1}];startStage();{const u=U[1];hurt(u,1e5,'ludah');console.assert(u.down&&!hit(u.x,u.y),'heli jatuh di tempat yang bisa didatangi')}S=keep;console.log('uji selesai')}
 function start(d){try{$('hud').classList.toggle('ringkas',localStorage.getItem('kt-menu')=='0')}catch{}let s=null;try{s=JSON.parse(localStorage.getItem('komando-terakhir'))}catch{}s=valid(d?.S)||valid(s);if(s){S=s;canResume=true}size();if(location.hash=='#uji')selfTest();let gm;try{gm=localStorage.getItem('kt-grafis')}catch{}gfx(gm!='2d');cekArah();title();requestAnimationFrame(loop);
