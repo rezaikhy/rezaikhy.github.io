@@ -47,10 +47,13 @@ img.foto{image-rendering:auto}
 #squad,#ord,#act,#grp{display:flex;gap:6px}
 #grp{flex-wrap:wrap}#grp button{min-height:40px;padding:4px 9px;font-size:14px}#grp button small{margin-left:4px;opacity:.75}#grp button[aria-pressed=true]{background:var(--khaki);color:var(--ink)}
 #squad em{position:absolute;left:2px;top:2px;min-width:15px;font-size:12px;line-height:15px;font-weight:700;font-style:normal;color:#11140b;border-radius:2px;text-align:center}
-#zoom{position:absolute;right:max(10px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 88px);display:flex;gap:6px}#zoom button{width:44px;min-height:40px;padding:0;font-size:22px}
+#zoom{position:absolute;right:max(10px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 84px);display:flex;gap:6px}#zoom button{width:40px;min-height:38px;padding:0;font-size:20px}#zoom #bmenu{width:auto;padding:0 10px;font-size:14px}
+/* menu lebih ringkas, dan bisa disembunyikan: tinggal HP, tombol Menu, dan zoom */
+#ord button,#act button{min-height:42px;padding:4px 10px;font-size:15px}#act img{height:20px}#bot button,#zoom button{opacity:.9}
+#hud.ringkas :is(#squad,#grp,#ord,#act,#mis){display:none}#hud.ringkas #zoom{top:max(10px,env(safe-area-inset-top))}#hud.ringkas #bmenu{background:var(--khaki);color:var(--ink)}
 #squad{flex-wrap:wrap}
-#squad button{width:50px;height:60px;padding:2px;position:relative;overflow:hidden}
-#squad img{margin:0 auto;height:36px;max-width:44px;object-fit:contain}
+#squad button{width:44px;height:52px;padding:2px;position:relative;overflow:hidden}
+#squad img{margin:0 auto;height:30px;max-width:44px;object-fit:contain}
 #squad .bar{height:8px;margin:1px 2px 0}
 #squad button[aria-pressed=true]{background:var(--khaki);color:var(--ink)}
 #squad button.down{filter:grayscale(1) brightness(.6)}
@@ -97,9 +100,9 @@ dl{display:grid;grid-template-columns:1fr auto;margin:8px 0 0;gap:2px 6px}dd{mar
 /* HP layar tidur: jempol kiri untuk gerak, semua tombol di kanan, foto pasukan di bawah HP */
 @media(max-height:520px) and (orientation:landscape){
  .title{min-height:calc(100vh - 28px);gap:8px}.title h1{font-size:min(17vh,64px)}.title h1 br{display:none}.title p{font-size:16px}
- #vit{width:190px;padding:4px 8px 6px}.bar{height:14px}.bar b{line-height:10px}#mis{width:auto;max-width:230px;padding:4px 8px;font-size:14px}
- #squad{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 72px);left:max(10px,env(safe-area-inset-left));width:190px;gap:4px}#squad button{width:44px;height:50px}#squad img{height:28px}#squad .bar{height:7px}
- #bot{flex-direction:column;align-items:flex-end;justify-content:flex-end}#ord button{min-width:74px;min-height:50px}#act button{min-height:48px}#squad.banyak button{height:43px}#squad.banyak img{height:22px}#bot{gap:6px}
+ #vit{width:168px;padding:3px 7px 5px}#vit div:first-child{font-size:12px}.bar{height:13px}.bar b{line-height:10px}#mis{width:auto;max-width:210px;padding:3px 8px;font-size:13px}#mis b,#mw{font-size:13px}
+ #squad{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 66px);left:max(10px,env(safe-area-inset-left));width:168px;gap:4px}#squad button{width:38px;height:43px}#squad img{height:22px}#squad .bar{height:6px}#squad span{font-size:11px}
+ #bot{flex-direction:column;align-items:flex-end;justify-content:flex-end}#ord button{min-width:60px;min-height:40px;padding:3px 8px;font-size:14px}#act button{min-height:40px;padding:3px 7px;font-size:14px}#act img{height:18px}#grp button{min-height:34px;padding:2px 8px;font-size:13px}#squad.banyak button{height:38px}#squad.banyak img{height:18px}#bot{gap:6px}
  #boss{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:34vw;padding:0}#msg{top:30%;font-size:24px}
  .pan{padding:12px 16px}.pan h1{font-size:28px}.pan h2{margin:12px 0 6px}.next{padding-block:8px}.grid{grid-template-columns:repeat(8,minmax(0,1fr))}.slot span{font-size:13px}.card>img{height:64px}
 }
@@ -116,7 +119,7 @@ dl{display:grid;grid-template-columns:1fr auto;margin:8px 0 0;gap:2px 6px}dd{mar
   <div id="vit" class="plate"><div><span id="lv"></span><span id="amo"></span><span id="coin"></span></div><div class="bar"><i id="hpb"></i><b id="hpt"></b></div><div class="bar xp"><i id="xpb"></i><b id="xpt"></b></div></div>
   <div id="mis"><b id="mn"></b><span id="mt"></span><span id="mw"></span></div>
  </div>
- <div id="zoom"><button data-a="perbesar" aria-label="Perbesar" title="Tombol +">+</button><button data-a="perkecil" aria-label="Perkecil" title="Tombol -">−</button></div>
+ <div id="zoom"><button data-a="menu" id="bmenu" title="Tombol V">Menu</button><button data-a="perbesar" aria-label="Perbesar" title="Tombol +">+</button><button data-a="perkecil" aria-label="Perkecil" title="Tombol -">−</button></div>
  <div id="boss" hidden>Titan<div class="bar"><i id="bossb"></i></div></div>
  <div id="bot">
   <div id="squad"></div>
@@ -131,7 +134,7 @@ dl{display:grid;grid-template-columns:1fr auto;margin:8px 0 0;gap:2px 6px}dd{mar
 <div id="rot" hidden><i></i><h2>Putar HP ke layar tidur</h2><p>Medan tempur terlihat lebih luas kalau HP dimiringkan.</p><button class="main" data-a="putar">Putar dan layar penuh</button><button data-a="tegak">Tetap main tegak</button></div>
 <div id="lay"></div>
 <script src="three.min.js"></script>
-<script src="view3d.js?v=4"></script>
+<script src="view3d.js?v=5"></script>
 <script>
 {
 'use strict';
@@ -700,7 +703,7 @@ const cekArah=()=>{$('rot').hidden=tegak||!sentuh||innerWidth>=innerHeight};
 async function penuh(){try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:'hide'});if(sentuh&&!tegak)await screen.orientation.lock('landscape')}catch{}}
 let V3;function gfx(on){if(on&&V3===undefined)try{V3=window.View3D($('v'),MW,MH)}catch(e){console.warn('3D tidak tersedia',e.message);V3=null}
  V=on?V3:null;$('v').hidden=!V;V?.zoom(zoom);size()}
-function help(){layer(`<div class="pan" style="max-width:600px"><h1>Cara main</h1><h2>Bergerak</h2><p>HP: mainkan dengan layar tidur, geser jempol kiri untuk bergerak, tombol ada di kanan. Komputer: WASD atau tombol panah. Semua prajurit menembak otomatis.</p><h2>Mengatur pasukan</h2><p><b>Ikut</b> (1) mengawal komandan, <b>Tahan</b> (2) berjaga di tempat, <b>Serbu</b> (3) memburu zombi, <b>Lindung</b> (4) mencari tembok atau mobil terdekat, <b>Tiarap</b> (C) untuk semua atau prajurit terpilih. Ketuk medan untuk mengirim pasukan ke titik itu. Ketuk prajurit atau fotonya dulu kalau perintahnya hanya untuk dia. Di komputer, seret mouse untuk memilih sekelompok prajurit dan tekan Esc untuk membatalkan pilihan.</p><h2>Grup dan zoom</h2><p>Pilih beberapa unit lewat fotonya, tombol <b>Pilih</b> lalu seret di medan, atau seret mouse. Tekan <b>Gabung</b> (Q) untuk menjadikannya satu grup, dan ketuk satu anggota untuk memilih seluruh grup. <b>Pisah</b> (E) mengembalikan mereka jadi perorangan. Zoom dengan cubitan dua jari, roda mouse, atau tombol + dan −.</p><h2>Berlindung</h2><p>Ketuk di dekat mobil, karung pasir, atau tembok supaya pasukan berlindung di baliknya: luka jauh berkurang dan bidikan lebih rapat. Tiarap paling akurat dan menghindari ludah asam, tetapi lambat dan rawan digigit.</p><h2>Bertahan</h2><p>Granat (G), medkit (H), serangan udara (F), menara senapan (T), tas (I), suara (M), layar penuh (L). Berdiri di dekat prajurit yang tumbang untuk membangkitkannya. Buka peti hijau dan jemput prajurit yang memberi tanda SOS.</p><h2>Senjata dan kendaraan</h2><p>Di markas kamu bisa mengganti senjata komandan, merekrut pasukan basoka atau kaliber .50, dan membeli kendaraan. Kaliber .50 hanya menembak saat diam. Kendaraan darat melindas zombi. Drone dan helikopter terbang melewati gedung dan hanya bisa kena ludah asam. Kendaraan yang rusak diperbaiki dengan berdiri di dekatnya.</p><h2>Evakuasi</h2><p>Dekati warga yang berteriak minta tolong supaya mereka ikut, lalu antar ke helikopter untuk bonus koin. Warga yang tergigit sampai habis HP-nya berubah jadi zombi.</p><div class="row" style="margin-top:18px"><button class="main" data-a="back">Mengerti</button></div></div>`,1)}
+function help(){layer(`<div class="pan" style="max-width:600px"><h1>Cara main</h1><h2>Bergerak</h2><p>HP: mainkan dengan layar tidur, geser jempol kiri untuk bergerak, tombol ada di kanan. Komputer: WASD atau tombol panah. Semua prajurit menembak otomatis.</p><h2>Mengatur pasukan</h2><p><b>Ikut</b> (1) mengawal komandan, <b>Tahan</b> (2) berjaga di tempat, <b>Serbu</b> (3) memburu zombi, <b>Lindung</b> (4) mencari tembok atau mobil terdekat, <b>Tiarap</b> (C) untuk semua atau prajurit terpilih. Ketuk medan untuk mengirim pasukan ke titik itu. Ketuk prajurit atau fotonya dulu kalau perintahnya hanya untuk dia. Di komputer, seret mouse untuk memilih sekelompok prajurit dan tekan Esc untuk membatalkan pilihan.</p><h2>Grup dan zoom</h2><p>Pilih beberapa unit lewat fotonya, tombol <b>Pilih</b> lalu seret di medan, atau seret mouse. Tekan <b>Gabung</b> (Q) untuk menjadikannya satu grup, dan ketuk satu anggota untuk memilih seluruh grup. <b>Pisah</b> (E) mengembalikan mereka jadi perorangan. Zoom dengan cubitan dua jari, roda mouse, atau tombol + dan −. Tombol <b>Menu</b> (V) menyembunyikan atau menampilkan panel; ketukan di medan dan joystick tetap jalan.</p><h2>Berlindung</h2><p>Ketuk di dekat mobil, karung pasir, atau tembok supaya pasukan berlindung di baliknya: luka jauh berkurang dan bidikan lebih rapat. Tiarap paling akurat dan menghindari ludah asam, tetapi lambat dan rawan digigit.</p><h2>Bertahan</h2><p>Granat (G), medkit (H), serangan udara (F), menara senapan (T), tas (I), suara (M), layar penuh (L). Berdiri di dekat prajurit yang tumbang untuk membangkitkannya. Buka peti hijau dan jemput prajurit yang memberi tanda SOS.</p><h2>Senjata dan kendaraan</h2><p>Di markas kamu bisa mengganti senjata komandan, merekrut pasukan basoka atau kaliber .50, dan membeli kendaraan. Kaliber .50 hanya menembak saat diam. Kendaraan darat melindas zombi. Drone dan helikopter terbang melewati gedung dan hanya bisa kena ludah asam. Kendaraan yang rusak diperbaiki dengan berdiri di dekatnya.</p><h2>Evakuasi</h2><p>Dekati warga yang berteriak minta tolong supaya mereka ikut, lalu antar ke helikopter untuk bonus koin. Warga yang tergigit sampai habis HP-nya berubah jadi zombi.</p><div class="row" style="margin-top:18px"><button class="main" data-a="back">Mengerti</button></div></div>`,1)}
 let lepasI=null;
 const rekrut=f=>`<div class="list">${Object.keys(B).filter(k=>B[k].p&&f(k)).map(k=>`<div class="it">${icon(k)}<div><b>${B[k].n}</b><small>${B[k].d}</small></div><button data-a="buy" data-k="${k}" ${S.coin<B[k].p||full(k)?'disabled':''}>${B[k].mesin?'Beli':'Rekrut'}<br>${B[k].p}</button></div>`).join('')}</div>`;
 function camp(note=''){demo||(state='markas');const z=ZONES[S.stage%4],sq=S.squad;
@@ -723,6 +726,7 @@ const A={
  go(){if(sentuh)penuh();save();layer('');startStage();layer('');hud()},camp(){lepasI=null;camp()},help,gfx(){const on=!V;gfx(on);try{localStorage.setItem('kt-grafis',V?'3d':'2d')}catch{}title();if(on&&!V)say('3D tidak didukung di perangkat ini')},back(){title()},newask(){layer(`<div class="pan" style="max-width:460px;text-align:center"><h1>Mulai baru?</h1><p style="margin:10px 0 16px">Pasukan, level, dan koin yang tersimpan akan dihapus.</p><div class="row"><button class="main" data-a="back">Batal</button><button data-a="new">Hapus dan mulai baru</button></div></div>`,1)},
  new(){S=fresh();A.go()},ikut(){order('ikut')},tahan(){order('tahan')},serbu(){order('serbu')},lindung(){order('lindung')},tiarap(){prone()},
  sel(d){const u=U[d.i];if(u.down)return;pilihUnit(u);hud()},
+ menu(){const h=$('hud').classList.toggle('ringkas');try{localStorage.setItem('kt-menu',h?'0':'1')}catch{}hud()},
  semua(){const a=troop();if(sel.size==a.length)sel.clear();else sel=new Set(a);drawSquad()},pilih(){modePilih=!modePilih;if(modePilih)say('Seret di medan untuk memilih banyak');drawSquad()},gabung,pisah,
  grup(d){const a=anggota(+d.n),sama=sel.size==a.length&&a.every(u=>sel.has(u));sel=new Set(sama?[]:a);drawSquad()},perbesar(){aturZoom(zoom*1.25)},perkecil(){aturZoom(zoom/1.25)},use(d){use(d.k)},bag,close,
  pick(d){bagSel=d.k;bag()},usebag(d){close();use(d.k)},
@@ -736,7 +740,7 @@ $('hud').addEventListener('pointerdown',e=>{if(e.pointerType=='mouse')return;con
 document.addEventListener('click',e=>{audio();if(performance.now()-tPakai<500)return;const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const y=$('lay').scrollTop,a=b.dataset.a;A[a](b.dataset);if(/^(up|buy|shop|senj|lepas)$/.test(a))$('lay').scrollTop=y;b.blur()});
 addEventListener('keydown',e=>{keys[e.code]=1;if(/^Arrow/.test(e.code)&&state=='main')e.preventDefault();if(e.repeat)return;
  if(state=='tas'&&(e.code=='KeyI'||e.code=='Escape'))return close();if(state!='main')return;
- ({Digit1:A.ikut,Digit2:A.tahan,Digit3:A.serbu,Digit4:A.lindung,KeyC:A.tiarap,KeyG:()=>use('granat'),KeyH:()=>use('medkit'),KeyF:()=>use('udara'),KeyT:()=>use('turet'),Escape:()=>{sel.clear();drawSquad()},KeyI:bag,KeyL:()=>A.layar(),KeyQ:gabung,KeyE:pisah,KeyX:A.semua,KeyZ:A.pilih,Equal:A.perbesar,NumpadAdd:A.perbesar,Minus:A.perkecil,NumpadSubtract:A.perkecil,KeyM:()=>{mute=!mute;say(mute?'Suara mati':'Suara nyala')}})[e.code]?.()});
+ ({Digit1:A.ikut,Digit2:A.tahan,Digit3:A.serbu,Digit4:A.lindung,KeyC:A.tiarap,KeyG:()=>use('granat'),KeyH:()=>use('medkit'),KeyF:()=>use('udara'),KeyT:()=>use('turet'),Escape:()=>{sel.clear();drawSquad()},KeyI:bag,KeyL:()=>A.layar(),KeyV:A.menu,KeyQ:gabung,KeyE:pisah,KeyX:A.semua,KeyZ:A.pilih,Equal:A.perbesar,NumpadAdd:A.perbesar,Minus:A.perkecil,NumpadSubtract:A.perkecil,KeyM:()=>{mute=!mute;say(mute?'Suara mati':'Suara nyala')}})[e.code]?.()});
 addEventListener('keyup',e=>keys[e.code]=0);addEventListener('blur',()=>{keys={};joy=box=null});
 const wpos=e=>V?V.unproj(e.clientX,e.clientY):[e.clientX/cv._s+cam.x,e.clientY/cv._s+cam.y];
 /* unit terdekat dari titik layar; lo = kelonggaran dalam piksel, lebih besar untuk jari */
@@ -771,7 +775,7 @@ function selfTest(){const keep=S;for(let s=0;s<8;s++){S=fresh();S.stage=s;startS
  S=fresh();S.squad=['penembak','medis','tank'].map(k=>({k,lv:1}));startStage();sel=new Set(U.slice(1));gabung();sel.clear();pilihUnit(U[1]);console.assert(sel.size==3&&U[3].gr==1&&S.squad[0].gr==1,'gabung grup');pisah();pilihUnit(U[1]);console.assert(sel.size==1&&!U[3].gr,'pisah grup');sel.clear();
  for(let q=0;q<24;q+=.5){jam=q;const s=suasana();console.assert(s.mt>0&&s.lg>0&&s.gelap>=0&&!/NaN/.test(s.wm+s.wg+s.arah),'cahaya jam '+q)}
  S=fresh();S.squad=[{k:'heli',lv:1}];startStage();{const u=U[1];hurt(u,1e5,'ludah');console.assert(u.down&&!hit(u.x,u.y),'heli jatuh di tempat yang bisa didatangi')}S=keep;console.log('uji selesai')}
-function start(d){let s=null;try{s=JSON.parse(localStorage.getItem('komando-terakhir'))}catch{}s=valid(d?.S)||valid(s);if(s){S=s;canResume=true}size();if(location.hash=='#uji')selfTest();let gm;try{gm=localStorage.getItem('kt-grafis')}catch{}gfx(gm!='2d');cekArah();title();requestAnimationFrame(loop);
+function start(d){try{$('hud').classList.toggle('ringkas',localStorage.getItem('kt-menu')=='0')}catch{}let s=null;try{s=JSON.parse(localStorage.getItem('komando-terakhir'))}catch{}s=valid(d?.S)||valid(s);if(s){S=s;canResume=true}size();if(location.hash=='#uji')selfTest();let gm;try{gm=localStorage.getItem('kt-grafis')}catch{}gfx(gm!='2d');cekArah();title();requestAnimationFrame(loop);
  window.KT={get V(){return V},get s(){return{corps,S,P,U,Z,C,sel,m,state,crates,heli,cam}},tick,draw,use,order,A,keys,go,field}}
 window.claude?.hot?.snapshot(()=>({S}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
