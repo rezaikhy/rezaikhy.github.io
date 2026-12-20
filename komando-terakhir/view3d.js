@@ -29,9 +29,12 @@ const PRISM = (() => { const a = [-.5, 0, .5], b = [.5, 0, .5], c = [0, 1, .5], 
 /* ---------- dunia statis: satu mesh besar berwarna per titik ---------- */
 let acc, base = new T3.Matrix4();
 const m1 = new T3.Matrix4(), v1 = new T3.Vector3(), v2 = new T3.Vector3(), q1 = new T3.Quaternion(), e1 = new T3.Euler(), UP = new T3.Vector3(0, 1, 0);
+const nm = new T3.Matrix3();
+/* dihitung langsung tanpa menyalin geometri: peta terbesar memanggilnya puluhan ribu kali */
 function geo(g, col, mat) {
-  const q = g.clone().applyMatrix4(mat), c = lin(col), j = rand(.94, 1.06), p = q.attributes.position, n = q.attributes.normal;
-  for (let i = 0; i < p.count; i++) { acc.p.push(p.getX(i), p.getY(i), p.getZ(i)); v1.set(n.getX(i), n.getY(i), n.getZ(i)).normalize(); acc.n.push(v1.x, v1.y, v1.z); acc.c.push(c[0] * j, c[1] * j, c[2] * j) }
+  const p = g.attributes.position.array, n = g.attributes.normal.array, e = mat.elements, m = nm.getNormalMatrix(mat).elements, c = lin(col), j = rand(.94, 1.06), r = c[0] * j, h = c[1] * j, b = c[2] * j, P = acc.p, N = acc.n, C = acc.c;
+  for (let i = 0; i < p.length; i += 3) { const x = p[i], y = p[i + 1], z = p[i + 2], u = n[i], v = n[i + 1], w = n[i + 2], X = m[0] * u + m[3] * v + m[6] * w, Y = m[1] * u + m[4] * v + m[7] * w, Z = m[2] * u + m[5] * v + m[8] * w, l = 1 / (Math.sqrt(X * X + Y * Y + Z * Z) || 1);
+    P.push(e[0] * x + e[4] * y + e[8] * z + e[12], e[1] * x + e[5] * y + e[9] * z + e[13], e[2] * x + e[6] * y + e[10] * z + e[14]); N.push(X * l, Y * l, Z * l); C.push(r, h, b) }
 }
 /* y = dasar benda */
 const S = (g, col, w, h, d, x, y, z, ry = 0, rx = 0, rz = 0) => geo(g, col, m1.compose(v1.set(x, y + h / 2, z), q1.setFromEuler(e1.set(rx, ry, rz)), v2.set(w, h, d)).premultiply(base));
@@ -106,7 +109,7 @@ const P3 = {
 
 /* ---------- tanah ---------- */
 function groundTex(z, hg, off) {
-  const s = MW > 1900 ? 1.1 : MW > 1000 ? 1.5 : 2, luas = MW * hg / [1789952, 416768, 675840, 675840, 1][z], c = document.createElement('canvas'); c.width = MW * s; c.height = (hg - off) * s; const g = c.getContext('2d'); g.scale(s, s); g.translate(0, -off);
+  const s = MW > 2600 ? 1 : MW > 1900 ? 1.1 : MW > 1000 ? 1.5 : 2, luas = MW * hg / [1789952, 416768, 675840, 675840, 1][z], c = document.createElement('canvas'); c.width = MW * s; c.height = (hg - off) * s; const g = c.getContext('2d'); g.scale(s, s); g.translate(0, -off);
   const R = (c, x, y, w, h) => { g.fillStyle = c; g.fillRect(x, y, w, h) };
   const patch = (cs, n, r, x0 = 0, y0 = 0, w = MW, h = hg, a = .35) => { g.save(); g.beginPath(); g.rect(x0, y0, w, h); g.clip(); g.globalAlpha = a; if (w == MW) n *= Math.max(1, luas); for (let i = 0; i < n; i++) { const x = rand(x0, x0 + w), y = rand(y0, y0 + h), q = rand(r * .4, r), m = 5 + Math.random() * 3 | 0; g.fillStyle = pick(cs); g.beginPath(); for (let j = 0; j < m; j++) { const t = j / m * TAU, u = q * rand(.6, 1.1); g.lineTo(x + Math.cos(t) * u, y + Math.sin(t) * u) } g.fill() } g.restore() };
   const crack = (n, col) => { g.strokeStyle = col; g.lineWidth = .7; for (let i = 0; i < n; i++) { let x = rand(0, MW), y = rand(0, hg); g.beginPath(); g.moveTo(x, y); for (let j = 0; j < 6; j++) g.lineTo(x += rand(-9, 9), y += rand(2, 10)); g.stroke() } };
@@ -153,40 +156,40 @@ function pesawat(j) {
   sinar(...P(-24, 0, 0), 1.2)
 }
 /* kerucut cahaya lampu jalan, hanya terlihat saat gelap */
-const LAMPU = new T3.InstancedMesh(new T3.ConeGeometry(1, 1, 14, 1, true).translate(0, -.5, 0), new T3.MeshBasicMaterial({ color: '#ffd68a', transparent: true, opacity: 0, blending: T3.AdditiveBlending, depthWrite: false, side: T3.DoubleSide }), 90); LAMPU.frustumCulled = false; LAMPU.renderOrder = 3.5; LAMPU.count = 0; scene.add(LAMPU);
+const LAMPU = new T3.InstancedMesh(new T3.ConeGeometry(1, 1, 14, 1, true).translate(0, -.5, 0), new T3.MeshBasicMaterial({ color: '#ffd68a', transparent: true, opacity: 0, blending: T3.AdditiveBlending, depthWrite: false, side: T3.DoubleSide }), 160); LAMPU.frustumCulled = false; LAMPU.renderOrder = 3.5; LAMPU.count = 0; scene.add(LAMPU);
 let group = null;
 const plane = (w, d, x, y, z, mat) => { const m = new T3.Mesh(new T3.PlaneGeometry(w, d), mat); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.receiveShadow = true; m.renderOrder = 1.5; group.add(m); return m };
 const kapal = (x, y, c) => { at(x, y); B(c, 180, 17, 46, 0, -15, 0); S(CONE, c, 46, 40, 17, 90, -26.5, 0, 0, 0, -Math.PI / 2); B('#2b2d2c', 182, 3, 48, 0, 1, 0); B('#8a887c', 30, 30, 38, -70, 4, 0); B('#23292b', 1, 6, 34, -54.6, 24, 0); B('#a3a194', 34, 2, 42, -70, 34, 0); S(CYL, '#7d3b2e', 11, 17, 11, -76, 36, 0); for (let i = 0; i < 3; i++) for (const q of [-11, 11]) B(pick(['#7d3b2e', '#3f5f66', '#8f7233', '#566046']), 36, 17, 19, -24 + i * 40, 4, q) };
-const laut = y => { const wg = flat(new T3.PlaneGeometry(4200, 1000, 100, 34)), c = []; for (let i = 0; i < wg.attributes.position.count; i += 3) { const q = lin(pick(['#3a5962', '#3f616a', '#36535c', '#44676f'])); c.push(...q, ...q, ...q) } wg.setAttribute('color', new T3.Float32BufferAttribute(c, 3)); const wm = new T3.Mesh(wg, new T3.MeshLambertMaterial({ vertexColors: true })); wm.rotation.x = -Math.PI / 2; wm.position.set(MW / 2, -13, y); wm.receiveShadow = true; group.add(wm) };
+const laut = y => { const wg = flat(new T3.PlaneGeometry(5600, 1000, 130, 34)), c = []; for (let i = 0; i < wg.attributes.position.count; i += 3) { const q = lin(pick(['#3a5962', '#3f616a', '#36535c', '#44676f'])); c.push(...q, ...q, ...q) } wg.setAttribute('color', new T3.Float32BufferAttribute(c, 3)); const wm = new T3.Mesh(wg, new T3.MeshLambertMaterial({ vertexColors: true })); wm.rotation.x = -Math.PI / 2; wm.position.set(MW / 2, -13, y); wm.receiveShadow = true; group.add(wm) };
 function build(w) {
   if (group) { scene.remove(group); group.traverse(o => { o.geometry?.dispose(); o.material?.map?.dispose(); o.material?.dispose() }) }
-  LAMPU.count = 0; for (const l of w.lights) if (l[3] == 'lampu' && LAMPU.count < 90) LAMPU.setMatrixAt(LAMPU.count++, m1.compose(v1.set(l[0] + 6, 45, l[1]), q1.identity(), v2.set(23, 45, 23))); LAMPU.instanceMatrix.needsUpdate = true;
+  LAMPU.count = 0; for (const l of w.lights) if (l[3] == 'lampu' && LAMPU.count < 160) LAMPU.setMatrixAt(LAMPU.count++, m1.compose(v1.set(l[0] + 6, 45, l[1]), q1.identity(), v2.set(23, 45, 23))); LAMPU.instanceMatrix.needsUpdate = true;
   world = w; MW = w.MW; MH = w.MH; group = new T3.Group(); petak = {}; at(0, 0); decN = 0; dec.count = 0;
   const z = w.z, hg = z == 1 ? 592 : MH, off = z ? 0 : w.denah.laut, L = [['#dfe6e0', '#5a5a48', 2, '#ffe9c8', 2.7], ['#e4ecec', '#66665a', 1.9, '#fff2dc', 2.5], ['#a3b6cf', '#3f4c44', 2.4, '#b6c9ea', 2.1], ['#f2dfbd', '#75644a', 1.6, '#ffd9a0', 2.8], ['#e2eaea', '#5c6248', 2, '#fff0d2', 2.6]][z];
   hemi.color.set(L[0]); hemi.groundColor.set(L[1]); hemi.intensity = L[2]; sun.color.set(L[3]); sun.intensity = L[4];
   const out = ['#55624a', '#6c6b63', '#445139', '#a8946c', '#55624a'][z]; scene.background = bgZona = new T3.Color(z < 2 ? '#38545c' : out);
   plane(MW, hg - off, MW / 2, 0, (hg + off) / 2, new T3.MeshLambertMaterial({ map: groundTex(z, hg, off) }));
-  const lam = c => new T3.MeshLambertMaterial({ color: c }); if (z) plane(2600, hg + 900, MW / 2, -.6, hg / 2 - 450, lam(out)); else plane(4200, MH - off, MW / 2, -.6, (MH + off) / 2, lam(out)); if (z != 1) plane(2600, 900, MW / 2, -.6, MH + 450, lam(out));
+  const lam = c => new T3.MeshLambertMaterial({ color: c }); if (z) plane(4600, hg + 900, MW / 2, -.6, hg / 2 - 450, lam(out)); else plane(5600, MH - off, MW / 2, -.6, (MH + off) / 2, lam(out)); if (z != 1) plane(5600, 900, MW / 2, -.6, MH + 450, lam(out));
   if (z == 0) { const D = w.denah, lt = D.laut;
-    for (const y of D.jy) plane(4200, 64, MW / 2, -.3, (y + 2) * 16, lam('#45463f')); for (const x of D.jx) plane(64, 900, (x + 2) * 16, -.3, MH + 450, lam('#45463f'));
-    for (const sx of [-70, MW + 70]) for (const y of [340, 450, 650, 780, 960, 1080, 1180, 1340, 1460, 1660, 1780]) { at(sx, y); house(rand(80, 100), 78, Math.random() < .5 ? 1 : 0) } for (let x = 50; x < MW; x += 118) if (!D.jx.some(q => Math.abs(x - q * 16 - 32) < 80)) { at(x, MH + 64); house(90, 76, Math.random() < .5 ? 1 : 0) }
+    for (const y of D.jy) plane(5600, 64, MW / 2, -.3, (y + 2) * 16, lam('#45463f')); for (const x of D.jx) plane(64, 900, (x + 2) * 16, -.3, MH + 450, lam('#45463f'));
+    for (const sx of [-70, MW + 70]) for (let y = 340; y < MH; y += 110) if (!D.jy.some(q => Math.abs(y - q * 16 - 32) < 76)) { at(sx, y); house(rand(80, 100), 78, Math.random() < .5 ? 1 : 0) } for (let x = 50; x < MW; x += 118) if (!D.jx.some(q => Math.abs(x - q * 16 - 32) < 80)) { at(x, MH + 64); house(90, 76, Math.random() < .5 ? 1 : 0) }
     /* perbukitan di selatan dan seberang teluk */
-    for (let i = 0; i < 26; i++) { at(-300 + i * 115, MH + 330 + (i % 3) * 90); S(ROCK, pick(['#4d5f42', '#465839', '#56684a']), rand(230, 330), rand(120, 230), rand(200, 280), 0, -70, 0, rand(0, 3)) } for (let i = 0; i < 24; i++) { at(-420 + i * 130, -620 - (i % 3) * 70); S(ROCK, pick(['#415644', '#4a604a', '#3a4d3f']), rand(220, 330), rand(90, 190), rand(150, 230), 0, -60, 0, rand(0, 3)) }
-    laut(lt - 500); at(MW / 2, 0); B('#62615a', 4200, 15, 4, 0, -15, lt - 2); 
+    for (let i = 0; i * 115 < MW + 700; i++) { at(-300 + i * 115, MH + 330 + (i % 3) * 90); S(ROCK, pick(['#4d5f42', '#465839', '#56684a']), rand(230, 330), rand(120, 230), rand(200, 280), 0, -70, 0, rand(0, 3)) } for (let i = 0; i * 130 < MW + 900; i++) { at(-420 + i * 130, -620 - (i % 3) * 70); S(ROCK, pick(['#415644', '#4a604a', '#3a4d3f']), rand(220, 330), rand(90, 190), rand(150, 230), 0, -60, 0, rand(0, 3)) }
+    laut(lt - 500); at(MW / 2, 0); B('#62615a', 5600, 15, 4, 0, -15, lt - 2); 
     /* dermaga Yos Sudarso */
     for (let y = 48; y < lt; y += 9) { at(248, y); B(pick(['#6f5a41', '#776148', '#66533c']), 112, 2, 8.4, 0, -2, 4.5) } for (let y = 52; y < lt; y += 40) for (const x of [191, 305]) { at(x, y); S(CYL, '#4a3b2d', 6, 20, 6, 0, -15, 0) } kapal(400, 96, '#5c2c24'); kapal(86, 60, '#333c4d'); kapal(760, -230, '#2f4438');
     /* Jembatan Merah Putih: dua menara dan kabel */
     for (let y = -640; y < lt; y += 32) { at(1152, y); B('#4e4f48', 64, 3, 32.4, 0, -3, 16); for (const x of [-33, 33]) { B('#b9b5a3', 2, 7, 32.4, x, -1, 16); B('#a3382a', 2.2, 1.6, 32.4, x, 6, 16) } } for (let y = -600; y < lt; y += 120) { at(1152, y); B('#77756a', 50, 16, 10, 0, -18, 0) }
     for (const py of [60, -330]) { at(1152, py); for (const x of [-38, 38]) { strut('#c9c5b6', 3.4, x, -14, 0, x * .42, 120, 0); strut('#a3382a', 3.6, x * .5, 100, 0, x * .42, 120, 0); for (let i = 1; i < 8; i++) for (const q of [-1, 1]) { if (py + q * i * 21 > lt - 6) continue; strut('#d0cdc0', .5, x * .46, 118 - i * 6, 0, x * .87, 4, q * i * 21) } } B('#c9c5b6', 40, 5, 5, 0, 84, 0) }
   }
-  if (z == 2) for (let i = 0; i < 230; i++) { const s = i % 4, x = s == 0 ? rand(-260, -14) : s == 1 ? rand(MW + 14, MW + 260) : rand(-200, MW + 200), y = s == 2 ? rand(-260, -14) : s == 3 ? rand(MH + 14, MH + 260) : rand(-200, MH + 200); at(x, y); tree(z == 2) }
+  if (z == 2) for (let i = 0; i < 330; i++) { const s = i % 4, x = s == 0 ? rand(-260, -14) : s == 1 ? rand(MW + 14, MW + 260) : rand(-200, MW + 200), y = s == 2 ? rand(-260, -14) : s == 3 ? rand(MH + 14, MH + 260) : rand(-200, MH + 200); at(x, y); tree(z == 2) }
   if (z == 1) {
     laut(hg + 500);
-    at(0, 0); B('#62615a', 2600, 15, 4, MW / 2, -15, hg - 2.2); for (let x = 20; x < MW; x += 64) S(CYL, '#33342f', 6, 7, 6, x, 0, hg - 14);
-    for (const [x, w2] of [[48, 64], [320, 80], [592, 64], [864, 80], [1152, 64]]) { for (let y = hg; y < 928; y += 9) B(pick(['#6f5a41', '#776148', '#66533c']), w2, 2, 8.4, x + w2 / 2, -2, y + 4.5); for (let y = hg + 12; y < 928; y += 48) for (const a of [x - 1, x + w2 + 1]) S(CYL, '#4a3b2d', 6, 20, 6, a, -15, y) }
-    kapal(216, 680, '#5c2c24'); kapal(500, 780, '#2f4438'); kapal(216, 860, '#333c4d'); kapal(764, 860, '#5c2c24'); kapal(1048, 720, '#333c4d'); kapal(1310, 830, '#2f4438') }
+    at(0, 0); B('#62615a', 5600, 15, 4, MW / 2, -15, hg - 2.2); for (let x = 20; x < MW; x += 64) S(CYL, '#33342f', 6, 7, 6, x, 0, hg - 14);
+    for (const [x, w2] of [[48, 64], [320, 80], [592, 64], [864, 80], [1152, 64], [1440, 80], [1728, 64], [2016, 80]]) { for (let y = hg; y < 928; y += 9) B(pick(['#6f5a41', '#776148', '#66533c']), w2, 2, 8.4, x + w2 / 2, -2, y + 4.5); for (let y = hg + 12; y < 928; y += 48) for (const a of [x - 1, x + w2 + 1]) S(CYL, '#4a3b2d', 6, 20, 6, a, -15, y) }
+    kapal(216, 680, '#5c2c24'); kapal(500, 780, '#2f4438'); kapal(216, 860, '#333c4d'); kapal(764, 860, '#5c2c24'); kapal(1048, 720, '#333c4d'); kapal(1310, 830, '#2f4438'); kapal(1620, 710, '#5c2c24'); kapal(1890, 840, '#333c4d') }
   for (const p of w.props) { const f = P3[p.t] || AMBON[p.t]; if (!f) continue; at((p.tx + p.tw / 2) * 16, (p.ty + p.th / 2) * 16); f(p, w) }
-  if (z == 0) for (let i = 0; i < 60; i++) { const x = rand(16, MW - 16), y = rand(930, MH - 10); if (!w.solid(x, y) && !w.denah.jx.some(q => Math.abs(x - q * 16 - 32) < 50)) { at(x, y); bush() } }
+  if (z == 0) for (let i = 0; i < 110; i++) { const x = rand(16, MW - 16), y = rand(930, MH - 10); if (!w.solid(x, y) && !w.denah.jx.some(q => Math.abs(x - q * 16 - 32) < 50)) { at(x, y); bush() } }
   if (z == 3) for (let i = 0; i < 60; i++) { at(rand(0, MW), rand(0, MH), rand(0, 6)); strut('#bdb499', .8, 0, .8, 0, 9, .8, 0); S(ROCK, '#bdb499', 4, 4, 4, 14, 0, 2) }
   for (let i = 0; i < 160; i++) { at(rand(0, MW), rand(off, hg), rand(0, 6)); B(pick(['#8a887c', '#6b5946', '#59584f']), rand(2, 5), .5, rand(2, 4), 0, 0, 0) }
   const mt = new T3.MeshLambertMaterial({ vertexColors: true });
@@ -386,10 +389,17 @@ const MOTOR = {
   },
   /* pesawat angkut empat baling-baling */
   herkules(u) {
-    const a = heading(u, null), y = u.h || 0, M = new T3.Matrix4().copy(root(u.x, y, u.y, a)), c = '#6a7378', d = '#525b60', t = performance.now() / 1000 * 34;
+    const a = heading(u, null), y = u.h || 0, ac = u.k == 'ac130', M = new T3.Matrix4().copy(root(u.x, y, u.y, a)).multiply(new T3.Matrix4().makeRotationX(u.miring || 0)), c = ac ? '#565c60' : '#6a7378', d = ac ? '#3f4549' : '#525b60', t = performance.now() / 1000 * 34;
     A('cube', M, c, -4, 10, 0, 74, 13, 13); A('ball', M, c, 33, 9.4, 0, 14, 6.6, 6.5); A('ball', M, '#22303a', 38, 12.4, 0, 6, 3, 5); A('cube', M, c, -46, 13, 0, 22, 8, 10, 0, 0, -.3); A('cube', M, d, -38, 6.6, 0, 16, .9, 10, 0, 0, -.35); A('cube', M, c, 4, 17.4, 0, 15, 2, 118); A('cube', M, d, -3.4, 17.6, 0, 3, 1.2, 116);
     A('cube', M, c, -50, 27, 0, 13, 22, 1.8, 0, 0, .3); A('cube', M, d, -51, 17, 0, 11, 1.4, 42); for (const z of [6.4, -6.4]) A('cube', M, d, -2, 4.6, z * 1.1, 24, 5, 4);
     for (const z of [19, -19, 37, -37]) { tiang(M, d, 10, 15.4, z, 2.7, 17); A('ball', M, '#23292b', 19, 15.4, z, 2.4, 1.6, 1.6); for (let i = 0; i < 2; i++) A('cube', M, '#1b1d1a', 20, 15.4, z, .4, 14, 1.2, t + i * PI2) }
+    return M
+  },
+  /* AC-130: badan Herkules dengan meriam di sisi kiri (z negatif): 25 mm di depan, 40 mm dan 105 mm di belakang */
+  ac130(u) {
+    const M = MOTOR.herkules(u), g = '#1b1e1f'; A('cube', M, g, 22, 10, -6.6, 7, 5, 1.4); for (const x of [21, 23]) A('cube', M, g, x, 9, -11, .8, .8, 9);
+    A('cube', M, g, -14, 10, -6.6, 6, 6, 1.4); A('cube', M, g, -14, 9.4, -13, 1.3, 1.3, 14); A('cube', M, g, -24, 10, -6.6, 9, 7, 1.4); A('cube', M, g, -24, 9, -14, 2.2, 2.2, 16); A('cube', M, g, -24, 9, -22, 3.2, 3.2, 3);
+    A('ball', M, '#2a3236', 30, 4.6, -4, 3, 3, 3); for (const s of [1, -1]) { A('ball', M, '#3f4549', 3, 14, s * 27, 11, 2.4, 2.4) }
   },
   /* penerjun: prajurit biasa di bawah payung */
   parasut(u) {
@@ -417,7 +427,7 @@ const MOTOR = {
     if (u.kc > .86) muzzle(u, u.aim, 36, 15, 3); else if (u.mz > 0) muzzle(u, u.aim, 8, 20)
   },
   heli(u) {
-    const a = heading(u, u.tz ? u.aim : null), y = u.h || 0, M = root(u.x, y, u.y, a, 1, u.down ? .12 : -.16 * (u.am || 0)), c = '#4a523b', d = '#3a412f', t = performance.now() / 1000 * (u.down ? 2 : 24);
+    const a = heading(u, u.hd ?? (u.tz ? u.aim : null)), y = u.h || 0, M = root(u.x, y, u.y, a, 1, u.down ? .12 : -.16 * (u.am || 0)).multiply(new T3.Matrix4().makeRotationX(u.down ? 0 : u.miring || 0)), c = '#4a523b', d = '#3a412f', t = performance.now() / 1000 * (u.down ? 2 : 24);
     A('ball', M, c, 4, 9, 0, 15, 6, 4.6); A('ball', M, '#26343a', 12, 10.6, 0, 6.4, 4, 3.4); A('ball', M, '#26343a', 6, 13, 0, 5.4, 4, 3.3); A('cube', M, c, -6, 11, 0, 14, 7, 7); A('trunk', M, c, -24, 11, 0, 1.6, 28, 1.6, 0, 0, PI2); A('cube', M, d, -37, 16, 0, 5, 12, 1, 0, 0, .35); A('cube', M, d, -35, 11, 0, 4, .7, 11);
     for (const z of [5.4, -5.4]) A('trunk', M, d, -7, 14, z, 2, 10, 2, 0, 0, PI2); A('cube', M, d, -2, 8, 0, 6, 1, 26); for (const z of [8, -8]) tiang(M, '#2b2e26', -1, 6, z, 1.9, 9); for (const z of [12, -12]) tiang(M, '#8f8a6c', -1, 6.6, z, .9, 9);
     tiang(M, '#1d201c', 13, 3.4, 0, .6, 9); A('ball', M, '#2b2e26', 15, 6, 0, 2, 1.8, 1.8); for (const z of [4.4, -4.4]) { A('limb', M, '#22251f', 4, 5, z, .6, 5, .6); A('ball', M, '#1b1c1b', 4, .4, z, 1.8, 1.8, 1) } A('trunk', M, '#22251f', -4, 17, 0, 1.2, 4, 1.2);
@@ -447,7 +457,7 @@ const MOTOR = {
     for (let i = 0; i < 6; i++) { const y = i < 3 ? 3 : 7, z = (i % 3 - 1) * 4; tiang(t, '#626c46', 9, y, z, 1.9, 27); tiang(t, '#1c1e1a', 22.8, y, z, 1.5, .5); if (i < isi) A('ball', t, '#8f3a2c', 23, y, z, 1.5, 1.2, 1.2) } for (const x of [0, 18]) A('cube', t, d, x, 5, 0, 1.6, 9.4, 13)
   },
   drone(u) {
-    const a = heading(u, u.tz ? u.aim : null), y = (u.h || 0) + (u.down ? 0 : Math.sin(performance.now() / 300 + u.lv) * 1.2), M = root(u.x, y, u.y, a, 1, u.down ? .3 : -.2 * (u.am || 0)), t = performance.now() / 1000 * (u.down ? 2 : 40);
+    const a = heading(u, u.hd ?? (u.tz ? u.aim : null)), y = (u.h || 0) + (u.down ? 0 : Math.sin(performance.now() / 300 + u.lv) * 1.2), M = root(u.x, y, u.y, a, 1, u.down ? .3 : -.2 * (u.am || 0)).multiply(new T3.Matrix4().makeRotationX(u.down ? 0 : u.miring || 0)), t = performance.now() / 1000 * (u.down ? 2 : 40);
     A('cube', M, '#34393a', 0, 3, 0, 8, 2.6, 4.6); A('cube', M, '#565d5c', -.4, 4.8, 0, 5, 1.2, 3.4); A('ball', M, '#1a1c1c', 4.2, 2, 0, 1.4, 1.4, 1.4); tiang(M, '#1a1c1c', 4, .9, 0, .4, 6); G(u.down ? '#5a2018' : '#ff4a30', u.x, y + 5.8, u.y, .6, .6, .6);
     for (const x of [6, -6]) for (const z of [6.5, -6.5]) { A('cube', M, '#272b2b', x / 2, 3.6, z / 2, 9, .9, .9, 0, x * z > 0 ? -.82 : .82); A('trunk', M, '#1a1c1c', x, 4.4, z, .8, 2, .8); A('cube', M, '#8d9490', x, 5.6, z, 9.5, .25, .8, 0, t + x) } if (u.mz > 0) muzzle(u, u.aim, 8, y + 1, .7)
   }
@@ -511,6 +521,7 @@ function frame(s, dt) { KIPAS.count = 0;
     A('trunk', M, '#8d9498', -10, 33, -6, .7, 32, .7); A('cube', M, '#a3382a', -5.5, 45, -6, 9, 6, .5, 0, Math.sin(s.tm * 3) * .25); A('cube', M, '#6b7553', 8, 20, -3, 9, 4, 8); A('trunk', M, '#b9b5a3', 8, 25, -3, 4.4, 1, 4.4, 1.1); G('#ff5a3a', s.pos.x - 10, 49.5, s.pos.y - 14, .9, .9, .9) }
   if (s.heli) { const h = s.heli, M = root(h.x, h.h * 1.2, h.y, .35), q = '#46503a'; A('ball', M, q, 0, 11, 0, 19, 8, 8); A('ball', M, '#2a3538', 11, 12, 0, 9, 6, 6.6); A('trunk', M, q, -27, 13, 0, 2, 30, 2, 0, 0, Math.PI / 2); A('cube', M, q, -41, 18, 0, 6, 12, 1.2, 0, 0, .3); A('cube', M, '#1d211a', -1, 10, 7.4, 11, 9, 1.4); A('cube', M, '#b9b5a3', -12, 13, 7, 5, 5, .8); A('cube', M, '#8a2f25', -12, 13, 7.5, 3.6, 1.2, .6); A('cube', M, '#8a2f25', -12, 13, 7.5, 1.2, 3.6, .6); for (const z of [6, -6]) { A('cube', M, '#22251f', 0, .6, z, 32, 1, 1); for (const x of [-8, 8]) A('limb', M, '#22251f', x, 6, z * .8, .6, 6, .6) } A('trunk', M, '#22251f', 0, 20, 0, 1.4, 4, 1.4); for (const r of [0, Math.PI / 2]) A('cube', M, '#1d211a', 0, 22, 0, 76, .5, 2.4, 0, s.tm * 22 + r); baling(h.x, h.h * 1.2 + 22.4, h.y, 38, h.h); if (s.gelap > .12) G('#fff6dc', h.x + 17, h.h * 1.2 + 8, h.y + 6, 1.6, 1.6, 1.6) }
   for (const j of s.jet || []) pesawat(j);
+  for (const b of s.lesat || []) for (let i = 0; i < 5; i++) { const t = b.t / b.T - i * .018, r = b.kal > 40 ? 2.2 : b.kal > 25 ? 1.4 : .9; if (t > 0) G(i ? '#ff9a3a' : '#fff2c0', b.x0 + (b.x - b.x0) * t, b.h0 * (1 - t) + 2, b.y0 + (b.y - b.y0) * t, r, r, r) }
   for (const q of s.kepul || []) { const t = q.t / q.T; K(t < .06 && q.q < .5 ? '#ffb45a' : q.c, q.x, q.h, q.y, q.r * (.6 + t * 2.4) * (t > .6 ? (1 - t) / .4 : 1)) }
   for (const n of s.nyala2 || []) { const t = n.t / n.T, r = n.r * (.5 + t * .7); G('#fff6d8', n.x, n.h, n.y, r * .6, r * .7, r * .6); G('#ffc04a', n.x, n.h + r * .3, n.y, r, r * .9, r); G('#ff7a2a', n.x, n.h + r * .9, n.y, r * .8, r, r * .8); sinar(n.x, n.h + 5, n.y, 2.6 * t) }
   for (const c of s.pick) G('#e3b440', c.x, 3 + Math.sin(s.tm * 5 + c.x), c.y, 1.7, 1.7, .6, s.tm * 4);
@@ -554,7 +565,7 @@ function skala() { k = Math.max(1.5, Math.min(vw / 150, vh / (vh < 520 ? 150 : 2
 let slow = 0; function perf(ms) { if (ms > 250) return; slow = Math.max(0, slow + (ms > 30 ? 1 : -1.5)); if (slow > 70 && quality) { slow = 0; quality--; if (!quality) { sun.castShadow = false } size() } }
 /* foto prajurit untuk tombol dan markas */
 function portrait(kd) {
-  const W2 = 96, H2 = 108, rt = new T3.WebGLRenderTarget(W2, H2, { samples: 4 }), cam = new T3.OrthographicCamera(-1, 1, 1, -1, 1, 400), tank = kd == 'panser' || !!MOTOR[kd], hh = tank ? { howitzer: 25, panser: 21, tank: 25, rantis: 18, peluncur: 26, heli: 27, drone: 10.5, truk: 29, cinuk: 45, littlebird: 28, herkules: 62, parasut: 34, patroli: 30, korvet: 47, fregat: 60 }[kd] : 8.2; for (const n in IN) IN[n].n = 0; gn = 0;
+  const W2 = 96, H2 = 108, rt = new T3.WebGLRenderTarget(W2, H2, { samples: 4 }), cam = new T3.OrthographicCamera(-1, 1, 1, -1, 1, 400), tank = kd == 'panser' || !!MOTOR[kd], hh = tank ? { howitzer: 25, panser: 21, tank: 25, rantis: 18, peluncur: 26, heli: 27, drone: 10.5, truk: 29, cinuk: 45, littlebird: 28, herkules: 62, ac130: 62, parasut: 34, patroli: 30, korvet: 47, fregat: 60 }[kd] : 8.2; for (const n in IN) IN[n].n = 0; gn = 0;
   noMag = 0; const u = { ai: 1, st: kd == 'kal50' ? 1 : 0, w: kd, lv: 1, h: 0, mv: 0, k: kd, x: -5000, y: -5000, an: 0, am: 0, fl: 0, aim: 1.1, tz: 1, f3: tank ? .5 : 1.1, ta: .5 }; if (tank) u.aim = .5; unit(u, kd == 'kal50' ? 1 : 0);
   for (const n in IN) { IN[n].m.count = IN[n].n; IN[n].x.count = IN[n].o.count = 0; IN[n].m.instanceMatrix.clearUpdateRanges(); IN[n].m.instanceColor.clearUpdateRanges(); IN[n].m.instanceMatrix.needsUpdate = IN[n].m.instanceColor.needsUpdate = true } glow.count = kab.count = KIPAS.count = 0;
   cam.left = -hh * W2 / H2; cam.right = -cam.left; cam.top = hh; cam.bottom = -hh; cam.position.set(-5000 + 60, 60, -5000 + 110); cam.lookAt(-5000, kd == 'drone' ? 3 : kd == 'parasut' ? 28 : tank ? 9 : 12.6, -5000); cam.updateProjectionMatrix();
