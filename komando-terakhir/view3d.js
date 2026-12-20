@@ -98,7 +98,7 @@ function groundTex(z, hg) {
   const t = new T3.CanvasTexture(c); t.colorSpace = T3.SRGBColorSpace; t.anisotropy = 4; return t
 }
 let group = null;
-const plane = (w, d, x, y, z, mat) => { const m = new T3.Mesh(new T3.PlaneGeometry(w, d), mat); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.receiveShadow = true; group.add(m); return m };
+const plane = (w, d, x, y, z, mat) => { const m = new T3.Mesh(new T3.PlaneGeometry(w, d), mat); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.receiveShadow = true; m.renderOrder = 1.5; group.add(m); return m };
 function build(w) {
   if (group) { scene.remove(group); group.traverse(o => { o.geometry?.dispose(); o.material?.map?.dispose(); o.material?.dispose() }) }
   world = w; group = new T3.Group(); acc = { p: [], n: [], c: [] }; decN = 0; dec.count = 0;
@@ -145,30 +145,43 @@ function A(kind, p, col, x, y, z, sx, sy, sz, rx = 0, ry = 0, rz = 0) {
 function G(col, x, y, z, sx, sy, sz, ry = 0) { if (gn >= 900) return; glow.setMatrixAt(gn, m1.compose(v1.set(x, y, z), q1.setFromEuler(e1.set(0, ry, 0)), v2.set(sx, sy, sz))); glow.instanceColor.array.set(lin(col), gn++ * 3) }
 /* orang menghadap +X; kaki dua ruas supaya lutut menekuk */
 function human(M, o, ph, amp) {
+  const c = (o.kn || 0) * (1 - Math.min(1, amp * 1.6)), pr = o.pr || 0, dn = 3.1 * c; amp *= 1 - pr * .45;
   const bob = Math.abs(Math.cos(ph)) * amp * .7, w = o.w || 1, B0 = J(M, 0, bob, 0), H = new T3.Matrix4().copy(B0);
-  for (const s of [1, -1]) { const a = Math.sin(ph) * s * amp, t = J(H, 0, 8.3, 1.45 * w * s, 0, 0, a + (o.crouch || 0)); A('limb', t, o.pant, 0, .3, 0, 1.45 * w, 4.6, 1.4 * w); const kn = J(t, 0, -4.1, 0, 0, 0, -Math.max(0, -Math.cos(ph) * s) * amp * 1.5 - amp * .15 - (o.crouch || 0) * 1.6); A('limb', kn, o.shin || o.pant, 0, .2, 0, 1.1 * w, 4, 1.05 * w); A('cube', kn, o.boot || '#26231f', .6, -3.9, 0, 3.2, 1.1, 1.7) }
-  const L = new T3.Matrix4().copy(J(H, 0, 8, 0, 0, 0, -(o.lean || 0)));
+  for (const s of [1, -1]) { const a = Math.sin(ph) * s * amp, t = J(H, 0, 8.3 - dn, 1.45 * w * s, pr * .22 * -s, 0, a + (s > 0 ? 1.35 : -.1) * c); A('limb', t, o.pant, 0, .3, 0, 1.45 * w, 4.6, 1.4 * w); const kn = J(t, 0, -4.1, 0, 0, 0, -Math.max(0, -Math.cos(ph) * s) * amp * 1.5 - amp * .15 - (s > 0 ? 1.35 : 1.45) * c); A('limb', kn, o.shin || o.pant, 0, .2, 0, 1.1 * w, 4, 1.05 * w); A('cube', kn, o.boot || '#26231f', .6, -3.9, 0, 3.2, 1.1, 1.7) }
+  const L = new T3.Matrix4().copy(J(H, 0, 8 - dn, 0, 0, 0, -(o.lean || 0) - .16 * c - amp * .22 * (1 - pr) * (o.gun ? 1 : 0) + (o.rc || 0) * .05 + pr * .12));
   A('trunk', L, o.pant, 0, .3, 0, 1.75 * w, 1.6, 2.5 * w); A('trunk', L, o.coat, 0, 3.4, 0, 1.95 * w, 5.8, 3 * w);
   if (o.vest) { A('cube', L, o.vest, .1, 3.6, 0, 4.1 * w, 4.2, 5 * w); for (const z of [-1.5, 0, 1.5]) A('cube', L, o.pouch || o.vest, 2.2 * w, 2.5, z, .9, 1.5, 1.2) }
   if (o.pack) A('cube', L, o.pack, -2.7 * w, 3.9, 0, 2.2, 4.8, 4); if (o.tank) for (const z of [-1.1, 1.1]) A('trunk', L, o.tank, -2.9, 4, z, 1.1, 5.6, 1.1);
   if (o.cross) { A('cube', L, '#b9382b', -3.9, 4, 0, .3, 3, 1); A('cube', L, '#b9382b', -3.9, 4, 0, .3, 1, 3) }
-  A('limb', L, o.skin, 0, 7.4, 0, .8, 1.5, .8); const hd = J(L, .25 + (o.hx || 0), 8.5, 0, 0, o.look || 0, o.tilt || 0);
+  A('limb', L, o.skin, 0, 7.4, 0, .8, 1.5, .8); const hd = J(L, .25 + (o.hx || 0), 8.5, 0, 0, o.look || 0, (o.tilt || 0) + pr * 1.15 - (o.gun && !pr ? .1 : 0));
   A('ball', hd, o.skin, 0, 0, 0, 1.55, 1.85, 1.45);
   if (o.beret) { A('ball', hd, o.beret, -.15, 1.2, .25, 1.95, .8, 1.95); A('cube', L, o.beret, .1, 7, 0, 3.2, 1.1, 3.4) }
   else if (o.helm) { A('ball', hd, o.helm, -.1, .65, 0, 1.95, 1.55, 1.9); A('cube', hd, o.helm, 1.2, .75, 0, 1.6, .35, 2.8); if (o.mask) { A('cube', hd, '#1d2322', 1.2, -.1, 0, .9, 1.1, 2.1); A('trunk', hd, '#3a3d39', 1.6, -1, 0, .55, .9, .55) } }
   else { A('ball', hd, o.hair, -.35, .6, 0, 1.6, 1.5, 1.6); if (o.eye) for (const z of [.55, -.55]) A('cube', hd, o.eye, 1.4, .1, z, .35, .4, .45) }
-  for (const s of [1, -1]) { let az, ay = 0, el = 0; if (o.arms == 'gun') { az = s > 0 ? 1.0 : 1.3; ay = s > 0 ? .15 : .55 * -s; el = s > 0 ? .75 : .25 } else if (o.arms == 'grab') { az = 1.35 + Math.sin(ph * .5 + s) * .22 + (o.swing || 0); el = .15; ay = .1 * s } else { az = -Math.sin(ph) * s * amp * .9; el = .35 + amp * .4 }
+  for (const s of [1, -1]) { let az, ay = 0, el = 0; if (o.arms == 'gun') { az = s > 0 ? 1.0 : 1.3; ay = s > 0 ? .15 : .55 * -s; el = s > 0 ? .75 : .25; az += pr * 1.2; if (o.rl && s < 0) { az -= .35 + Math.sin(o.rl * 9) * .25; el += .8 } } else if (o.arms == 'grab') { az = 1.35 + Math.sin(ph * .5 + s) * .22 + (o.swing || 0); el = .15; ay = .1 * s } else { az = -Math.sin(ph) * s * amp * .9; el = .35 + amp * .4 }
     const sh = J(L, 0, 6, 2.9 * w * s, 0, ay, az); A('limb', sh, o.coat, 0, .4, 0, 1.12 * w, 3.5, 1.08 * w); const e = J(sh, 0, -2.9, 0, 0, 0, el); A('limb', e, o.sleeve || o.coat, 0, .2, 0, .9 * w, 2.9, .85 * w); A('ball', e, o.glove || o.skin, 0, -3, 0, .75 * w, .8 * w, .75 * w) }
-  if (o.gun) { const q = J(L, 3.6, 4.6, .6, 0, 0, o.lean || 0); o.gun(q) }
+  if (o.gun) { const k2 = (o.rc || 0) * .9, q = J(L, 3.6 - pr * 2.2 - k2 * (1 - pr), 4.6 + pr * 5.4 - k2 * pr, .6, 0, 0, (o.lean || 0) + .16 * c + amp * .22 * (1 - pr) + pr * Math.PI / 2 * .93 + (o.rl ? .45 : 0)); o.gun(q) }
 }
-const GUN = { ar: q => { A('cube', q, '#232626', 1, 0, 0, 7, 1.1, .8); A('cube', q, '#1a1c1c', 5.8, .15, 0, 4, .45, .45); A('cube', q, '#33342f', -3, -.4, 0, 2.6, 1.3, .7); A('cube', q, '#1a1c1c', 1.2, -1.3, 0, .9, 1.9, .6) },
+let att = {}, noMag = 0;
+const extra = q => { if (att.scope) { A('cube', q, '#1a1c1c', .8, 1.05, 0, 2.4, .8, .7); A('cube', q, '#7fb4c0', 2.1, 1.05, 0, .2, .5, .5) } if (att.laser) A('cube', q, '#8a2f25', 4.6, -.45, 0, 1.4, .5, .5) };
+const GUN = { smg: q => { A('cube', q, '#232626', .6, 0, 0, 4.4, 1.2, .9); A('cube', q, '#1a1c1c', 3.4, .1, 0, 1.8, .6, .6); A('cube', q, '#33342f', -2.4, .1, 0, 1.8, .4, .4); if (!noMag) A('cube', q, '#1a1c1c', .4, -1.7, 0, .7, 2.6, .5); extra(q) },
+  ar: q => { extra(q); A('cube', q, '#232626', 1, 0, 0, 7, 1.1, .8); A('cube', q, '#1a1c1c', 5.8, .15, 0, 4, .45, .45); A('cube', q, '#33342f', -3, -.4, 0, 2.6, 1.3, .7); if (!noMag) { if (att.drum) A('ball', q, '#1a1c1c', 1.2, -1.5, 0, 1.3, 1.3, .8); else A('cube', q, '#1a1c1c', 1.2, -1.3, 0, .9, 1.9, .6) } },
   sn: q => { A('cube', q, '#4b4434', 0, 0, 0, 8, 1.1, .8); A('cube', q, '#1a1c1c', 7.5, .2, 0, 8, .4, .4); A('cube', q, '#1a1c1c', .6, 1.1, 0, 3.4, .7, .7) },
-  mg: q => { A('cube', q, '#232626', 1, -.2, 0, 7.6, 1.8, 1.4); A('trunk', q, '#3a3d39', 7, 0, 0, .55, 6, .55, 0, 0, Math.PI / 2); A('cube', q, '#6a5a2e', .8, -1.6, .9, 2.2, 2, 1.8) },
+  mg: q => { A('cube', q, '#232626', 1, -.2, 0, 7.6, 1.8, 1.4); A('trunk', q, '#3a3d39', 7, 0, 0, .55, 6, .55, 0, 0, Math.PI / 2); if (!noMag) A('cube', q, '#6a5a2e', .8, -1.6, .9, 2.2, 2, 1.8); A('limb', q, '#3a3d39', 7, 0, .4, .22, 3.4, .22, -.35); A('limb', q, '#3a3d39', 7, 0, -.4, .22, 3.4, .22, .35); if (att.scope) A('cube', q, '#1a1c1c', .8, 1.3, 0, 2.2, .8, .7) },
+  sg: q => { A('cube', q, '#2a2420', 2.6, .2, 0, 8, .7, .7); A('cube', q, '#6b4a2e', 1.6, -.6, 0, 3, .8, .9); A('cube', q, '#6b4a2e', -3, -.5, 0, 2.8, 1.3, .7) },
+  gl: q => { A('trunk', q, '#33382a', 0, 0, 0, 1.6, 2.6, 1.6, 0, 0, Math.PI / 2); A('trunk', q, '#1f211c', 4, .2, 0, .9, 5, .9, 0, 0, Math.PI / 2); A('cube', q, '#33342f', -3, -.2, 0, 3, 1, .8) },
+  rl: q => { A('trunk', q, '#59603c', 1, 2.2, 0, 1.25, 17, 1.25, 0, 0, Math.PI / 2); A('trunk', q, '#2b2e26', -7.6, 2.2, 0, 1.7, 1.6, 1.7, 0, 0, Math.PI / 2); A('cube', q, '#1a1c1c', 1.4, .4, 0, .9, 2.2, .8); A('cube', q, '#1a1c1c', 2.5, 3.7, .6, 1.8, 1, .7); if (!noMag) A('limb', q, '#8a3a2a', 9, 2.2, 0, 1.3, 3, 1.3, 0, 0, Math.PI / 2) },
+  hb: q => { A('cube', q, '#202322', 0, 0, 0, 7, 2, 1.8); A('trunk', q, '#33383a', 8.5, .2, 0, .6, 11, .6, 0, 0, Math.PI / 2); A('trunk', q, '#1a1c1c', 5, .2, 0, 1, 3.4, 1, 0, 0, Math.PI / 2); A('cube', q, '#1a1c1c', -4.2, 0, 0, 1, 1.4, 2.6); if (!noMag) { A('cube', q, '#5a5d35', .4, -.6, 2.6, 3, 2.8, 3); A('cube', q, '#c9a24a', .4, 1, 1.5, 1.6, .5, 1.6) } if (att.scope) A('cube', q, '#1a1c1c', -.4, 1.6, 0, 2.6, .9, .8) },
   fl: q => { A('cube', q, '#2c2e2c', .6, 0, 0, 7, 1.2, 1); A('trunk', q, '#7a3a2c', 5.6, 0, 0, .9, 3.4, .9, 0, 0, Math.PI / 2) } };
+const GW = { cmd: 'ar', penembak: 'ar', medis: 'smg', jitu: 'sn', berat: 'mg', api: 'fl', gebrak: 'sg', pelontar: 'gl', basoka: 'rl', kal50: 'hb' };
 const SK = '#b98f6e', LOOK = {
+  gebrak: { pant: '#46402f', coat: '#5f5138', vest: '#362c20', skin: SK, helm: '#4a3b2c', glove: '#26231f', gun: GUN.sg },
+  pelontar: { pant: '#434c38', coat: '#515e47', vest: '#75592a', skin: SK, helm: '#4a5638', glove: '#26231f', gun: GUN.gl, pack: '#343c25' },
+  basoka: { pant: '#4e5035', coat: '#606347', vest: '#403f27', skin: SK, helm: '#665a32', glove: '#26231f', gun: GUN.rl, pack: '#6b3527' },
+  kal50: { pant: '#353e43', coat: '#414f56', vest: '#252d32', skin: SK, helm: '#2d3a44', glove: '#1b1d1e', gun: GUN.hb, pack: '#75592a', w: 1.12 },
   cmd: { pant: '#3b4031', coat: '#4a513a', vest: '#2d3125', skin: SK, beret: '#a3352a', glove: '#26231f', gun: GUN.ar, pack: '#33382a' },
   penembak: { pant: '#4a5140', coat: '#545c45', vest: '#353b2c', skin: SK, helm: '#4c5440', glove: '#26231f', gun: GUN.ar, pack: '#3d4433' },
-  medis: { pant: '#50595a', coat: '#a5a393', vest: '#7d7c70', skin: SK, helm: '#c9c5b4', glove: '#d8d4c4', gun: GUN.ar, pack: '#c9c5b4', cross: 1 },
+  medis: { pant: '#50595a', coat: '#a5a393', vest: '#7d7c70', skin: SK, helm: '#c9c5b4', glove: '#d8d4c4', gun: GUN.smg, pack: '#c9c5b4', cross: 1 },
   jitu: { pant: '#57513a', coat: '#645d42', vest: '#4a4530', skin: SK, helm: '#59603c', glove: '#3a3628', gun: GUN.sn, pack: '#4c5233' },
   berat: { pant: '#2f363b', coat: '#3b444a', vest: '#23292d', skin: SK, helm: '#2c3338', glove: '#1b1d1e', gun: GUN.mg, pack: '#4b3a26', w: 1.15 },
   api: { pant: '#a98726', coat: '#b89530', skin: '#8f7730', helm: '#b89530', mask: 1, boot: '#2a2b28', glove: '#2a2b28', gun: GUN.fl, tank: '#7a3a2c' } };
@@ -183,16 +196,55 @@ const turn = (e, want, sp) => { let d = (want - (e.f3 ?? want)) % TAU; if (d > M
 function heading(e, aim) { const dx = e.x - (e.x3 ?? e.x), dz = e.y - (e.y3 ?? e.y), mv = Math.hypot(dx, dz); e.x3 = e.x; e.y3 = e.y; e.am = (e.am || 0) + ((mv > .05 && mv < 12 ? 1 : 0) - (e.am || 0)) * .25; return turn(e, aim != null ? aim : mv > .05 ? Math.atan2(dz, dx) : e.f3 ?? .8, .22) }
 const R = new T3.Matrix4(), R2 = new T3.Matrix4();
 const root = (x, y, z, a, s = 1, rz = 0) => R.compose(v1.set(x, y, z), q1.setFromEuler(e1.set(0, -a, rz, 'YXZ')), v2.set(s, s, s));
+const PI2 = Math.PI / 2, tiang = (M, c, x, y, z, r, l) => A('trunk', M, c, x, y, z, r, l, r, 0, 0, PI2);
+const roda = (M, x, z, r) => { A('trunk', M, '#1b1c1b', x, r, z, r, 2.6, r, PI2); A('trunk', M, '#4c4e48', x, r, z, r * .45, 3, r * .45, PI2) };
+const menara = (u, y, a) => R2.copy(root(u.x, y, u.y, u.down ? a : u.tz ? u.ta = u.aim : u.ta ?? a));
+/* kendaraan selain panser */
+const MOTOR = {
+  rantis(u) {
+    const a = heading(u, null), M = root(u.x, 0, u.y, a), c = '#8a7d5a', d = '#766a4b';
+    for (const z of [7, -7]) for (const x of [-10, 10]) roda(M, x, z, 3.8);
+    A('cube', M, d, 0, 6, 0, 32, 4, 13); A('cube', M, c, 10.5, 8.8, 0, 10, 2.6, 12.6); A('cube', M, c, -3, 11, 0, 17, 6.4, 13); A('cube', M, '#23292b', 5.4, 11.8, 0, 1, 3.6, 11, 0, 0, .25); for (const z of [6.6, -6.6]) for (const x of [-7.4, .4]) A('cube', M, '#23292b', x, 12, z, 5.4, 2.8, .4);
+    A('cube', M, d, -13.5, 9.4, 0, 6, 3.4, 12.4); A('cube', M, '#2b2e26', 16.4, 6, 0, 1.4, 3, 13); for (const z of [4.6, -4.6]) A('cube', M, '#e8dcae', 15.8, 9, z, .6, 1.4, 1.8);
+    const t = menara(u, 14.2, a); A('trunk', t, '#5e553b', 0, .5, 0, 4.4, 1, 4.4); A('trunk', t, '#4a513a', -2, 3, 0, 1.6, 4.4, 2); A('ball', t, '#4c5440', -2, 6.4, 0, 1.8, 1.6, 1.8); A('cube', t, d, 3, 4, 2.8, .7, 4, 3); A('cube', t, d, 3, 4, -2.8, .7, 4, 3); GUN.hb(J(t, 4 - (u.rc || 0), 4.6, 0)); if (u.mz > 0) muzzle(u, u.aim, 19, 19, 1.4)
+  },
+  tank(u) {
+    const a = heading(u, null), M = root(u.x, 0, u.y, a), c = '#59623f', d = '#474f33', roll = (u.an || 0) * 3;
+    for (const z of [10.5, -10.5]) { A('cube', M, '#1d1e1b', 0, 4.4, z, 44, 5.4, 6); A('cube', M, '#1d1e1b', 0, 4, z, 36, 8, 6); for (let x = -15; x <= 15; x += 7.5) A('trunk', M, '#4c4e48', x, 3.8, z, 2.9, 6.4, 2.9, PI2, roll); A('cube', M, d, 0, 8.6, z, 46, 1.4, 7) }
+    A('cube', M, c, 0, 8, 0, 42, 6, 16); A('cube', M, c, 20.5, 8, 0, 8, 5, 15.8, 0, 0, -.6); A('cube', M, d, -16, 11.4, 0, 10, 1.4, 15); for (const z of [5, -5]) A('cube', M, '#23251d', -17, 12.2, z, 6, .6, 4);
+    const t = menara(u, 11.4, a), k = (u.kc || 0) * 4; A('cube', t, '#626c46', -1, 3.2, 0, 19, 5.4, 14); A('cube', t, '#626c46', 8, 3, 0, 8, 4.4, 10, 0, 0, -.28); A('cube', t, d, -12, 3.4, 0, 5, 4, 13); tiang(t, '#3d4430', 13 - k, 3.4, 0, 1.9, 5); tiang(t, '#4a5236', 22 - k, 3.4, 0, 1.05, 19); tiang(t, '#2b2e26', 32 - k, 3.4, 0, 1.6, 3.4);
+    A('trunk', t, d, -3, 6.6, 3.4, 3, 1.6, 3); A('cube', t, '#202322', 1.6, 8.4, 3.4, 6, .9, .9); A('limb', t, '#22251f', -11, 16, -5, .16, 11, .16); if (u.kc > .86) muzzle(u, u.aim, 36, 15, 3); else if (u.mz > 0) muzzle(u, u.aim, 8, 20)
+  },
+  heli(u) {
+    const a = heading(u, u.tz ? u.aim : null), y = u.h || 0, M = root(u.x, y, u.y, a, 1, u.down ? .12 : -.16 * (u.am || 0)), c = '#4a523b', d = '#3a412f', t = performance.now() / 1000 * (u.down ? 2 : 24);
+    A('ball', M, c, 4, 9, 0, 15, 6, 4.6); A('ball', M, '#26343a', 12, 10.6, 0, 6.4, 4, 3.4); A('ball', M, '#26343a', 6, 13, 0, 5.4, 4, 3.3); A('cube', M, c, -6, 11, 0, 14, 7, 7); A('trunk', M, c, -24, 11, 0, 1.6, 28, 1.6, 0, 0, PI2); A('cube', M, d, -37, 16, 0, 5, 12, 1, 0, 0, .35); A('cube', M, d, -35, 11, 0, 4, .7, 11);
+    for (const z of [5.4, -5.4]) A('trunk', M, d, -7, 14, z, 2, 10, 2, 0, 0, PI2); A('cube', M, d, -2, 8, 0, 6, 1, 26); for (const z of [8, -8]) tiang(M, '#2b2e26', -1, 6, z, 1.9, 9); for (const z of [12, -12]) tiang(M, '#8f8a6c', -1, 6.6, z, .9, 9);
+    tiang(M, '#1d201c', 13, 3.4, 0, .6, 9); A('ball', M, '#2b2e26', 15, 6, 0, 2, 1.8, 1.8); for (const z of [4.4, -4.4]) { A('limb', M, '#22251f', 4, 5, z, .6, 5, .6); A('ball', M, '#1b1c1b', 4, .4, z, 1.8, 1.8, 1) } A('trunk', M, '#22251f', -4, 17, 0, 1.2, 4, 1.2);
+    for (const q of [0, PI2]) A('cube', M, '#1d211a', -4, 19.4, 0, 66, .5, 2.2, 0, t + q); for (const q of [0, PI2]) A('cube', M, '#1d211a', -38, 19, 1.4, 12, 1, .4, 0, 0, t * 1.4 + q); if (u.mz > 0) muzzle(u, u.aim, 18, y + 3, 1.3)
+  },
+  drone(u) {
+    const a = heading(u, u.tz ? u.aim : null), y = (u.h || 0) + (u.down ? 0 : Math.sin(performance.now() / 300 + u.lv) * 1.2), M = root(u.x, y, u.y, a, 1, u.down ? .3 : -.2 * (u.am || 0)), t = performance.now() / 1000 * (u.down ? 2 : 40);
+    A('cube', M, '#34393a', 0, 3, 0, 8, 2.6, 4.6); A('cube', M, '#565d5c', -.4, 4.8, 0, 5, 1.2, 3.4); A('ball', M, '#1a1c1c', 4.2, 2, 0, 1.4, 1.4, 1.4); tiang(M, '#1a1c1c', 4, .9, 0, .4, 6); G(u.down ? '#5a2018' : '#ff4a30', u.x, y + 5.8, u.y, .6, .6, .6);
+    for (const x of [6, -6]) for (const z of [6.5, -6.5]) { A('cube', M, '#272b2b', x / 2, 3.6, z / 2, 9, .9, .9, 0, x * z > 0 ? -.82 : .82); A('trunk', M, '#1a1c1c', x, 4.4, z, .8, 2, .8); A('cube', M, '#8d9490', x, 5.6, z, 9.5, .25, .8, 0, t + x) } if (u.mz > 0) muzzle(u, u.aim, 8, y + 1, .7)
+  }
+};
 function unit(u, dt) {
-  flash = u.fl > 0 ? .35 : 0; team = lin('#86b0c4');
+  flash = u.fl > 0 ? .35 : 0; team = lin('#86b0c4'); noMag = u.rl > .4;
+  if (MOTOR[u.k]) { MOTOR[u.k](u); if (u.down) G('#3a3a36', u.x, 22 + Math.sin(performance.now() / 300) * 3, u.y, 5, 6, 5); noMag = 0; return }
   if (u.k == 'panser') { const a = heading(u, null), M = root(u.x, 0, u.y, a); for (const z of [9, -9]) for (const x of [-15, -5, 5, 15]) { A('trunk', M, '#1b1c1b', x, 3.4, z, 3.5, 3, 3.5, Math.PI / 2); A('trunk', M, '#4c4e48', x, 3.4, z, 1.6, 3.4, 1.6, Math.PI / 2) } A('cube', M, '#4a5239', 0, 7, 0, 42, 6, 16); A('cube', M, '#556046', -1, 11, 0, 34, 4, 17); A('cube', M, '#424a33', 19, 9.4, 0, 8, 4, 14, 0, 0, -.5); A('cube', M, '#23292b', 16.2, 11.6, 3.5, 2, 1.6, 4); A('cube', M, '#b9b5a3', -8, 10.5, 8.8, 6, 5, .4); A('cube', M, '#8a2f25', -8, 10.5, 9, 4.4, 1.4, .4); A('cube', M, '#8a2f25', -8, 10.5, 9, 1.4, 4.4, .4);
-    const t = R2.copy(root(u.x, 13, u.y, u.down ? a : u.tz ? u.ta = u.aim : u.ta ?? a)); A('trunk', t, '#4e573c', -1, 2, 0, 7, 4.5, 6.4); A('trunk', t, '#2c2f28', 12, 2.2, 0, .9, 18, .9, 0, 0, Math.PI / 2); A('cube', t, '#22251f', 21, 2.2, 0, 3, 2.2, 2.2); if (u.mz > 0) muzzle(u, u.aim, 24, 15); if (u.down) G('#3a3a36', u.x, 20 + Math.sin(performance.now() / 300) * 3, u.y, 5, 6, 5); return }
+    const t = R2.copy(root(u.x, 13, u.y, u.down ? a : u.tz ? u.ta = u.aim : u.ta ?? a)); A('trunk', t, '#4e573c', -1, 2, 0, 7, 4.5, 6.4); A('trunk', t, '#2c2f28', 12 - (u.kc || 0) * 3, 2.2, 0, .9, 18, .9, 0, 0, Math.PI / 2); A('cube', t, '#22251f', 21, 2.2, 0, 3, 2.2, 2.2); if (u.mz > 0) muzzle(u, u.aim, 24, 15); if (u.down) G('#3a3a36', u.x, 20 + Math.sin(performance.now() / 300) * 3, u.y, 5, 6, 5); return }
   if (u.k == 'turet') { const M = root(u.x, 0, u.y, 0); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; A('ball', M, i % 2 ? '#8f8163' : '#857757', Math.cos(a) * 9, 2, Math.sin(a) * 9, 4.4, 2.2, 3, 0, -a + Math.PI / 2); if (i % 4 != 1) A('ball', M, '#9a8c6c', Math.cos(a + .4) * 8.6, 5, Math.sin(a + .4) * 8.6, 4, 2, 2.8, 0, -a + 1.2) } const t = root(u.x, 0, u.y, heading(u, u.tz ? u.aim : null)); for (const a of [0, 2.1, 4.2]) A('limb', t, '#33342f', 0, 9, 0, .5, 10, .5, Math.sin(a) * .5, 0, Math.cos(a) * .5); GUN.mg(J(t, 1, 10, 0)); if (u.mz > 0) muzzle(u, u.aim, 13, 10); return }
-  const o = LOOK[u.k], a = heading(u, !u.down && u.tz ? u.aim : null); o.arms = 'gun';
-  if (u.down) { human(root(u.x, 1.6, u.y, a, 1, Math.PI / 2), { ...o, gun: null, arms: '' }, .6, .25); return }
-  human(root(u.x, 0, u.y, a), o, (u.an || 0) * 1.5, u.am * .62); if (u.mz > 0) muzzle(u, a, u.k == 'jitu' ? 17 : 13, 12.5)
+  const o = LOOK[u.k], cv = !u.mv && u.cv, balik = cv && cv.h == 2 && !u.tz, W = u.w || u.k, tripod = W == 'kal50' && !u.mv && !u.down, a = heading(u, u.down ? null : u.tz ? u.aim : balik ? Math.atan2(-cv.dy, -cv.dx) : cv ? Math.atan2(cv.dy, cv.dx) : null); o.arms = 'gun'; o.gun = tripod ? null : GUN[GW[W]]; if (u.k == 'cmd') o.tank = W == 'api' ? '#7a3a2c' : 0;
+  /* di balik pelindung: merunduk saat isi ulang atau menunggu, mengintip saat menembak; di tembok tinggi: bersandar */
+  const wk = u.st == 1 ? balik ? .12 : cv && u.tz && !(u.rl > 0) ? .55 : 1 : 0, e = Math.min(1, dt * 9); u.kn3 = (u.kn3 || 0) + (wk - (u.kn3 || 0)) * e; u.pr3 = (u.pr3 || 0) + ((u.st == 2 ? 1 : 0) - (u.pr3 || 0)) * Math.min(1, dt * 6);
+  o.kn = u.kn3; o.pr = u.pr3; o.rc = u.rc || 0; o.rl = u.rl > 0 ? u.rl : 0; noMag = u.rl > .4; const pr = u.pr3, mundur = (cv ? 19 : 8) * pr, hh = 12.5 - 3.6 * u.kn3 - 9 * pr;
+  if (u.down) { human(root(u.x, 1.6, u.y, a, 1, Math.PI / 2), { ...o, gun: null, arms: '', kn: 0, pr: 0 }, .6, .25); noMag = 0; return }
+  human(root(u.x - Math.cos(a) * mundur, 1.9 * pr, u.y - Math.sin(a) * mundur, a, 1, -Math.PI / 2 * .93 * pr), o, (u.an || 0) * 1.5, u.am * .62); noMag = 0;
+  if (u.mz > 0) muzzle(u, a, ({ jitu: 17, medis: 9, kal50: 23 }[W] || 13) + pr * 3, tripod ? 8 - pr * 3 : W == 'basoka' ? hh + 3 : hh, { berat: 1.35, jitu: 1.6, medis: .7, gebrak: 1.6, basoka: 2.2, kal50: 1.7 }[W]);
+  if (tripod) { noMag = u.rl > .4; const y = 8 - pr * 3, t = root(u.x + Math.cos(a) * (9 - (u.rc || 0)), 0, u.y + Math.sin(a) * (9 - (u.rc || 0)), a); for (const q of [.5, -.5, Math.PI]) A('limb', t, '#33342f', Math.cos(q) * .5, y, Math.sin(q) * .5, .45, y + 1.6, .45, -Math.sin(q) * .75, 0, Math.cos(q) * .75); GUN.hb(J(t, 0, y, 0)); noMag = 0 }
+  if (att.laser && u.tz && (W == 'cmd' || W == 'penembak') && !(u.rl > 0)) G('#ff3a2a', u.x + Math.cos(a) * 36, hh, u.y + Math.sin(a) * 36, 23, .13, .13, -a)
 }
-function muzzle(u, a, r, h) { if (u.k == 'api') return; const x = u.x + Math.cos(a) * r, z = u.y + Math.sin(a) * r, s = rand(.8, 1.4); G('#ffe9a0', x, h, z, 2.6 * s, 1.3 * s, 1.3 * s, -a); G('#ff9a3a', x + Math.cos(a) * 2, h, z + Math.sin(a) * 2, 3 * s, .8, .8, -a) }
+function muzzle(u, a, r, h, f = 1) { if (u.w == 'api') return; const x = u.x + Math.cos(a) * r, z = u.y + Math.sin(a) * r, s = rand(.8, 1.4) * f; G('#ffe9a0', x, h, z, 2.6 * s, 1.3 * s, 1.3 * s, -a); G('#ff9a3a', x + Math.cos(a) * 2, h, z + Math.sin(a) * 2, 3 * s, .8, .8, -a) }
 const SC = { raksasa: 1.45, titan: 2.7, lari: .96, ludah: 1.02 };
 function zombie(z, fall = 0) {
   flash = z.fl > 0 && !fall ? .3 : 0; team = lin('#a8483c');
@@ -204,22 +256,24 @@ function zombie(z, fall = 0) {
   if (z.k == 'ludah' && !fall) G('#b9cc55', z.x + Math.cos(a) * 1.6, 11, z.y + Math.sin(a) * 1.6, 2.6, 2.6, 2.6)
 }
 const span = (a, n) => { a.clearUpdateRanges(); a.addUpdateRange(0, Math.max(1, n)) }; /* unggah hanya bagian yang terpakai */
+const TR = { cmd: ['#ffdf8a', 8, .36], medis: ['#ffe9b0', 4, .3], berat: ['#ffb45a', 10, .5], turet: ['#ffb45a', 10, .5], panser: ['#ffb45a', 10, .5], jitu: ['#ffffff', 17, .45], gebrak: ['#ffdf8a', 4, .28], kal50: ['#ff8a3a', 14, .6], rantis: ['#ff8a3a', 14, .6], tank: ['#ffb45a', 10, .5], drone: ['#ffe9b0', 5, .3], heli: ['#ff9a4a', 10, .6], basoka: ['#ffd27a', 4.5, 1.3], pelontar: ['#d8c27a', 1.8, 1.4], meriam: ['#ffd27a', 4, 1.5] }; /* warna, panjang, tebal jejak peluru */
 function frame(s, dt) {
-  for (const n in IN) IN[n].n = 0; gn = 0; const near = e => { const [x, y] = proj(e.x, e.y); return x > -90 && y > -40 && x < vw + 90 && y < vh + 190 };
-  for (const u of s.U) unit(u, dt); for (const c of s.C) { flash = c.fl > 0 ? .35 : 0; team = lin('#86b0c4'); const a = heading(c); human(root(c.x, 0, c.y, a), c.st ? CIV[c.v] : { ...CIV[c.v], crouch: .75, lean: .4 }, (c.an || 0) * 1.5, c.am * .7) }
-  if (s.lost) { flash = 0; team = lin('#86b0c4'); human(root(s.lost.x, 0, s.lost.y, .8), { ...LOOK[s.lost.k], arms: 'gun' }, 0, 0) }
+  att = s.att || {}; for (const n in IN) IN[n].n = 0; gn = 0; const near = e => { const [x, y] = proj(e.x, e.y); return x > -90 && y > -40 && x < vw + 90 && y < vh + 190 };
+  const besi = u => MOTOR[u.k] || u.k == 'panser' || u.k == 'turet'; for (const u of s.U) if (!besi(u)) unit(u, dt); for (const c of s.C) { flash = c.fl > 0 ? .35 : 0; team = lin('#86b0c4'); const a = heading(c); human(root(c.x, 0, c.y, a), c.st ? CIV[c.v] : { ...CIV[c.v], kn: 1, lean: .25 }, (c.an || 0) * 1.5, c.am * .7) }
+  if (s.lost) { flash = 0; team = lin('#86b0c4'); human(root(s.lost.x, 0, s.lost.y, .8), { ...LOOK[s.lost.k], gun: GUN[GW[s.lost.k]], arms: 'gun' }, 0, 0) }
   for (const z of s.Z) if (near(z)) zombie(z); else { z.x3 = z.x; z.y3 = z.y }
-  for (const n in IN) IN[n].x.count = IN[n].n; /* mayat dan benda tidak diberi siluet */
+  for (const n in IN) IN[n].x.count = IN[n].n; /* kendaraan, mayat, dan benda tidak diberi siluet */
+  for (const u of s.U) if (besi(u)) unit(u, dt);
   flash = 0; for (const z of s.corps) if (near(z)) { z.ft = Math.min(1, (z.ft || 0) + dt * 2.6); zombie(z, z.ft * z.ft) }
   flash = 0;
   for (const c of s.crates) { const M = root(c.x, 0, c.y, -.5); A('cube', M, '#4b5439', 0, 4.5, 0, 17, 9, 11); A('cube', M, '#33382a', 0, 4.5, 0, 17.6, 1.4, 11.6); if (c.o) A('cube', M, '#3f4733', 0, 12, -6.4, 17, 1.4, 11, 1.25); else { A('cube', M, '#59634a', 0, 9.6, 0, 17.6, 1.6, 11.6); A('cube', M, '#b9b5a3', 0, 6, 5.7, 5, 3, .4) } }
   if (s.heli) { const h = s.heli, M = root(h.x, h.h * 1.2, h.y, .35), q = '#46503a'; A('ball', M, q, 0, 11, 0, 19, 8, 8); A('ball', M, '#2a3538', 11, 12, 0, 9, 6, 6.6); A('trunk', M, q, -27, 13, 0, 2, 30, 2, 0, 0, Math.PI / 2); A('cube', M, q, -41, 18, 0, 6, 12, 1.2, 0, 0, .3); A('cube', M, '#1d211a', -1, 10, 7.4, 11, 9, 1.4); A('cube', M, '#b9b5a3', -12, 13, 7, 5, 5, .8); A('cube', M, '#8a2f25', -12, 13, 7.5, 3.6, 1.2, .6); A('cube', M, '#8a2f25', -12, 13, 7.5, 1.2, 3.6, .6); for (const z of [6, -6]) { A('cube', M, '#22251f', 0, .6, z, 32, 1, 1); for (const x of [-8, 8]) A('limb', M, '#22251f', x, 6, z * .8, .6, 6, .6) } A('trunk', M, '#22251f', 0, 20, 0, 1.4, 4, 1.4); for (const r of [0, Math.PI / 2]) A('cube', M, '#1d211a', 0, 22, 0, 76, .5, 2.4, 0, s.tm * 22 + r) }
   for (const c of s.pick) G('#e3b440', c.x, 3 + Math.sin(s.tm * 5 + c.x), c.y, 1.7, 1.7, .6, s.tm * 4);
-  for (const b of s.bul) if (b.api) { const t = Math.max(0, 1 - b.l * 2.8), r = 1.4 + t * 4.6; G(b.l > .2 ? '#ffe08a' : b.l > .1 ? '#ff9436' : '#a8462a', b.x, 11 - t * 5 + Math.sin(b.x) * 1.2, b.y, r, r, r, b.x) } else G(b.big ? '#ffffff' : '#ffdf8a', b.x, 11.5, b.y, b.big ? 13 : 8, b.big ? .5 : .36, b.big ? .5 : .36, -Math.atan2(b.vy, b.vx));
+  for (const b of s.bul) if (b.api) { const t = Math.max(0, 1 - b.l * 2.8), r = 1.4 + t * 4.6; G(b.l > .2 ? '#ffe08a' : b.l > .1 ? '#ff9436' : '#a8462a', b.x, b.H - t * Math.min(5, b.H * .4) + Math.sin(b.x) * 1.2, b.y, r, r, r, b.x) } else { const [c, L, w] = TR[b.k] || TR.cmd; G(c, b.x, b.H, b.y, L, w, w, -Math.atan2(b.vy, b.vx)) }
   for (const a of s.acid) { G('#c9e055', a.x, 10, a.y, 2.5, 2.5, 2.5, s.tm * 9) }
   for (const b of s.booms) if (b.T) { const t = 1 - b.t / b.T; G('#4a5a36', b.sx + (b.x - b.sx) * t, 10 + Math.sin(t * Math.PI) * 34 - t * 9, b.sy + (b.y - b.sy) * t, 1.6, 2, 1.6, s.tm * 12) }
   for (const f of s.fire) { const t = f.t / f.T, r = f.r * (.35 + (1 - t) * .5); G(t > .6 ? '#ffe9a0' : t > .3 ? '#ff9436' : '#4a4640', f.x, r * .5 + (1 - t) * 16, f.y, r * Math.min(1, t * 3), r * .8 * Math.min(1, t * 3), r * Math.min(1, t * 3), f.x); if (t > .25) G('#ff7a2a', f.x + r * .5, r * .4, f.y + r * .3, r * .5, r * .5, r * .5, 1) }
-  for (const p of s.parts) { const r = .5 + p.t * 1.8; G(p.c, p.x, p.h, p.gy, r, r, r, p.x) }
+  for (const p of s.parts) { const r = p.s || .5 + p.t * 1.8; G(p.c, p.x, p.h, p.gy, r, r, r, p.x) }
   if (world) for (const l of world.lights) if (l[3] == 'api') { const f = Math.sin(s.tm * 11 + l[0]) * .6; G('#ff9436', l[0], 21 + f, l[1] + 12, 2.6, 4.4 + f, 2.6, s.tm * 5); G('#ffe9a0', l[0], 20.4, l[1] + 12, 1.5, 2.6, 1.5) }
   for (const n in IN) { const I = IN[n]; I.m.count = I.n; span(I.m.instanceMatrix, I.n * 16); span(I.m.instanceColor, I.n * 3); span(I.x.instanceColor, I.n * 3); I.m.instanceMatrix.needsUpdate = I.m.instanceColor.needsUpdate = I.x.instanceColor.needsUpdate = true }
   glow.count = gn; span(glow.instanceMatrix, gn * 16); span(glow.instanceColor, gn * 3); glow.instanceMatrix.needsUpdate = glow.instanceColor.needsUpdate = true;
@@ -236,10 +290,10 @@ function size() { vw = innerWidth; vh = innerHeight; k = Math.max(1.5, Math.min(
 let slow = 0; function perf(ms) { if (ms > 250) return; slow = Math.max(0, slow + (ms > 30 ? 1 : -1.5)); if (slow > 70 && quality) { slow = 0; quality--; if (!quality) { sun.castShadow = false } size() } }
 /* foto prajurit untuk tombol dan markas */
 function portrait(kd) {
-  const W2 = 96, H2 = 108, rt = new T3.WebGLRenderTarget(W2, H2, { samples: 4 }), cam = new T3.OrthographicCamera(-1, 1, 1, -1, 1, 400), tank = kd == 'panser', hh = tank ? 21 : 8.2; for (const n in IN) IN[n].n = 0; gn = 0;
-  const u = { k: kd, x: -5000, y: -5000, an: 0, am: 0, fl: 0, aim: 1.1, tz: 1, f3: tank ? .5 : 1.1, ta: .5 }; if (tank) u.aim = .5; unit(u, 0);
+  const W2 = 96, H2 = 108, rt = new T3.WebGLRenderTarget(W2, H2, { samples: 4 }), cam = new T3.OrthographicCamera(-1, 1, 1, -1, 1, 400), tank = kd == 'panser' || !!MOTOR[kd], hh = tank ? { panser: 21, tank: 25, rantis: 18, heli: 27, drone: 10.5 }[kd] : 8.2; for (const n in IN) IN[n].n = 0; gn = 0;
+  noMag = 0; const u = { st: kd == 'kal50' ? 1 : 0, w: kd, lv: 1, h: 0, mv: 0, k: kd, x: -5000, y: -5000, an: 0, am: 0, fl: 0, aim: 1.1, tz: 1, f3: tank ? .5 : 1.1, ta: .5 }; if (tank) u.aim = .5; unit(u, kd == 'kal50' ? 1 : 0);
   for (const n in IN) { IN[n].m.count = IN[n].n; IN[n].x.count = 0; IN[n].m.instanceMatrix.clearUpdateRanges(); IN[n].m.instanceColor.clearUpdateRanges(); IN[n].m.instanceMatrix.needsUpdate = IN[n].m.instanceColor.needsUpdate = true } glow.count = 0;
-  cam.left = -hh * W2 / H2; cam.right = -cam.left; cam.top = hh; cam.bottom = -hh; cam.position.set(-5000 + 60, 60, -5000 + 110); cam.lookAt(-5000, tank ? 8 : 12.6, -5000); cam.updateProjectionMatrix();
+  cam.left = -hh * W2 / H2; cam.right = -cam.left; cam.top = hh; cam.bottom = -hh; cam.position.set(-5000 + 60, 60, -5000 + 110); cam.lookAt(-5000, kd == 'drone' ? 3 : tank ? 9 : 12.6, -5000); cam.updateProjectionMatrix();
   const bg = scene.background, sh = sun.castShadow, sp = sun.position.clone(), tp = sun.target.position.clone(), gv = group && group.visible; scene.background = null; sun.castShadow = false; sun.position.set(-4950, 120, -4900); sun.target.position.set(-5000, 0, -5000); if (group) group.visible = false; const hi = hemi.intensity; hemi.intensity = 3.4; const si = sun.intensity, hc = hemi.color.getHex(), sc = sun.color.getHex(); sun.intensity = 4; hemi.color.set('#ffffff'); sun.color.set('#fff2dc');
   ren.setRenderTarget(rt); ren.setClearColor(0, 0); ren.clear(); ren.render(scene, cam); const b = new Uint8Array(W2 * H2 * 4); ren.readRenderTargetPixels(rt, 0, 0, W2, H2, b); ren.setRenderTarget(null); rt.dispose(); ren.setClearColor(0, 1);
   scene.background = bg; sun.castShadow = sh; sun.position.copy(sp); sun.target.position.copy(tp); if (group) group.visible = gv; hemi.intensity = hi; sun.intensity = si; hemi.color.setHex(hc); sun.color.setHex(sc);
