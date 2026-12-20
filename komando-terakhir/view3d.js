@@ -149,11 +149,26 @@ function roket(b) {
   for (const [x, r, c] of [[-5.6, 1.7, '#fff6d8'], [-8.4, 1.5, '#ffd070'], [-11, 1.1, '#ff9440'], [-13.2, .7, '#ff6a2a']]) G(c, ...P(x * rand(.94, 1.1)), r, r, r); sinar(...P(-8), 1.4)
 }
 function pesawat(j) {
-  flash = 0; const M = new T3.Matrix4().copy(root(j.x, j.h, j.y, j.a)), c = '#66727a', d = '#4b565d', q = Math.cos(j.a), w = Math.sin(j.a), P = (x, y, z) => [j.x + q * x - w * z, j.h + y, j.y + w * x + q * z];
-  A('cube', M, c, -2, 0, 0, 30, 4.4, 5); A('ball', M, c, 14, 0, 0, 13, 2.2, 2.4); A('ball', M, '#1f2b31', 9, 2.4, 0, 5, 1.8, 1.5);
-  for (const s of [1, -1]) { A('cube', M, d, -5, 0, s * 9, 12, .8, 15, 0, s * .5); A('cube', M, d, -18, .4, s * 5.6, 6, .7, 8, 0, s * .5); A('cube', M, c, -16, 4.4, s * 2.6, 7, 7, .7, s * .25, 0, .45); A('cube', M, c, 1, -.6, s * 3.4, 14, 3.4, 2.4); if (j.bom) A('cube', M, '#3c4529', -4, -2, s * 8, 8, 1.4, 1.4); G('#fff2d0', ...P(-18, 0, s * 1.5), 2, 1.1, 1.1, -j.a); G('#ff9a3a', ...P(-23, 0, s * 1.5), rand(4, 7), .8, .8, -j.a); G(s > 0 ? '#4ad07a' : '#ff4a3a', ...P(-9, .4, s * 16.4), .7, .7, .7);
-    for (let i = 0; i < 13; i++) K('#d5dcdc', ...P(-16 - i * 10, 0, s * (15.5 + i * .25)), Math.max(0, .7 + i * .12 - (i > 9 ? (i - 9) * .4 : 0))) }
-  sinar(...P(-24, 0, 0), 1.2)
+  flash = 0; const M = new T3.Matrix4().copy(root(j.x, j.h, j.y, j.a)), q = Math.cos(j.a), w = Math.sin(j.a), P = (x, y, z) => [j.x + q * x - w * z, j.h + y, j.y + w * x + q * z];
+  if (j.k == 'a10') { badanA10(M, j.bom); if (j.mz) { api(...P(34, -1.6, 0), j.a, 2.4); K('#b9b3a4', ...P(20, -3, 0), rand(2, 3.4)) } return }
+  badanF35(M, P, j.a, 1);
+  for (const s of [1, -1]) for (let i = 0; i < 13; i++) K('#d5dcdc', ...P(-16 - i * 10, 0, s * (20 + i * .25)), Math.max(0, .7 + i * .12 - (i > 9 ? (i - 9) * .4 : 0)));
+}
+/* F-35: badan lebar bersudut, sayap trapesium, dua sirip tegak miring keluar, satu mesin */
+function badanF35(M, P, a, gas) {
+  const c = '#737d83', d = '#566067', e = '#8b959a', X = PI2;
+  A('cube', M, c, -3, 0, 0, 40, 5.6, 9); A('ball', M, c, 17, 0, 0, 14, 2.5, 3.4); A('cube', M, d, 8, -.6, 0, 20, 1.4, 10.4, 0, 0, 0); A('ball', M, c, 0, 2.6, 0, 18, 2.6, 3.3); A('ball', M, '#3d351f', 12, 2.7, 0, 5.6, 2.3, 2); A('ball', M, e, 8, 3, 0, 3, 2, 1.7);
+  A('trunk', M, d, -26, 0, 0, 3.3, 8, 3.3, 0, 0, X); A('trunk', M, '#24282a', -30.6, 0, 0, 2.9, 2, 2.9, 0, 0, X);
+  for (const s of [1, -1]) { A('cube', M, c, 3, -.2, s * 5.4, 17, 4.6, 3.6, s * .2); A('cube', M, '#23282b', 11.8, -.2, s * 5.5, .8, 3.6, 2.8, s * .2); A('sirip', M, d, -3.5, .5, s * 5.5, 25, 16, 1, s * X); A('sirip', M, e, -14.4, .9, s * 6, 3, 14, .9, s * X); A('sirip', M, d, -25, .2, s * 4.4, 12, 11, .8, s * X); A('sirip', M, c, -18.5, 1.6, s * 4.6, 13, 12, .9, s * .42);
+    G(s > 0 ? '#4ad07a' : '#ff4a3a', ...P(-8, .7, s * 21), .7, .7, .7) }
+  G('#fff2d0', ...P(-32, 0, 0), 1.6, 2, 2, -a); G('#ff9a3a', ...P(-35 - gas * 4, 0, 0), rand(4, 6) * (.4 + gas), 1.4, 1.4, -a); sinar(...P(-34, 0, 0), 1.2 * gas)
+}
+/* A-10 Thunderbolt: sayap lurus, dua mesin di punggung belakang, kanon GAU-8 dan gigi hiu di hidung */
+function badanA10(M, bom) {
+  const c = '#6f796c', d = '#59635a', X = PI2;
+  A('cube', M, c, -3, 0, 0, 48, 5.6, 5.6); A('ball', M, c, 21, -.2, 0, 8.4, 2.9, 2.9); A('cube', M, c, -24, .8, 0, 14, 3.6, 3.6); A('ball', M, '#22343d', 14, 3, 0, 5.4, 2.6, 2); A('cube', M, d, 8, 3, 0, 8, 1.8, 2.6); tiang(M, '#1b1e1f', 29, -1.6, 0, .9, 7);
+  A('cube', M, d, 0, -1.6, 0, 11, 1.3, 58); A('cube', M, d, -27, 1, 0, 8, .9, 25); for (const z of [12.4, -12.4]) { A('cube', M, c, -28, 4.6, z, 8.6, 9, .9); A('cube', M, d, -31, 4.6, z, 2.4, 8, 1) }
+  for (const s of [1, -1]) { tiang(M, c, -12, 5.6, s * 5.8, 3.4, 13); tiang(M, '#1b1e1f', -5.3, 5.6, s * 5.8, 2.8, .8); tiang(M, '#24282a', -19.2, 5.6, s * 5.8, 2.5, 2.4); A('cube', M, d, -12, 3.2, s * 4, 8, 3, 1.6); A('ball', M, c, 1, -2.8, s * 10, 7.4, 1.7, 1.7); for (const z of [14, 18.5, 23]) tiang(M, bom ? '#3c4529' : '#4b524a', 1, -3.4, s * z, .9, 9); A('cube', M, '#e8e2d2', 22.4, -1.6, s * 2.35, 6, 1.1, .5, 0, s * .2); A('cube', M, '#b9352a', 22.4, -2.2, s * 2.15, 6, .8, .6, 0, s * .2) }
 }
 /* kerucut cahaya lampu jalan, hanya terlihat saat gelap */
 const LAMPU = new T3.InstancedMesh(new T3.ConeGeometry(1, 1, 14, 1, true).translate(0, -.5, 0), new T3.MeshBasicMaterial({ color: '#ffd68a', transparent: true, opacity: 0, blending: T3.AdditiveBlending, depthWrite: false, side: T3.DoubleSide }), 160); LAMPU.frustumCulled = false; LAMPU.renderOrder = 3.5; LAMPU.count = 0; scene.add(LAMPU);
@@ -200,7 +215,7 @@ function build(w) {
 /* ---------- tokoh: semua bagian tubuh memakai 4 mesh instanced ---------- */
 /* kubus bersudut tumpul supaya badan, kendaraan, dan senjata tidak terlihat kotak-kotak */
 const tumpul = (r = .14) => { const g = new T3.BoxGeometry(1, 1, 1, 3, 3, 3), p = g.attributes.position, n = g.attributes.normal, a = new T3.Vector3(), c = new T3.Vector3(), q = .5 - r; for (let i = 0; i < p.count; i++) { a.fromBufferAttribute(p, i); c.set(Math.max(-q, Math.min(q, a.x)), Math.max(-q, Math.min(q, a.y)), Math.max(-q, Math.min(q, a.z))); a.sub(c).normalize(); n.setXYZ(i, a.x, a.y, a.z); c.addScaledVector(a, r); p.setXYZ(i, c.x, c.y, c.z) } return g };
-const MAX = 2600, KIND = { limb: new T3.CylinderGeometry(1, .74, 1, 10).translate(0, -.5, 0), trunk: new T3.CylinderGeometry(1, .84, 1, 14), ball: new T3.SphereGeometry(1, 12, 9), cube: tumpul() }, IN = {};
+const MAX = 2600, KIND = { limb: new T3.CylinderGeometry(1, .74, 1, 10).translate(0, -.5, 0), trunk: new T3.CylinderGeometry(1, .84, 1, 14), ball: new T3.SphereGeometry(1, 12, 9), cube: tumpul(), sirip: new T3.ExtrudeGeometry(new T3.Shape([[.5, 0], [-.12, 1], [-.46, 1], [-.5, 0]].map(p => new T3.Vector2(...p))), { depth: 1, bevelEnabled: false }).translate(0, 0, -.5) }, IN = {};
 for (const n in KIND) {
   const m = new T3.InstancedMesh(KIND[n], new T3.MeshLambertMaterial(), MAX); m.instanceColor = new T3.InstancedBufferAttribute(new Float32Array(MAX * 3), 3); m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; m.renderOrder = 2;
   /* siluet tokoh yang tertutup gedung: lolos hanya bila ada benda di depannya */
@@ -255,6 +270,7 @@ function human(M, o, ph, amp) {
   const c = (o.kn || 0) * (1 - Math.min(1, amp * 1.6)), pr = o.pr || 0, dn = 3.1 * c; amp *= 1 - pr * .45;
   const bob = Math.abs(Math.cos(ph)) * amp * .7, w = o.w || 1, B0 = J(M, 0, bob, 0), H = new T3.Matrix4().copy(B0);
   for (const s of [1, -1]) { const a = Math.sin(ph) * s * amp, t = J(H, 0, 8.3 - dn, 1.45 * w * s, pr * .22 * -s, 0, a + (s > 0 ? 1.35 : -.1) * c); A('limb', t, o.pant, 0, .3, 0, 1.45 * w, 4.6, 1.4 * w); const kn = J(t, 0, -4.1, 0, 0, 0, -Math.max(0, -Math.cos(ph) * s) * amp * 1.5 - amp * .15 - (s > 0 ? 1.35 : 1.45) * c); A('limb', kn, o.shin || o.pant, 0, .2, 0, 1.1 * w, 4, 1.05 * w); A('cube', kn, o.boot || '#26231f', .7, -3.9, 0, 3.3, 1.35, 1.8); A('ball', t, o.pant, 0, .1, 0, 1.35 * w, 1.2, 1.3 * w); if (o.vest) { A('ball', kn, '#2b2c24', .75 * w, -.1, 0, .75, .95, .95); A('trunk', kn, o.boot || '#26231f', 0, -3.2, 0, 1.12 * w, 1.1, 1.08 * w) } }
+  if (o.tw) H.multiply(new T3.Matrix4().makeRotationY(-o.tw)); // pinggang ke atas berputar lebih dulu, kaki menyusul
   const pegang = o.arms == 'gun', ai = o.ai || 0, rc = o.rc || 0, g = pegang && o.gun ? PEGANG[o.gun.jenis] : null, sr = pegang ? (g && g.gaya ? .25 : .5) * Math.max(ai, .35) * (1 - pr) : 0, cond = (o.lean || 0) + .16 * c + amp * .22 * (1 - pr) * (o.gun ? 1 : 0) + ai * .1 * (1 - pr) - rc * .07 * (1 - pr) - pr * .12;
   const Lr = new T3.Matrix4().makeRotationFromEuler(e1.set(0, -sr, -cond)).setPosition(pr * -rc * .25, 8 - dn - pr * rc * .4, 0), L = new T3.Matrix4().multiplyMatrices(H, Lr);
   A('trunk', L, o.pant, 0, .3, 0, 1.75 * w, 1.6, 2.5 * w); A('trunk', L, o.coat, 0, 3.4, 0, 1.95 * w, 5.8, 3 * w);
@@ -332,13 +348,13 @@ const ZOM = { jalan: [['#6d4d3b', '#3a4046', '#33291f'], ['#4a5760', '#453c31', 
   titan: { coat: '#7d4b43', pant: '#3f3029', hair: '#6a3b36', skin: '#8d574d', sleeve: '#8d574d', shin: '#8d574d', boot: '#5a3631', arms: 'grab', lean: .38, w: 1.75, eye: '#ffcf3a' } };
 const turn = (e, want, sp) => { let d = (want - (e.f3 ?? want)) % TAU; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; return e.f3 = (e.f3 ?? want) + d * sp };
 /* arah hadap dihitung dari gerak nyata, atau dari sasaran kalau sedang menembak */
-function heading(e, aim) { const dx = e.x - (e.x3 ?? e.x), dz = e.y - (e.y3 ?? e.y), mv = Math.hypot(dx, dz); e.x3 = e.x; e.y3 = e.y; e.am = (e.am || 0) + ((mv > .05 && mv < 12 ? 1 : 0) - (e.am || 0)) * .25; return turn(e, aim != null ? aim : mv > .05 ? Math.atan2(dz, dx) : e.f3 ?? .8, .22) }
+function heading(e, aim, sp = .22) { const dx = e.x - (e.x3 ?? e.x), dz = e.y - (e.y3 ?? e.y), mv = Math.hypot(dx, dz); e.x3 = e.x; e.y3 = e.y; e.am = (e.am || 0) + ((mv > .05 && mv < 12 ? 1 : 0) - (e.am || 0)) * .25; return turn(e, aim != null ? aim : mv > .05 ? Math.atan2(dz, dx) : e.f3 ?? .8, sp) }
 const R = new T3.Matrix4(), R2 = new T3.Matrix4();
 const root = (x, y, z, a, s = 1, rz = 0) => R.compose(v1.set(x, y + angkat, z), q1.setFromEuler(e1.set(0, -a, rz, 'YXZ')), v2.set(s, s, s));
 const PI2 = Math.PI / 2, tiang = (M, c, x, y, z, r, l) => A('trunk', M, c, x, y, z, r, l, r, 0, 0, PI2);
 const roda = (M, x, z, r) => { A('trunk', M, '#1b1c1b', x, r, z, r, 2.6, r, PI2); A('trunk', M, '#4c4e48', x, r, z, r * .45, 3, r * .45, PI2) };
 /* memanggil root lagi, jadi badan kendaraan yang masih digambar sesudahnya harus memakai salinan matriks */
-const menara = (u, y, a) => R2.copy(root(u.x, y, u.y, u.down ? a : u.tz ? u.ta = u.aim : u.ta ?? a));
+const menara = (u, y) => R2.copy(root(u.x, y, u.y, u.aim));
 /* kapal: badan bergoyang mengikuti ombak, busa di haluan dan buritan, lampu navigasi */
 const t0 = { x: 0, y: 0 }, KAPAL = { patroli: 1, korvet: 1, fregat: 1 };
 function lambung(u, p, l, t, c, d) {
@@ -354,7 +370,7 @@ function lambung(u, p, l, t, c, d) {
 const bangun = (M, x, y, p, t, l) => { A('cube', M, '#8a959a', x, y, 0, p, t, l); A('cube', M, '#6f7b80', x, y + t / 2, 0, p + 1, 1, l + 1); for (let i = -2; i < 3; i++) for (const s of [1, -1]) A('cube', M, '#262f32', x + i * p * .17, y + 1, s * (l / 2 + .1), 2.4, 2.2, .3) };
 const tiangRadar = (u, M, x, y, h) => { A('trunk', M, '#5f6b70', x, y + h / 2, 0, 1.4, h, 1.4); A('cube', M, '#5f6b70', x, y + h * .6, 0, 1, 1, 12); A('cube', M, '#3c464a', x, y + h, 0, 1.6, 2.4, 13, 0, u.tp); A('ball', M, '#b9b5a3', x - 5, y + 3, 0, 2.6, 2.6, 2.6); A('cube', M, '#a3382a', x - 4, y + h * .86, 0, 5, 1.5, .3); A('cube', M, '#d9d5c8', x - 4, y + h * .86 - 1.5, 0, 5, 1.5, .3) };
 /* menara senjata di geladak, berputar ke sasaran */
-const dek = (u, M, x, h) => { const q = M.elements; t0.x = q[0] * x + q[12]; t0.y = q[2] * x + q[14]; return R2.copy(root(t0.x, M.elements[13] + h, t0.y, u.down ? u.f3 : u.tz ? u.ta = u.aim : u.ta ?? u.f3)) };
+const dek = (u, M, x, h) => { const q = M.elements; t0.x = q[0] * x + q[12]; t0.y = q[2] * x + q[14]; return R2.copy(root(t0.x, M.elements[13] + h, t0.y, u.aim)) };
 /* kendaraan selain panser */
 const bilah = (M, x, y, z, r, t) => { for (let i = 0; i < 3; i++) A('cube', M, '#1d211a', x + Math.cos(t + i * 2.094) * r / 2, y, z - Math.sin(t + i * 2.094) * r / 2, r, .5, 2.4, 0, t + i * 2.094) };
 const MOTOR = {
@@ -413,7 +429,7 @@ const MOTOR = {
     for (const z of [7, -7]) for (const x of [-10, 10]) roda(M, x, z, 3.8);
     A('cube', M, d, 0, 6, 0, 32, 4, 13); A('cube', M, c, 10.5, 8.8, 0, 10, 2.6, 12.6); A('cube', M, c, -3, 11, 0, 17, 6.4, 13); A('cube', M, '#23292b', 5.4, 11.8, 0, 1, 3.6, 11, 0, 0, .25); for (const z of [6.6, -6.6]) for (const x of [-7.4, .4]) A('cube', M, '#23292b', x, 12, z, 5.4, 2.8, .4);
     A('cube', M, d, -13.5, 9.4, 0, 6, 3.4, 12.4); A('cube', M, '#2b2e26', 16.4, 6, 0, 1.4, 3, 13); for (const z of [4.6, -4.6]) A('cube', M, '#e8dcae', 15.8, 9, z, .6, 1.4, 1.8);
-    const t = menara(u, 14.2, a); A('trunk', t, '#5e553b', 0, .5, 0, 4.4, 1, 4.4); A('trunk', t, '#4a513a', -2, 3, 0, 1.6, 4.4, 2); A('ball', t, '#4c5440', -2, 6.4, 0, 1.8, 1.6, 1.8); A('cube', t, d, 3, 4, 2.8, .7, 4, 3); A('cube', t, d, 3, 4, -2.8, .7, 4, 3); GUN.hb(J(t, 4 - (u.rc || 0), 4.6, 0)); 
+    const t = menara(u, 14.2); A('trunk', t, '#5e553b', 0, .5, 0, 4.4, 1, 4.4); A('trunk', t, '#4a513a', -2, 3, 0, 1.6, 4.4, 2); A('ball', t, '#4c5440', -2, 6.4, 0, 1.8, 1.6, 1.8); A('cube', t, d, 3, 4, 2.8, .7, 4, 3); A('cube', t, d, 3, 4, -2.8, .7, 4, 3); GUN.hb(J(t, 4 - (u.rc || 0), 4.6, 0)); 
     for (const z of [6.9, -6.9]) { A('cube', M, c, 10, 8, z, 9.4, 1.4, 3); A('cube', M, c, -10.5, 8, z, 9.4, 1.4, 3); A('cube', M, '#3b3527', -3.4, 11, z, .4, 5.6, .3); A('cube', M, d, 7, 11.6, z * 1.16, .5, 1.8, 1.4) } for (const x of [-9, -5, -1, 3]) A('cube', M, d, x, 14.6, 0, .7, .8, 12.4); tiang(M, '#1b1c1b', -17.4, 10, 0, 3.4, 1.8); A('cube', M, '#3b3527', 15.8, 8.6, 0, .4, 1.8, 6); A('limb', M, '#22251f', -14, 21, 5, .14, 11, .14); A('cube', M, '#6b5a36', -13.5, 12, -2, 5, 2.2, 5);
     if (u.mz > 0) muzzle(u, u.aim, 19, 19, 1.4)
   },
@@ -421,7 +437,7 @@ const MOTOR = {
     const a = heading(u, null), M = new T3.Matrix4().copy(root(u.x, 0, u.y, a)), c = '#59623f', d = '#474f33', roll = (u.an || 0) * 3;
     for (const z of [10.5, -10.5]) { A('cube', M, '#1d1e1b', 0, 4.4, z, 44, 5.4, 6); A('cube', M, '#1d1e1b', 0, 4, z, 36, 8, 6); for (let x = -15; x <= 15; x += 7.5) A('trunk', M, '#4c4e48', x, 3.8, z, 2.9, 6.4, 2.9, PI2, roll); A('cube', M, d, 0, 8.6, z, 46, 1.4, 7) }
     A('cube', M, c, 0, 8, 0, 42, 6, 16); A('cube', M, c, 20.5, 8, 0, 8, 5, 15.8, 0, 0, -.6); A('cube', M, d, -16, 11.4, 0, 10, 1.4, 15); for (const z of [5, -5]) A('cube', M, '#23251d', -17, 12.2, z, 6, .6, 4);
-    const t = menara(u, 11.4, a), k = (u.kc || 0) * 4; A('cube', t, '#626c46', -1, 3.2, 0, 19, 5.4, 14); A('cube', t, '#626c46', 8, 3, 0, 8, 4.4, 10, 0, 0, -.28); A('cube', t, d, -12, 3.4, 0, 5, 4, 13); tiang(t, '#3d4430', 13 - k, 3.4, 0, 1.9, 5); tiang(t, '#4a5236', 22 - k, 3.4, 0, 1.05, 19); tiang(t, '#2b2e26', 32 - k, 3.4, 0, 1.6, 3.4);
+    const t = menara(u, 11.4), k = (u.kc || 0) * 4; A('cube', t, '#626c46', -1, 3.2, 0, 19, 5.4, 14); A('cube', t, '#626c46', 8, 3, 0, 8, 4.4, 10, 0, 0, -.28); A('cube', t, d, -12, 3.4, 0, 5, 4, 13); tiang(t, '#3d4430', 13 - k, 3.4, 0, 1.9, 5); tiang(t, '#4a5236', 22 - k, 3.4, 0, 1.05, 19); tiang(t, '#2b2e26', 32 - k, 3.4, 0, 1.6, 3.4);
     A('trunk', t, d, -3, 6.6, 3.4, 3, 1.6, 3); A('cube', t, '#202322', 1.6, 8.4, 3.4, 6, .9, .9); A('limb', t, '#22251f', -11, 16, -5, .16, 11, .16); 
     for (const z of [13.6, -13.6]) for (let x = -18; x <= 18; x += 9) A('cube', M, c, x, 7.6, z, 8.4, 3.6, .6); for (const z of [7, -7]) { A('cube', M, '#e8dcae', 23.6, 9.6, z, .7, 1.3, 2); A('cube', M, '#2b2e26', 24, 6, z * .6, 1.2, 1.6, 1.2); A('cube', M, '#8a2f25', -21.4, 10, z, .5, 1, 1.6) } tiang(M, '#23251d', -21, 8, 0, 1.5, 3); for (let i = 0; i < 4; i++) A('cube', M, '#23251d', -19 + i * 2.2, 11.4, 0, 1, .5, 9);
     for (const z of [7.6, -7.6]) for (let i = 0; i < 3; i++) A('trunk', t, '#2b2e26', 4 + i * 1.8, 4.4, z, .7, 2.4, .7, z > 0 ? 1 : -1); A('trunk', t, '#4a5236', -3, 6.5, -3.4, 2.6, 1, 2.6); A('cube', t, '#23292b', 3.4, 6.4, -3, 2, 1.6, 2.4); for (const y of [2, 4.4]) A('cube', t, '#2b2e26', -15, y, 0, .5, .5, 12.6); A('cube', t, '#6b5a36', -13.6, 5.6, 2.4, 3, 2.4, 5); tiang(t, '#3d4430', 23 - k, 3.4, 0, 1.45, 3);
@@ -433,6 +449,13 @@ const MOTOR = {
     for (const z of [5.4, -5.4]) A('trunk', M, d, -7, 14, z, 2, 10, 2, 0, 0, PI2); A('cube', M, d, -2, 8, 0, 6, 1, 26); for (const z of [8, -8]) tiang(M, '#2b2e26', -1, 6, z, 1.9, 9); for (const z of [12, -12]) tiang(M, '#8f8a6c', -1, 6.6, z, .9, 9);
     tiang(M, '#1d201c', 13, 3.4, 0, .6, 9); A('ball', M, '#2b2e26', 15, 6, 0, 2, 1.8, 1.8); for (const z of [4.4, -4.4]) { A('limb', M, '#22251f', 4, 5, z, .6, 5, .6); A('ball', M, '#1b1c1b', 4, .4, z, 1.8, 1.8, 1) } A('trunk', M, '#22251f', -4, 17, 0, 1.2, 4, 1.2);
     for (const q of [0, PI2]) A('cube', M, '#1d211a', -4, 19.4, 0, 66, .5, 2.2, 0, t + q); for (const q of [0, PI2]) A('cube', M, '#1d211a', -38, 19, 1.4, 12, 1, .4, 0, 0, t * 1.4 + q); if (!u.down) baling(u.x - Math.cos(a) * 4, y + 19.6, u.y - Math.sin(a) * 4, 33, y); if (u.mz > 0) muzzle(u, u.aim, 18, y + 3, 1.3)
+  },
+  a10(u) { badanA10(new T3.Matrix4().copy(root(u.x, u.h || 0, u.y, heading(u, null))), 1) },
+  f35(u) {
+    const a = heading(u, u.hd ?? (u.tz ? u.aim : null)), y = u.h || 0, M = new T3.Matrix4().copy(root(u.x, y, u.y, a, 1, u.down ? .1 : 0)).multiply(new T3.Matrix4().makeRotationX(u.down ? .12 : u.miring || 0)), q = new T3.Vector3();
+    badanF35(M, (x, p, z) => q.set(x, p, z).applyMatrix4(M).toArray(), a, u.down ? 0 : u.gas ?? .6);
+    if (!u.down && Math.abs(u.miring || 0) > .3) for (const s of [1, -1]) for (let i = 0; i < 4; i++) K('#d5dcdc', ...q.set(-12 - i * 6, .6, s * 21).applyMatrix4(M).toArray(), .5 + i * .14); /* uap di ujung sayap saat berbelok tajam */
+    if (u.mz > 0) muzzle(u, u.aim, 24, y + 1, 1.5)
   },
   howitzer(u) {
     const a = heading(u, u.tz ? u.aim : null), M = new T3.Matrix4().copy(root(u.x, 0, u.y, a)), c = '#5d6647', d = '#434b34', rc = u.kc || 0; u.el = (u.el ?? .75) + ((u.mv ? .08 : .75) - (u.el ?? .75)) * .06;
@@ -470,20 +493,24 @@ function unit(u, dt) {
   if (MOTOR[u.k]) { MOTOR[u.k](u); if (u.down && !u.mu && !KAPAL[u.k]) G('#3a3a36', u.x, 22 + Math.sin(performance.now() / 300) * 3, u.y, 5, 6, 5); noMag = 0; return }
   if (u.k == 'panser') { const a = heading(u, null), M = root(u.x, 0, u.y, a); for (const z of [9, -9]) for (const x of [-15, -5, 5, 15]) { A('trunk', M, '#1b1c1b', x, 3.4, z, 3.5, 3, 3.5, Math.PI / 2); A('trunk', M, '#4c4e48', x, 3.4, z, 1.6, 3.4, 1.6, Math.PI / 2) } A('cube', M, '#4a5239', 0, 7, 0, 42, 6, 16); A('cube', M, '#556046', -1, 11, 0, 34, 4, 17); A('cube', M, '#424a33', 19, 9.4, 0, 8, 4, 14, 0, 0, -.5); A('cube', M, '#23292b', 16.2, 11.6, 3.5, 2, 1.6, 4); A('cube', M, '#b9b5a3', -8, 10.5, 8.8, 6, 5, .4); A('cube', M, '#8a2f25', -8, 10.5, 9, 4.4, 1.4, .4); A('cube', M, '#8a2f25', -8, 10.5, 9, 1.4, 4.4, .4);
     for (const z of [8.4, -8.4]) { A('cube', M, '#3b432e', 0, 8.6, z * 1.12, 40, .8, 3.4); A('cube', M, '#e8dcae', 21.6, 10.4, z * .7, .8, 1.5, 2); A('cube', M, '#6b5a36', 4, 11.4, z * 1.04, 9, 2.6, 1.4); A('trunk', M, '#23251d', -14, 12, z * .98, .9, 9, .9, 0, 0, PI2) } A('cube', M, '#2b2e26', 22.6, 7, 0, 1, 3, 12); A('cube', M, '#3b432e', -18.4, 9, 0, 1, 6, 10); for (const z of [4, -4]) A('trunk', M, '#3b432e', -12, 13.4, z, 2.3, .8, 2.3); for (let i = 0; i < 3; i++) A('cube', M, '#23251d', 7 + i * 2, 13.2, -3.6, 1, .5, 6); A('limb', M, '#22251f', -15, 24, -6, .15, 12, .15);
-    const t = R2.copy(root(u.x, 13, u.y, u.down ? a : u.tz ? u.ta = u.aim : u.ta ?? a)); A('trunk', t, '#4e573c', -1, 2, 0, 7, 4.5, 6.4); A('trunk', t, '#3b432e', -3, 4.8, 2, 2.4, .9, 2.4); A('cube', t, '#23292b', 2.6, 4.8, -2.4, 2, 1.6, 2); for (const z of [5.6, -5.6]) for (const x of [1.6, 3.4]) A('trunk', t, '#2b2e26', x, 3.4, z, .6, 2, .6, z > 0 ? 1 : -1); A('trunk', t, '#2c2f28', 12 - (u.kc || 0) * 3, 2.2, 0, .9, 18, .9, 0, 0, Math.PI / 2); A('cube', t, '#22251f', 21, 2.2, 0, 3, 2.2, 2.2); if (u.mz > 0) muzzle(u, u.aim, 24, 15); if (u.down && !u.mu) G('#3a3a36', u.x, 20 + Math.sin(performance.now() / 300) * 3, u.y, 5, 6, 5); return }
+    const t = R2.copy(root(u.x, 13, u.y, u.aim)); A('trunk', t, '#4e573c', -1, 2, 0, 7, 4.5, 6.4); A('trunk', t, '#3b432e', -3, 4.8, 2, 2.4, .9, 2.4); A('cube', t, '#23292b', 2.6, 4.8, -2.4, 2, 1.6, 2); for (const z of [5.6, -5.6]) for (const x of [1.6, 3.4]) A('trunk', t, '#2b2e26', x, 3.4, z, .6, 2, .6, z > 0 ? 1 : -1); A('trunk', t, '#2c2f28', 12 - (u.kc || 0) * 3, 2.2, 0, .9, 18, .9, 0, 0, Math.PI / 2); A('cube', t, '#22251f', 21, 2.2, 0, 3, 2.2, 2.2); if (u.mz > 0) muzzle(u, u.aim, 24, 15); if (u.down && !u.mu) G('#3a3a36', u.x, 20 + Math.sin(performance.now() / 300) * 3, u.y, 5, 6, 5); return }
   if (u.k == 'turet') { const M = root(u.x, 0, u.y, 0); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; A('ball', M, i % 2 ? '#8f8163' : '#857757', Math.cos(a) * 9, 2, Math.sin(a) * 9, 4.4, 2.2, 3, 0, -a + Math.PI / 2); if (i % 4 != 1) A('ball', M, '#9a8c6c', Math.cos(a + .4) * 8.6, 5, Math.sin(a + .4) * 8.6, 4, 2, 2.8, 0, -a + 1.2) } const t = root(u.x, 0, u.y, heading(u, u.tz ? u.aim : null)), rc = u.rc || 0; for (const a of [0, 2.1, 4.2]) A('limb', t, '#33342f', 4, 8.4, 0, .5, 9.4, .5, Math.sin(a) * .5, 0, Math.cos(a) * .5); GUN.mg(J(t, 4 - rc, 9.4, 0)); human(J(t, -4, 0, 0), awak(rc, u.tz), 0, 0); if (u.mz > 0) muzzle(u, u.aim, 16, 9.4); return }
-  const o = LOOK[u.k], cv = !u.mv && u.cv, balik = cv && cv.h == 2 && !u.tz, W = u.w || u.k, tripod = W == 'kal50' && !u.mv && !u.down, a = heading(u, u.down ? null : u.tz ? u.aim : balik ? Math.atan2(-cv.dy, -cv.dx) : cv ? Math.atan2(cv.dy, cv.dx) : null); o.arms = 'gun'; o.gun = tripod ? null : GUN[GW[W]]; if (u.k == 'cmd') o.tank = W == 'api' ? '#7a3a2c' : 0;
+  const o = LOOK[u.k], cv = !u.mv && u.cv, balik = cv && cv.h == 2 && !u.tz, W = u.w || u.k, tripod = W == 'kal50' && !u.mv && !u.down, f0 = u.f3, a = heading(u, u.down ? null : u.tz ? u.aim : balik ? Math.atan2(-cv.dy, -cv.dx) : cv ? Math.atan2(cv.dy, cv.dx) : null, u.tz && u.st != 2 && !tripod ? .09 : .22); o.arms = 'gun'; o.gun = tripod ? null : GUN[GW[W]]; if (u.k == 'cmd') o.tank = W == 'api' ? '#7a3a2c' : 0;
   /* di balik pelindung: merunduk saat isi ulang atau menunggu, mengintip saat menembak; di tembok tinggi: bersandar */
   const wk = u.st == 1 ? balik ? .12 : cv && u.tz && !(u.rl > 0) ? .55 : 1 : 0, e = Math.min(1, dt * 9); u.kn3 = (u.kn3 || 0) + (wk - (u.kn3 || 0)) * e; u.pr3 = (u.pr3 || 0) + ((u.st == 2 ? 1 : 0) - (u.pr3 || 0)) * Math.min(1, dt * 6);
   o.kn = u.kn3; o.pr = u.pr3; o.rc = u.rc || 0; o.rl = u.rl > 0 ? u.rl : 0; noMag = u.rl > .4; u.ai = (u.ai ?? 0) + ((u.tz && !u.down ? 1 : 0) - (u.ai ?? 0)) * Math.min(1, dt * 10); o.ai = u.ai; const pr = u.pr3, mundur = (cv && !tripod ? 19 : 8) * pr, hh = 12.5 - 3.6 * u.kn3 - 9 * pr;
-  if (u.down) { human(root(u.x, 1.6, u.y, a, 1, Math.PI / 2), { ...o, gun: null, arms: '', kn: 0, pr: 0 }, .6, .25); noMag = 0; return }
+  /* membidik: pinggang dan senjata menuju sasaran, kaki menyusul dengan langkah kecil */
+  const beda = q => Math.atan2(Math.sin(q), Math.cos(q)), el = Math.min(1, dt * 14), putar = Math.abs(beda(a - (f0 ?? a)));
+  u.tw = (u.tw || 0) + ((u.tz && !tripod ? Math.max(-.9, Math.min(.9, beda(u.aim - a))) : 0) * (1 - pr) - (u.tw || 0)) * el; o.tw = u.tw;
+  u.pt = (u.pt || 0) + (Math.min(.32, putar * 7) * (1 - pr) - (u.pt || 0)) * el; u.pk = (u.pk || 0) + putar * 5;
+  if (u.down) { human(root(u.x, 1.6, u.y, a, 1, Math.PI / 2), { ...o, gun: null, arms: '', kn: 0, pr: 0, tw: 0 }, .6, .25); noMag = 0; return }
   if (u.mu) o.look = 0;
-  human(root(u.x - Math.cos(a) * mundur, 1.9 * pr, u.y - Math.sin(a) * mundur, a, 1, -Math.PI / 2 * .93 * pr), o, (u.an || 0) * 1.5, u.am * .62); noMag = 0;
+  human(root(u.x - Math.cos(a) * mundur, 1.9 * pr, u.y - Math.sin(a) * mundur, a, 1, -Math.PI / 2 * .93 * pr), o, (u.an || 0) * 1.5 + u.pk, Math.max(u.am * .62, u.pt)); noMag = 0;
   if (tripod) laras.set(u.x + Math.cos(a) * 23, 8.4 - pr * 3, u.y + Math.sin(a) * 23);
   if (u.mz > 0 && W == 'api') sinar(laras.x + Math.cos(a) * 14, laras.y + 3, laras.z + Math.sin(a) * 14, rand(1.1, 1.7));
   if (u.mz > 0 && W != 'api') api(laras.x, laras.y, laras.z, u.aim, { berat: 1.25, jitu: 1.5, medis: .7, gebrak: 1.7, basoka: 2, kal50: 1.7, pelontar: .9 }[W] || 1);
   if (tripod) { noMag = u.rl > .4; const y = 8 - pr * 3, t = root(u.x + Math.cos(a) * (9 - (u.rc || 0)), 0, u.y + Math.sin(a) * (9 - (u.rc || 0)), a); for (const q of [.5, -.5, Math.PI]) A('limb', t, '#33342f', Math.cos(q) * .5, y, Math.sin(q) * .5, .45, y + 1.6, .45, -Math.sin(q) * .75, 0, Math.cos(q) * .75); GUN.hb(J(t, 0, y, 0)); noMag = 0 }
-  if (att.laser && u.tz && (W == 'cmd' || W == 'penembak') && !(u.rl > 0)) G('#ff3a2a', laras.x + Math.cos(a) * 22, laras.y - .5, laras.z + Math.sin(a) * 22, 22, .13, .13, -a)
+  if (att.laser && u.tz && (W == 'cmd' || W == 'penembak') && !(u.rl > 0)) { const l = a + u.tw; G('#ff3a2a', laras.x + Math.cos(l) * 22, laras.y - .5, laras.z + Math.sin(l) * 22, 22, .13, .13, -l) }
 }
 const kilat = new T3.PointLight('#ffb45a', 0, 95, 1); scene.add(kilat); let kuat = 0;
 function sinar(x, y, z, f) { if (f > kuat) { kuat = f; kilat.position.set(x, y, z) } }
@@ -555,9 +582,9 @@ function frame(s, dt) { KIPAS.count = 0;
 /* ---------- kamera dan konversi titik ---------- */
 function place(x, z) { cx = x; cz = z; if (tiga) {
   /* mundur di belakang komandan; kalau tertutup gedung, mendekat dan naik */
-  const c = Math.cos(arah), s = Math.sin(arah); const zt = Math.max(.45, zm); let d = 66 / zt * jauh, h = 45 / zt * (jauh * .5 + .5); for (let t = 10; t <= d; t += 6) if (naikH < 20 && world && world.solid(x - c * t, z - s * t) == 2) { const n = Math.max(20, t - 8); h += (d - n) * .9; d = n; break }
+  const c = Math.cos(arah), s = Math.sin(arah); const zt = Math.max(.45, zm); const jet = naikH > 80; let d = 66 / zt * jauh, h = 45 / zt * (jauh * .5 + .5) + (jet ? 42 : 0); /* jet: kamera lebih tinggi supaya badannya tidak menutupi titik bidik */ for (let t = 10; t <= d; t += 6) if (naikH < 20 && world && world.solid(x - c * t, z - s * t) == 2) { const n = Math.max(20, t - 8); h += (d - n) * .9; d = n; break }
   for (let t = 14; t <= d; t += 8) if (naikH < 20 && world && world.solid(x - c * t, z - s * t) == 1) { h = Math.max(h, 66 / zt); break }
-  jd += (d - jd) * .2; jt += (h - jt) * .12; persp.position.set(x - c * jd, jt + naikH, z - s * jd); persp.lookAt(x + c * 40, 11 + naikH * .75 + dongak, z + s * 40); persp.updateMatrixWorld(); return }
+  jd += (d - jd) * .2; jt += (h - jt) * .12; persp.position.set(x - c * jd, jt + naikH, z - s * jd); persp.lookAt(x + c * 40, (jet ? naikH * 1.08 : 11 + naikH * .75) + dongak, z + s * 40); persp.updateMatrixWorld(); return }
   camera.left = -vw / 2 / k; camera.right = vw / 2 / k; camera.top = vh / 2 / k; camera.bottom = -vh / 2 / k; camera.position.set(x + CE * Q * 1500, SE * 1500, z + CE * Q * 1500); camera.lookAt(x, 0, z); camera.updateProjectionMatrix() }
 const proj = (x, z, h = 0) => { if (tiga) { v3.set(x, h, z).applyMatrix4(persp.matrixWorldInverse); if (v3.z > -3) return [vw / 2 + v3.x * 200, vh + 5000]; v3.applyMatrix4(persp.projectionMatrix); return [(v3.x + 1) / 2 * vw, (1 - v3.y) / 2 * vh] } const a = x - cx, b = z - cz; return [vw / 2 + (a - b) * Q * k, vh / 2 + ((a + b) * Q * SE - h * CE) * k] };
 const unproj = (X, Y) => { if (tiga) { sinar3.setFromCamera({ x: X / vw * 2 - 1, y: 1 - Y / vh * 2 }, persp); const o = sinar3.ray.origin, d = sinar3.ray.direction, t = d.y < -.03 ? -o.y / d.y : 400; return [o.x + d.x * t, o.z + d.z * t] } const u = (X - vw / 2) / k, v = (Y - vh / 2) / k / SE; return [cx + (u + v) * Q, cz + (v - u) * Q] };
@@ -568,7 +595,7 @@ function skala() { k = Math.max(1.5, Math.min(vw / 150, vh / (vh < 520 ? 150 : 2
 let slow = 0; function perf(ms) { if (ms > 250) return; slow = Math.max(0, slow + (ms > 30 ? 1 : -1.5)); if (slow > 70 && quality) { slow = 0; quality--; if (!quality) { sun.castShadow = false } size() } }
 /* foto prajurit untuk tombol dan markas */
 function portrait(kd) {
-  const W2 = 96, H2 = 108, rt = new T3.WebGLRenderTarget(W2, H2, { samples: 4 }), cam = new T3.OrthographicCamera(-1, 1, 1, -1, 1, 400), tank = kd == 'panser' || !!MOTOR[kd], hh = tank ? { howitzer: 25, panser: 21, tank: 25, rantis: 18, peluncur: 26, heli: 27, drone: 10.5, truk: 29, cinuk: 45, littlebird: 28, herkules: 62, ac130: 62, parasut: 34, patroli: 30, korvet: 47, fregat: 60 }[kd] : 8.2; for (const n in IN) IN[n].n = 0; gn = 0;
+  const W2 = 96, H2 = 108, rt = new T3.WebGLRenderTarget(W2, H2, { samples: 4 }), cam = new T3.OrthographicCamera(-1, 1, 1, -1, 1, 400), tank = kd == 'panser' || !!MOTOR[kd], hh = tank ? { howitzer: 25, panser: 21, tank: 25, rantis: 18, peluncur: 26, heli: 27, drone: 10.5, truk: 29, cinuk: 45, littlebird: 28, herkules: 62, ac130: 62, f35: 29, a10: 31, parasut: 34, patroli: 30, korvet: 47, fregat: 60 }[kd] : 8.2; for (const n in IN) IN[n].n = 0; gn = 0;
   noMag = 0; const u = { ai: 1, st: kd == 'kal50' ? 1 : 0, w: kd, lv: 1, h: 0, mv: 0, k: kd, x: -5000, y: -5000, an: 0, am: 0, fl: 0, aim: 1.1, tz: 1, f3: tank ? .5 : 1.1, ta: .5 }; if (tank) u.aim = .5; unit(u, kd == 'kal50' ? 1 : 0);
   for (const n in IN) { IN[n].m.count = IN[n].n; IN[n].x.count = IN[n].o.count = 0; IN[n].m.instanceMatrix.clearUpdateRanges(); IN[n].m.instanceColor.clearUpdateRanges(); IN[n].m.instanceMatrix.needsUpdate = IN[n].m.instanceColor.needsUpdate = true } glow.count = kab.count = KIPAS.count = 0;
   cam.left = -hh * W2 / H2; cam.right = -cam.left; cam.top = hh; cam.bottom = -hh; cam.position.set(-5000 + 60, 60, -5000 + 110); cam.lookAt(-5000, kd == 'drone' ? 3 : kd == 'parasut' ? 28 : tank ? 9 : 12.6, -5000); cam.updateProjectionMatrix();
