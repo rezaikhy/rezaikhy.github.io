@@ -263,6 +263,10 @@ function over(){running=false;try{document.exitPointerLock()}catch(e){}
 const fwd=()=>V(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
 // jarak titik c ke ruas a→b
 function segHit(a,b,c,r){const ab=b.clone().sub(a),t=cl(c.clone().sub(a).dot(ab)/(ab.lengthSq()||1),0,1);return a.clone().addScaledVector(ab,t).distanceTo(c)<r}
+// titik di dalam gedung? (r>0 = sekitar gedung)
+function inBld(q,r=0){for(const b of bld){const hw=b.w/2+r;if(Math.abs(q.x-b.x)<hw&&Math.abs(q.z-b.z)<hw&&q.y<b.h+r)return true}return false}
+// peluru menabrak gedung: cek titik akhir dan tengah supaya peluru cepat tidak menembus
+const blocked=(a,b)=>inBld(b)||inBld(a.clone().lerp(b,.5));
 function solid(pos,r,vel){for(const b of bld){const dx=pos.x-b.x,dz=pos.z-b.z,hw=b.w/2+r;
  if(Math.abs(dx)<hw&&Math.abs(dz)<hw&&pos.y<b.h+r){const px=hw-Math.abs(dx),pz=hw-Math.abs(dz),py=b.h+r-pos.y;
   if(py<px&&py<pz){pos.y=b.h+r;if(vel.y<0)vel.y=0}else if(px<pz){pos.x=b.x+Math.sign(dx)*hw;vel.x=0}else{pos.z=b.z+Math.sign(dz)*hw;vel.z=0}}}}
@@ -370,12 +374,14 @@ function update(dt){
     if(e.pat===1){e.burst=7;e.cd=0}
     if(e.pat===2){addE('d');addE('d');e.cd=1.5}}}}
  for(const b of S.pb){const a=b.m.position.clone();b.m.position.addScaledVector(b.v,dt);b.l-=dt;
+  if(blocked(a,b.m.position)){b.l=0;fx(b.m.position,1.2,0xbff7ff,.15);continue}
   for(const e of S.en)if(e.hp>0&&segHit(a,b.m.position,center(e),e.r+1)){e.hp-=b.d;e.hit=.06;b.l=0;fx(b.m.position,1.5,0xbff7ff,.2);if(e.hp<=0)kill(e);break}}
  for(const m of S.ms){m.l-=dt;if(!m.tg||m.tg.hp<=0){let bd=1e9;m.tg=null;for(const e of S.en){const d=e.o.position.distanceTo(m.m.position);if(e.hp>0&&d<bd){bd=d;m.tg=e}}}
   const a=m.m.position.clone();if(m.tg&&m.l<3.7)m.v.lerp(center(m.tg).sub(a).normalize().multiplyScalar(320),Math.min(1,dt*3));
   m.m.position.addScaledVector(m.v,dt);m.m.lookAt(m.m.position.clone().add(m.v));if(Math.random()<.5)fx(a,.9,0xdddde6,.35);
   for(const e of S.en)if(e.hp>0&&segHit(a,m.m.position,center(e),e.r+3)){e.hp-=4;e.hit=.08;m.l=0;fx(m.m.position,5,0xff8c42,.35);snd(200,.15,'sawtooth',.04,.4);if(e.hp<=0)kill(e);break}}
  for(const b of S.eb){const a=b.m.position.clone();b.m.position.addScaledVector(b.v,dt);b.l-=dt;
+  if(blocked(a,b.m.position)){b.l=0;fx(b.m.position,1.8,0xff6b8a,.25);continue}
   if(running&&segHit(a,b.m.position,p.pos.clone().add(V(0,p.mode?2:0,0)),p.mode?7:5)){b.l=0;hurt(b.d)}}
  for(const it of S.items){it.l-=dt;it.m.rotation.y+=dt*2;if(it.m.position.y>3)it.m.position.y-=30*dt;
   if(it.m.position.distanceTo(p.pos)<12){it.l=0;p.hp=Math.min(100,p.hp+25);snd(880,.2,'triangle',.05,1.5)}}
@@ -390,7 +396,8 @@ function stepFx(dt){if(!S)return;for(const f of S.fx){f.l-=dt;const a=Math.max(0
 const rc=$('radar').getContext('2d');
 function hud(){const p=S.p;
  $('hp').firstChild.style.width=p.hp+'%';$('hp').firstChild.style.background=p.hp<30?'#ff4d3d':'#46e08a';$('en').firstChild.style.width=p.en+'%';
- $('mode').textContent=p.mode?'Mode robot':'Mode jet';$('mode').style.color=p.mode?'#1fb5a8':'#ffb347';
+ const cover=p.mode&&inBld(p.pos,8);
+ $('mode').textContent=p.mode?(cover?'Mode robot · berlindung di gedung':'Mode robot'):'Mode jet';$('mode').style.color=p.mode?'#1fb5a8':'#ffb347';
  $('score').textContent='Skor '+S.score;$('wave').textContent='Gelombang '+S.wave+' · rekor '+Math.max(best,S.score);
  const B=S.en.find(e=>e.k==='b');$('bossw').hidden=!B;if(B)$('bossb').style.width=B.hp/B.max*100+'%';
  $('ch').className='hud'+(aimE?' lock':'');
