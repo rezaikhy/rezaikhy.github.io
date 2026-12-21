@@ -40,7 +40,15 @@ button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 .touch button{width:74px;height:56px;padding:0;font-size:14px;background:rgba(255,106,61,.55);color:#fff;touch-action:none}
 .touch button[data-a=tf]{background:rgba(31,181,168,.6)}
 .touch button[data-a=up],.touch button[data-a=qb]{background:rgba(63,200,255,.5)}
-@media (pointer:coarse){.touch{display:flex}#hint{display:none}}
+@media (pointer:coarse){.touch{display:flex}#hint{display:none}
+ /* HP: layar game memenuhi layar, tanpa judul; tombol dan HUD lebih kecil */
+ header{display:none}.wrap{padding:0}#stage{height:100dvh;min-height:0;border-radius:0}
+ .touch{right:96px;bottom:10px;gap:5px;max-width:190px}.touch button{width:56px;height:38px;font-size:11px;border-radius:6px;min-height:0}
+ #radar{width:80px;height:80px;right:10px;bottom:10px}.hud{font-size:12px}#hl{width:130px;left:10px;top:8px}.bar{height:7px;margin:2px 0 4px}
+ .ov button{font-size:15px;min-height:38px;padding:6px 18px}.keys{display:none}}
+#stage:fullscreen{height:100%;border-radius:0}
+#rot{display:none;left:0;right:0;top:8px;text-align:center;z-index:5;font-size:13px;opacity:.9}
+@media (pointer:coarse) and (orientation:portrait){#rot{display:block}}
 @media (max-width:640px){.keys{font-size:13px}.card p{font-size:14px}}
 </style></head><body>
 <header><h1>Sayap Baja: Duel Langit</h1><p>Aksi mecha 3D: robot tempur yang berubah jadi jet. Bertahan sampai kapal induk tumbang.</p></header>
@@ -51,6 +59,7 @@ button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 <div class="hud" id="bossw" hidden>Kapal induk<div class="bar"><i id="bossb"></i></div></div>
 <div class="hud" id="banner"></div>
 <div class="hud" id="ch"></div>
+<div class="hud" id="rot">Putar HP ke posisi mendatar</div>
 <canvas class="hud" id="radar" width="120" height="120"></canvas>
 <div class="hud" id="hint"></div>
 <div class="touch" id="touch">
@@ -488,6 +497,8 @@ for(const b of $('touch').children){const a=b.dataset.a;
  for(const ev of['pointerup','pointercancel','pointerleave'])b.addEventListener(ev,()=>{if(a==='fire'||a==='up')touch[a]=0})}
 for(const [id,v] of[['go',false],['go2',true]])$(id).addEventListener('click',()=>{duel=v;try{AC=AC||new AudioContext();AC.resume()}catch(e){AC=null}
  newGame();running=true;paused=false;$('ov').hidden=true;bannerT=0;
+ // HP: layar penuh lalu kunci mendatar (Android); iPhone cukup diputar manual
+ if(matchMedia('(pointer:coarse)').matches&&!document.fullscreenElement&&stage.requestFullscreen)stage.requestFullscreen().then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{});
  try{const r=cv.requestPointerLock();r&&r.catch&&r.catch(()=>{})}catch(e){}});
 
 const start=d=>{if(d&&d.best>best)best=d.best;requestAnimationFrame(loop)};
