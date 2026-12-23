@@ -173,6 +173,11 @@ function rumputan(n, boleh) {
   peta.grup.add(m);
 }
 
+/* pembantu bangunan */
+const dinding = (x0, z0, x1, z1, h, D = '#cbbda0', G = '#8d7d66', T1 = '#4a3f38') => { const w = Math.abs(x1 - x0) + .5, d = Math.abs(z1 - z0) + .5, x = (x0 + x1) / 2, z = (z0 + z1) / 2; di(x, z); B(D, w, h, d, 0, 0, 0); B(G, w + .08, .3, d + .08, 0, 0, 0); B(T1, w + .06, .1, d + .06, 0, h, 0); pejal(x, z, w, d) };
+const gedung = (x, z, w, d, h, c) => { di(x, z); B(c, w, h, d, 0, 0, 0); B('#4d463f', w + .2, .35, d + .2, 0, h, 0); B('#7b7167', w - .8, .1, d - .8, 0, h + .3, 0); for (let u = -w / 2 + 1.1; u < w / 2 - .5; u += 1.7) for (let y = 1; y < h - 1; y += 1.9) for (const s of [-1, 1]) { B('#e0d6c2', 1.06, 1.26, .08, u, y - .08, s * d / 2); B(R() < .25 ? '#e9c777' : '#33434e', .88, 1.1, .12, u, y, s * d / 2) } for (let v = -d / 2 + 1.1; v < d / 2 - .5; v += 1.7) for (let y = 1; y < h - 1; y += 1.9) for (const s of [-1, 1]) { B('#e0d6c2', .08, 1.26, 1.06, s * w / 2, y - .08, v); B(R() < .25 ? '#e9c777' : '#33434e', .12, 1.1, .88, s * w / 2, y, v) } B('#8a8a86', 1.4, .7, 1.1, rr(-1, 1), h + .35, rr(-2, 2)); S(TAB, '#77756f', .7, .9, .7, w * .28, h + .35, d * .2); pejal(x, z, w, d) };
+const trotoar = (a, x, z, w, d) => { a.g.fillStyle = '#4a433c'; a.g.fillRect(x - .12, z - .12, w + .24, d + .24); a.g.fillStyle = '#d0c4ae'; a.g.fillRect(x, z, w, d); a.ubin(x + .12, z + .12, w - .24, d - .24, 1, '#a99c89', '#a1937f'); for (let i = 0; i < w * d / 5; i++) a.noda(x + R() * w, z + R() * d, rr(.4, 1.6), pilih(['#7d705f', '#c2b49c', '#8c7f6d']), .3) };
+
 /* ---------- peta 1: perkemahan pinggir jalan ---------- */
 function petaKemah() {
   peta.lebar = 23; peta.ujung = -62;
@@ -204,7 +209,7 @@ function petaBank() {
   P.trukSwat(-7.2, -4, PI * .72); P.polisi(5.6, -5.2, 1.1); P.polisi(10.6, -10, -.35); P.barikade(1.4, -8.6); P.barikade(-2.8, -9.4, .2); P.kerucut(3.4, -8.7); P.kerucut(-.6, -9); P.beton(-8, -13.4, .05); P.beton(5.2, -14, -.1); P.lampuJalan(-11.6, -17.4); P.lampuJalan(11.8, -17.2, PI);
   P.pot(-7.6, -19.6, 1.1); P.pot(4.8, -19.6, 1.1); P.bangku(-10.4, -19.4, 0); P.pot(-11.4, -22.4); P.kerucut(8.4, -19.4);
   /* gedung bank tanpa atap: x -10..6.6, z -23..-45 */
-  const D = '#cbbda0', G = '#8d7d66', T1 = '#4a3f38', dinding = (x0, z0, x1, z1, h) => { const w = Math.abs(x1 - x0) + .5, d = Math.abs(z1 - z0) + .5, x = (x0 + x1) / 2, z = (z0 + z1) / 2; di(x, z); B(D, w, h, d, 0, 0, 0); B(G, w + .08, .3, d + .08, 0, 0, 0); B(T1, w + .06, .1, d + .06, 0, h, 0); pejal(x, z, w, d) };
+  const D = '#cbbda0', G = '#8d7d66', T1 = '#4a3f38';
   dinding(-10, -23, -3.6, -23, 1.5); dinding(.6, -23, 6.6, -23, 1.5); dinding(-10, -23, -10, -45, 1.9); dinding(6.6, -23, 6.6, -31.6, 1.5); dinding(6.6, -34.8, 6.6, -45, 1.7); dinding(-10, -45, 6.6, -45, 3.1); dinding(-10, -37.6, -4.6, -37.6, 1.5); dinding(-1.9, -37.6, 6.6, -37.6, 1.5);
   for (const x of [-9.4, -6.6, -3.9, .9, 3.6, 6]) { di(x, -22.3); B(G, .85, .3, .85, 0, 0, 0); S(TAB, '#d8ccb2', .6, 2.3, .6, 0, .3, 0); B('#d8ccb2', .85, .25, .85, 0, 2.55, 0); pejal(x, -22.3, .7, .7) }
   di(-6.6, -22.3); B('#d8ccb2', 6.4, .45, .9, 0, 2.8, 0); B(G, 6.6, .14, 1.05, 0, 3.24, 0); stiker('BANK', 2.6, .62, 0, 3.4, 0, -PI / 2, 0, { warna: '#e7b54a' }); stiker('BANK', 1.7, .4, 0, 3.03, .46, 0, 0, { warna: '#6b4a18' }); di(3.5, -22.3); B('#d8ccb2', 6, .45, .9, 0, 2.8, 0); B(G, 6.2, .14, 1.05, 0, 3.24, 0); stiker('SENTRAL', 3.2, .62, 0, 3.4, 0, -PI / 2, 0, { warna: '#e7b54a' });
@@ -220,10 +225,9 @@ function petaBank() {
   di(-3.4, -43.7); for (let i = 0; i < 9; i++) B('#e0b03e', .46, .15, .2, -.5 + i % 3 * .5, .02 + (i / 3 | 0) * .16, 0); ao(-3.4, -43.7, 1.6, .4); for (let i = 0; i < 9; i++) { di(-9.55 + .0, -39.4 - i * .0); } di(1.8, -44.4); for (let i = 0; i < 8; i++) for (let j = 0; j < 3; j++) { B('#8b949b', .82, .68, .4, -3 + i * .86, .1 + j * .7, 0); B('#c8a24a', .1, .1, .06, -3 + i * .86, .4 + j * .7, .22) } pejal(1.8, -44.4, 7, .5); meja(3.6, -40.6, 2.2, 1.1, .9);
   /* gang samping, gedung tetangga, jalan */
   P.tong(11.9, -24.6, '#4d6d4a', PI / 2); P.peti(8, -26.2, 1, .2); P.peti(12, -28, 1.1, .4); P.drum(8.2, -39.4, '#8f4a2c'); P.ban(12, -39.6, 3); P.peti(8.2, -42.6, 1.1, .1); P.pagar(7, -47.5, 8.6, -47.5); P.papan(9.6, -22.6, .4);
-  const gedung = (x, z, w, d, h, c) => { di(x, z); B(c, w, h, d, 0, 0, 0); B('#4d463f', w + .2, .35, d + .2, 0, h, 0); B('#7b7167', w - .8, .1, d - .8, 0, h + .3, 0); for (let u = -w / 2 + 1.1; u < w / 2 - .5; u += 1.7) for (let y = 1; y < h - 1; y += 1.9) for (const s of [-1, 1]) { B('#e0d6c2', 1.06, 1.26, .08, u, y - .08, s * d / 2); B(R() < .25 ? '#e9c777' : '#33434e', .88, 1.1, .12, u, y, s * d / 2) } for (let v = -d / 2 + 1.1; v < d / 2 - .5; v += 1.7) for (let y = 1; y < h - 1; y += 1.9) for (const s of [-1, 1]) { B('#e0d6c2', .08, 1.26, 1.06, s * w / 2, y - .08, v); B(R() < .25 ? '#e9c777' : '#33434e', .12, 1.1, .88, s * w / 2, y, v) } B('#8a8a86', 1.4, .7, 1.1, rr(-1, 1), h + .35, rr(-2, 2)); S(TAB, '#77756f', .7, .9, .7, w * .28, h + .35, d * .2); pejal(x, z, w, d) };
   gedung(17.4, -25, 7, 9, 5.2, '#a2694c'); gedung(17.6, -38, 7.4, 12, 6.4, '#8d8574'); gedung(-17.6, -28, 8, 12, 5.6, '#9c7a56'); gedung(-17.6, -42, 8, 11, 6.8, '#7e8a87'); gedung(-9, -58, 12, 8, 5, '#a2694c'); gedung(5, -59, 13, 9, 6, '#8d8574'); gedung(20, -58, 13, 9, 5, '#9c7a56'); gedung(-25, -58, 13, 9, 6, '#8d8574'); gedung(-26, -36, 7, 18, 7, '#7b6a5a'); gedung(26, -32, 7, 20, 7, '#7b6a5a');
   for (const x of [-20, -15.4, 15, 20, 25, -25]) P.pohon(x, rr(-19.6, -18.6), 1); for (let x = -26; x < 28; x += 5) P.pohon(x, 8 + rr(0, 2), .9);
-  lukisTanah(false, a => { a.aspal([[-30, 12], [30, 12], [30, -80], [-30, -80]], '#6d6660', 520); const jalan = (x, z, w, d) => { a.g.fillStyle = '#4a433c'; a.g.fillRect(x - .12, z - .12, w + .24, d + .24); a.g.fillStyle = '#d0c4ae'; a.g.fillRect(x, z, w, d); a.ubin(x + .12, z + .12, w - .24, d - .24, 1, '#a99c89', '#a1937f'); for (let i = 0; i < w * d / 5; i++) a.noda(x + R() * w, z + R() * d, rr(.4, 1.6), pilih(['#7d705f', '#c2b49c', '#8c7f6d']), .3) };
+  lukisTanah(false, a => { a.aspal([[-30, 12], [30, 12], [30, -80], [-30, -80]], '#6d6660', 520); const jalan = (...q) => trotoar(a, ...q);
     jalan(-30, -23.2, 37, 7); jalan(13, -52, 17, 35.6); jalan(-30, -52, 20, 29); jalan(-10.4, -47.2, 17.6, 25); jalan(-30, -80, 60, 26); jalan(-30, 5.6, 60, 6);
     a.ubin(-9.8, -37.5, 16.3, 14.4, .9, '#cfc4b0', '#b3a48c'); a.ubin(-9.8, -44.8, 16.3, 7, .7, '#8f959a', '#7e858b'); a.g.fillStyle = '#7f2c2a'; a.g.fillRect(-3, -31.6, 3, 9); a.g.strokeStyle = '#d6a94a'; a.g.lineWidth = .1; a.g.strokeRect(-2.8, -31.4, 2.6, 8.6); for (let i = 0; i < 24; i++) a.noda(rr(-3, 0), rr(-31, -23), .8, '#4d1816', .25);
     for (let x = -30; x < 30; x += 3) if (Math.abs(x + 1.5) > 4) a.garis(x, -10.6, x + 1.8, -10.6, .18); for (let i = 0; i < 7; i++) a.garis(-4.3 + i * .95, -15.9, -4.3 + i * .95, -11.4, .5); for (let i = 0; i < 7; i++) a.garis(-4.3 + i * .95, -6.6, -4.3 + i * .95, -2.8, .5); a.garis(-30, -16, 30, -16, .1, '#d39a34'); a.garis(8.6, -36.4, 8.6, -29.6, .14, '#d39a34'); a.garis(12.4, -36.4, 12.4, -29.6, .14, '#d39a34'); for (let i = 0; i < 26; i++) { a.g.save(); a.g.translate(rr(-6, 9), rr(-43, -30)); a.g.rotate(R() * 6); a.g.fillStyle = '#8fae6e'; a.g.fillRect(0, 0, .26, .13); a.g.restore() } });
@@ -362,7 +366,7 @@ class Tokoh {
 /* bangun satu peta; hasilnya data awal tokoh + benda pejal */
 function bangunPeta(n) {
   benih = 11 + n; peta = { grup: new T.Group(), pejal: [], ao: [], lampu: [], potong: {}, bangun: true };
-  const data = [petaKemah, petaBank][n](); peta.bangun = false;
+  const data = [petaKemah, petaBank, ...PETA_BARU][n](); peta.bangun = false;
   for (const k in peta.potong) { wadah = peta.potong[k]; const m = new T.Mesh(jadi(), M_DUNIA); m.castShadow = m.receiveShadow = true; peta.grup.add(m) } peta.potong = null;
   return Object.assign(peta, data);
 }
