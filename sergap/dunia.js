@@ -174,7 +174,7 @@ function rumputan(n, boleh) {
 }
 
 /* pembantu bangunan */
-const dinding = (x0, z0, x1, z1, h, D = '#cbbda0', G = '#8d7d66', T1 = '#4a3f38') => { const w = Math.abs(x1 - x0) + .5, d = Math.abs(z1 - z0) + .5, x = (x0 + x1) / 2, z = (z0 + z1) / 2; di(x, z); B(D, w, h, d, 0, 0, 0); B(G, w + .08, .3, d + .08, 0, 0, 0); B(T1, w + .06, .1, d + .06, 0, h, 0); pejal(x, z, w, d) };
+const dinding = (x0, z0, x1, z1, h, D = '#cbbda0', G = '#8d7d66', T1 = '#4a3f38') => { peta.ruas.push([x0, z0, x1, z1, h, D, G, T1]) }; /* dibangun di halang.js */
 const gedung = (x, z, w, d, h, c) => { di(x, z); B(c, w, h, d, 0, 0, 0); B('#4d463f', w + .2, .35, d + .2, 0, h, 0); B('#7b7167', w - .8, .1, d - .8, 0, h + .3, 0); for (let u = -w / 2 + 1.1; u < w / 2 - .5; u += 1.7) for (let y = 1; y < h - 1; y += 1.9) for (const s of [-1, 1]) { B('#e0d6c2', 1.06, 1.26, .08, u, y - .08, s * d / 2); B(R() < .25 ? '#e9c777' : '#33434e', .88, 1.1, .12, u, y, s * d / 2) } for (let v = -d / 2 + 1.1; v < d / 2 - .5; v += 1.7) for (let y = 1; y < h - 1; y += 1.9) for (const s of [-1, 1]) { B('#e0d6c2', .08, 1.26, 1.06, s * w / 2, y - .08, v); B(R() < .25 ? '#e9c777' : '#33434e', .12, 1.1, .88, s * w / 2, y, v) } B('#8a8a86', 1.4, .7, 1.1, rr(-1, 1), h + .35, rr(-2, 2)); S(TAB, '#77756f', .7, .9, .7, w * .28, h + .35, d * .2); pejal(x, z, w, d) };
 const trotoar = (a, x, z, w, d) => { a.g.fillStyle = '#4a433c'; a.g.fillRect(x - .12, z - .12, w + .24, d + .24); a.g.fillStyle = '#d0c4ae'; a.g.fillRect(x, z, w, d); a.ubin(x + .12, z + .12, w - .24, d - .24, 1, '#a99c89', '#a1937f'); for (let i = 0; i < w * d / 5; i++) a.noda(x + R() * w, z + R() * d, rr(.4, 1.6), pilih(['#7d705f', '#c2b49c', '#8c7f6d']), .3) };
 
@@ -186,6 +186,7 @@ function petaKemah() {
   for (const z of [-14, -17, -20.3]) { P.pembatas(-9.8, z, PI / 2); P.pembatas(9.8, z, PI / 2) }
   P.karavan(7.6, -24.5, -.32); P.tenda(-8, -25, 1, .35); P.peti(-3.9, -17.6, 1.1, .3); P.peti(-4.9, -18.5, .85, -.2); P.drum(-3, -18.4); P.ban(4.2, -17, 3); P.peti(5.3, -17.4, 1, .5); P.drum(9.4, -13.4, '#8f4a2c'); P.tong(-9, -13, '#41646e', .1); P.ban(-9.8, -15.6, 2); P.ban(8.6, -15.9, 1);
   P.papan(2.6, -13.6, .3); P.ban(-3.4, -14.2, 1); P.batu(3.5, -20.8, .5); P.pembatas(-4.6, -11.9, 0); P.pembatas(4.8, -22.2, 0); P.kerucut(2.8, -11.4); P.semak(-3.6, -23.4, .9); P.semak(3.7, -26.4, .9); P.batu(-3.3, -26.8, .8); P.pagar(-11.4, -30.5, -3.6, -30.5); P.pagar(3.4, -30.5, 11.4, -30.5); P.drum(3.1, -29); P.drum(3.8, -28.5, '#8f4a2c'); P.peti(-3.8, -29.2, 1, .1); P.peti(-3.7, -29.2, .7, .5, 1);
+  sekat(0, -30.5, 6); sekat(-6.6, -21, 3.4); sekat(6.4, -42, 3.4); sekat(-6, -53.4, 3.6);
   P.apiUnggun(.3, -37.5); P.tenda(-8, -38, 1.1, .75, '#b9935c'); P.tenda(8, -36.8, .95, -.6, '#cdb07c'); P.peti(3.4, -40.5, 1.1, .3); P.papan(-2.5, -35, .7); P.papan(1.9, -34.4, -.6); P.batu(-3.6, -41.5, 1.3); P.alat(4.4, -34.2); P.tong(-9.6, -32.6, '#41646e'); P.peti(-4.4, -34.4, .9, .5); P.beton(1, -44, .1);
   P.kontainer(7.4, -45.2, '#4c7f95', .12); P.kontainer(-7.7, -46.5, '#a4552f', -.1); P.ban(3.2, -46.8, 4); P.peti(-3.2, -48.4, 1.15, .2); P.drum(-2.2, -49.1, '#5a7038'); P.peti(3.9, -51.4, 1, -.3); P.drum(-7.6, -50.6);
   P.karavan(-1.2, -58.2, .08); P.tenda(8, -56, 1, -.3, '#7f8455'); P.tong(-8.6, -55.5, '#6d7440', .3); P.ban(3.8, -57.6, 2); P.semak(3, -59.5); P.pagar(-11.4, -61.4, 11.4, -61.4, 1.7);
@@ -365,8 +366,8 @@ class Tokoh {
 
 /* bangun satu peta; hasilnya data awal tokoh + benda pejal */
 function bangunPeta(n) {
-  benih = 11 + n; peta = { grup: new T.Group(), pejal: [], ao: [], lampu: [], potong: {}, bangun: true };
-  const data = [petaKemah, petaBank, ...PETA_BARU][n](); peta.bangun = false;
+  benih = 11 + n; peta = { grup: new T.Group(), pejal: [], ruas: [], halang: [], ao: [], lampu: [], potong: {}, bangun: true };
+  const data = [petaKemah, petaBank, ...PETA_BARU][n](); bangunDinding(); peta.bangun = false; bangunHalang();
   for (const k in peta.potong) { wadah = peta.potong[k]; const m = new T.Mesh(jadi(), M_DUNIA); m.castShadow = m.receiveShadow = true; peta.grup.add(m) } peta.potong = null;
   return Object.assign(peta, data);
 }
