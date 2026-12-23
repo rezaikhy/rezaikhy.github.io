@@ -3,36 +3,71 @@
 <title>Game Center</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Tiga game 3D yang langsung dimainkan di browser HP atau laptop: Sergap, Komando Terakhir, dan Sayap Baja.">
-<meta name="theme-color" content="#171a1c">
+<meta name="theme-color" content="#0d0f10">
 <meta property="og:title" content="Game Center"><meta property="og:description" content="Tiga game 3D, langsung main di browser.">
 <meta property="og:image" content="https://rezaikhy.github.io/game/sergap.jpg">
 <link rel="icon" href="../komando-terakhir/icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;800&display=swap">
 <style>
-:root{color-scheme:dark}
+:root{color-scheme:dark;--tepi:max(20px,4vw,env(safe-area-inset-left));--rak:138px}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#171a1c;color:#f3f1ea;font:500 19px/1.4 "Saira Condensed","Arial Narrow",system-ui,sans-serif}
-header,main{max-width:1240px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
-header{padding-block:28px 18px}
+html,body{height:100%;margin:0;overflow:hidden;background:#0d0f10;color:#fff;font:500 21px/1.35 "Saira Condensed","Arial Narrow",system-ui,sans-serif}
 h1,h2,p{margin:0}
-h1{font-size:clamp(42px,7vw,68px);font-weight:800;line-height:1}
-header p{color:#c3c6c4;margin-top:6px}
-main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;padding-bottom:40px}
-a{display:flex;flex-direction:column;background:#23282b;color:inherit;text-decoration:none;border-radius:8px;overflow:hidden}
-a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.isi{display:flex;flex-direction:column;flex:1;gap:8px;padding:16px}
-h2{font-size:32px;font-weight:800;line-height:1.05}
-.info{color:#b4b9b7;font-size:17px}
-.main{margin-top:auto;padding:11px;border-radius:5px;background:var(--w);color:#14171a;font-weight:800;font-size:21px;line-height:1.2;text-align:center}
-a:hover .main{filter:brightness(1.12)}
+h1{position:fixed;z-index:2;left:var(--tepi);top:max(16px,env(safe-area-inset-top));font-size:24px;font-weight:800;line-height:1.2;text-shadow:0 1px 6px #000a;pointer-events:none}
+#layar{display:flex;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#layar::-webkit-scrollbar,#rak::-webkit-scrollbar{display:none}
+section{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+section::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0d0f10 6%,#0d0f10b8 32%,transparent 62%),linear-gradient(90deg,#0d0f1099,transparent 55%)}
+.isi{position:absolute;z-index:1;left:var(--tepi);right:var(--tepi);bottom:calc(var(--rak) + 22px + env(safe-area-inset-bottom));max-width:520px;opacity:0;transform:translateY(18px);transition:opacity .35s,transform .35s}
+.pilih .isi{opacity:1;transform:none}
+h2{font-size:clamp(52px,8vw,96px);font-weight:800;line-height:.95;text-wrap:balance}
+.isi p{margin-top:10px}
+.info{color:#cfd3d1;font-size:18px}
+.main{display:inline-block;margin-top:16px;padding:10px 44px;border-radius:6px;background:var(--w);color:#101314;font-weight:800;font-size:25px;line-height:1.3;text-decoration:none}
+.main:hover{filter:brightness(1.12)}
+.main:focus-visible,#rak button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#rak{position:fixed;z-index:2;left:0;right:0;bottom:env(safe-area-inset-bottom);height:var(--rak);display:flex;align-items:center;gap:14px;padding-inline:var(--tepi);overflow-x:auto;scrollbar-width:none}
+#rak button{flex:0 0 auto;width:148px;padding:0;border:0;border-radius:6px;overflow:hidden;background:#23282b;color:inherit;cursor:pointer;opacity:.6;transition:width .25s,opacity .25s,box-shadow .25s}
+#rak img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+#rak button[aria-current=true]{width:186px;opacity:1;box-shadow:0 0 0 3px var(--w)}
+@media(max-width:600px){:root{--rak:104px}#rak{gap:10px}#rak button{width:94px}#rak button[aria-current=true]{width:128px}.main{display:block;text-align:center}}
+@media(max-height:480px){:root{--rak:82px}h2{font-size:42px}.isi{max-width:58%;bottom:calc(var(--rak) + 8px)}.isi p{margin-top:4px;font-size:17px;line-height:1.25}.main{display:inline-block;margin-top:8px;padding:6px 34px;font-size:20px}#rak button{width:84px}#rak button[aria-current=true]{width:108px}}
+@media(orientation:portrait){video{height:64%}section::after{background:linear-gradient(0deg,#0d0f10 36%,#0d0f10b0 50%,transparent 70%)}}
+@media(prefers-reduced-motion:reduce){.isi,#rak button{transition:none}}
 </style></head><body>
-<header><h1>Game Center</h1><p>Pilih game, langsung main di browser. Tidak perlu memasang apa pun.</p></header>
-<main>
-<a href="../sergap/" style="--w:#ffb52a"><img src="sergap.jpg" width="960" height="540" alt="Truk SWAT dan mobil polisi memblokir jalan">
-<div class="isi"><h2>Sergap</h2><p>Susun regu SWAT 1 sampai 6 orang, bebaskan sandera, dan gagalkan perampokan di 12 lokasi.</p><p class="info">Strategi regu. HP tegak atau mendatar.</p><span class="main">Main</span></div></a>
-<a href="../komando-terakhir/" style="--w:#ff7a5c"><img src="komando-terakhir.jpg" width="960" height="540" alt="Prajurit dan tank menembaki zombi di taman kota">
-<div class="isi"><h2>Komando Terakhir</h2><p>Pimpin pasukan modern melawan zombi, hadapi tentara musuh, atau bertahan dari gelombang serangan.</p><p class="info">Aksi dan strategi. Putar HP mendatar.</p><span class="main">Main</span></div></a>
-<a href="../sayap-baja/" style="--w:#35cfc1"><img src="sayap-baja.jpg" width="960" height="540" alt="Robot tempur berdiri di tengah kota saat senja">
-<div class="isi"><h2>Sayap Baja</h2><p>Kemudikan robot tempur yang bisa berubah jadi jet, lalu tumbangkan kapal induk musuh.</p><p class="info">Aksi mecha. Putar HP mendatar.</p><span class="main">Main</span></div></a>
-</main></body></html>
+<h1>Game Center</h1>
+<main id="layar">
+<section style="--w:#ffb52a"><video src="sergap.mp4" poster="sergap.jpg" muted loop playsinline preload="none" aria-label="Cuplikan Sergap"></video>
+<div class="isi"><h2>Sergap</h2><p>Susun regu SWAT, bebaskan sandera, dan gagalkan perampokan di 12 lokasi.</p><p class="info">Strategi regu. HP tegak atau mendatar.</p><a class="main" href="../sergap/" aria-label="Main Sergap">Main</a></div></section>
+<section style="--w:#ff7a5c"><video src="komando-terakhir.mp4" poster="komando-terakhir.jpg" muted loop playsinline preload="none" aria-label="Cuplikan Komando Terakhir"></video>
+<div class="isi"><h2>Komando Terakhir</h2><p>Pimpin pasukan modern melawan zombi, tentara musuh, dan gelombang serangan.</p><p class="info">Aksi dan strategi. Putar HP mendatar.</p><a class="main" href="../komando-terakhir/" aria-label="Main Komando Terakhir">Main</a></div></section>
+<section style="--w:#35cfc1"><video src="sayap-baja.mp4" poster="sayap-baja.jpg" muted loop playsinline preload="none" aria-label="Cuplikan Sayap Baja"></video>
+<div class="isi"><h2>Sayap Baja</h2><p>Kemudikan robot tempur yang bisa berubah jadi jet, lalu tumbangkan kapal induk musuh.</p><p class="info">Aksi mecha. Putar HP mendatar.</p><a class="main" href="../sayap-baja/" aria-label="Main Sayap Baja">Main</a></div></section>
+</main>
+<nav id="rak" aria-label="Pilih game"></nav>
+<script>
+const layar = document.getElementById('layar'), rak = document.getElementById('rak'), game = [...layar.children];
+const diam = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let kini = -1;
+// kartu kecil dibuat dari section, jadi game baru cukup menambah satu section
+const kartu = game.map((g, i) => {
+  const b = document.createElement('button'), im = new Image();
+  im.src = g.querySelector('video').poster; im.alt = g.querySelector('h2').textContent;
+  b.style.setProperty('--w', g.style.getPropertyValue('--w')); b.append(im); b.onclick = () => buka(i); rak.append(b); return b;
+});
+function buka(i) { layar.scrollTo({ left: Math.max(0, Math.min(game.length - 1, i)) * layar.clientWidth, behavior: diam ? 'auto' : 'smooth' }) }
+function pilih() {
+  const i = Math.round(layar.scrollLeft / layar.clientWidth); if (i == kini) return; kini = i;
+  game.forEach((g, n) => { const v = g.querySelector('video'); g.classList.toggle('pilih', n == i); kartu[n].setAttribute('aria-current', n == i); if (n != i) v.pause(); else if (!diam) v.play().catch(() => { }) });
+  const k = kartu[i]; rak.scrollTo({ left: k.offsetLeft - (rak.clientWidth - k.offsetWidth) / 2, behavior: diam ? 'auto' : 'smooth' });
+}
+layar.addEventListener('scroll', pilih, { passive: true });
+addEventListener('resize', () => layar.scrollTo({ left: kini * layar.clientWidth, behavior: 'instant' }));
+addEventListener('pageshow', e => { if (e.persisted) { kini = -1; pilih() } });
+addEventListener('keydown', e => { const a = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (a) { e.preventDefault(); buka(kini + a) } else if (e.key == 'Enter' && e.target == document.body) game[kini].querySelector('.main').click() });
+// roda mouse: satu putaran = satu game
+let jeda = 0;
+addEventListener('wheel', e => { if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; e.preventDefault(); if (e.timeStamp < jeda || Math.abs(e.deltaY) < 8) return; jeda = e.timeStamp + 550; buka(kini + Math.sign(e.deltaY)) }, { passive: false });
+pilih();
+</script></body></html>
