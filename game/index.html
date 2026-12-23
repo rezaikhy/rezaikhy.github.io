@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Game Center</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Tiga game 3D yang langsung dimainkan di browser HP atau laptop: Sergap, Komando Terakhir, dan Sayap Baja.">
+<meta name="theme-color" content="#171a1c">
+<meta property="og:title" content="Game Center"><meta property="og:description" content="Tiga game 3D, langsung main di browser.">
+<meta property="og:image" content="https://rezaikhy.github.io/game/sergap.jpg">
+<link rel="icon" href="../komando-terakhir/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;800&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#171a1c;color:#f3f1ea;font:500 19px/1.4 "Saira Condensed","Arial Narrow",system-ui,sans-serif}
+header,main{max-width:1240px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+header{padding-block:28px 18px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(42px,7vw,68px);font-weight:800;line-height:1}
+header p{color:#c3c6c4;margin-top:6px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;padding-bottom:40px}
+a{display:flex;flex-direction:column;background:#23282b;color:inherit;text-decoration:none;border-radius:8px;overflow:hidden}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.isi{display:flex;flex-direction:column;flex:1;gap:8px;padding:16px}
+h2{font-size:32px;font-weight:800;line-height:1.05}
+.info{color:#b4b9b7;font-size:17px}
+.main{margin-top:auto;padding:11px;border-radius:5px;background:var(--w);color:#14171a;font-weight:800;font-size:21px;line-height:1.2;text-align:center}
+a:hover .main{filter:brightness(1.12)}
+</style></head><body>
+<header><h1>Game Center</h1><p>Pilih game, langsung main di browser. Tidak perlu memasang apa pun.</p></header>
+<main>
+<a href="../sergap/" style="--w:#ffb52a"><img src="sergap.jpg" width="960" height="540" alt="Truk SWAT dan mobil polisi memblokir jalan">
+<div class="isi"><h2>Sergap</h2><p>Susun regu SWAT 1 sampai 6 orang, bebaskan sandera, dan gagalkan perampokan di 12 lokasi.</p><p class="info">Strategi regu. HP tegak atau mendatar.</p><span class="main">Main</span></div></a>
+<a href="../komando-terakhir/" style="--w:#ff7a5c"><img src="komando-terakhir.jpg" width="960" height="540" alt="Prajurit dan tank menembaki zombi di taman kota">
+<div class="isi"><h2>Komando Terakhir</h2><p>Pimpin pasukan modern melawan zombi, hadapi tentara musuh, atau bertahan dari gelombang serangan.</p><p class="info">Aksi dan strategi. Putar HP mendatar.</p><span class="main">Main</span></div></a>
+<a href="../sayap-baja/" style="--w:#35cfc1"><img src="sayap-baja.jpg" width="960" height="540" alt="Robot tempur berdiri di tengah kota saat senja">
+<div class="isi"><h2>Sayap Baja</h2><p>Kemudikan robot tempur yang bisa berubah jadi jet, lalu tumbangkan kapal induk musuh.</p><p class="info">Aksi mecha. Putar HP mendatar.</p><span class="main">Main</span></div></a>
+</main></body></html>
