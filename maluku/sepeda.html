@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Turun Gunung: Sepeda Gunung Ambon</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="description" content="Balap sepeda gunung dari puncak Ambon sampai pantai, dengan panorama Teluk Ambon.">
+<meta name="theme-color" content="#14302a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Lilita+One&family=Saira+Condensed:wght@600;800&display=swap">
+<link rel="stylesheet" href="gaya.css?v=5">
+</head><body style="--w:#ffcf3f">
+<canvas id="c" aria-label="Jalur sepeda gunung di Ambon"></canvas>
+<div id="hud" hidden>
+  <div id="papan"><div id="skor" role="img" aria-label="Posisi 1 dari 4"><b id="sA">1</b></div><div id="ket"><small id="jam">0:00.0</small><span id="nB">0 km/jam</span></div></div>
+  <div id="rute" aria-hidden="true"></div>
+  <div id="energi" aria-hidden="true"><i></i></div>
+  <button id="bJeda" class="kecil" aria-label="Jeda">II</button>
+  <div id="kabar" role="status"></div>
+  <div id="sentuh"><button data-t="gas">Gas</button><button data-t="rem">Rem</button><button data-t="trik" id="tTrik">Trik</button><button data-t="lompat" class="besar">Lompat</button></div>
+</div>
+<div id="analog" hidden><i></i></div>
+<div id="menu" class="layar"><div class="isi">
+  <h1>Turun <br>Gunung</h1>
+  <p>Balap sepeda dari puncak Ambon sampai pantai. Masuk dua besar untuk membuka jalur berikutnya.</p>
+  <div id="lawan"></div>
+  <div class="baris"><button id="bCara" class="polos">Cara main</button><button id="bSuara" class="polos">Suara: hidup</button><a class="polos" href="../game/">Game Center</a></div>
+</div></div>
+<div id="cara" class="layar" hidden><div class="kotak">
+  <h2>Cara main</h2>
+  <dl>
+    <dt>Belok, rem</dt><dd><kbd>A</kbd> <kbd>D</kbd> atau panah, <kbd>S</kbd> untuk rem. Sepeda mengayuh sendiri. HP: geser jari di kiri.</dd>
+    <dt>Lompat</dt><dd><kbd>J</kbd> atau Spasi, untuk melewati batang kayu.</dd>
+    <dt>Gas</dt><dd>Tahan <kbd>K</kbd> atau <kbd>Shift</kbd> selama tenaga masih ada.</dd>
+    <dt>Tenaga</dt><dd>Ambil buah pala dan selesaikan trik.</dd>
+  </dl>
+  <h3>Trik (<kbd>L</kbd> saat di udara)</h3>
+  <dl>
+    <dt>Tanpa arah</dt><dd>Lepas tangan</dd><dt>Atas, bawah</dt><dd>Salto belakang</dd><dt>Kiri, kanan</dt><dd>Putaran 360</dd><dt>Awas</dt><dd>Mendarat sebelum trik selesai berarti jatuh.</dd>
+  </dl><button id="bTutup" class="utama">Mengerti</button></div></div>
+<div id="jeda" class="layar" hidden><div class="kotak"><h2>Jeda</h2><button id="bLanjut" class="utama">Lanjutkan</button><button id="bUlang">Ulangi</button><button class="kemenu">Menu utama</button></div></div>
+<div id="usai" class="layar" hidden><div class="kotak"><h2 id="uJudul"></h2><p id="uSkor"></p><p id="uIsi"></p><button id="bBerikut" class="utama">Jalur berikutnya</button><button id="bLagi">Ulangi jalur</button><button class="kemenu">Menu utama</button></div></div>
+<script src="three.min.js"></script><script src="alam.js?v=5"></script><script src="lukis.js?v=5"></script><script>
+// tulisan gapura digambar di kanvas, jadi tunggu hurufnya dulu (paling lama 1,5 detik)
+Promise.race([document.fonts.load('40px "Lilita One"'), new Promise(r => setTimeout(r, 1500))]).catch(() => { }).then(() => { for (const f of ['jalur.js?v=1', 'sepeda.js?v=1']) { const s = document.createElement('script'); s.src = f; s.async = false; document.body.append(s) } });
+</script>
+</body></html>

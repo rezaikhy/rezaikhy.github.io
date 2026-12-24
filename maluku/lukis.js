@@ -49,13 +49,13 @@ function tajuk(gumpal, padat = 26, L = 1.5) { // gumpal: [x, y, z, r]
     for (const [e, f] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { V2.set((e * Math.cos(s) - f * Math.sin(s)) * l / 2, (e * Math.sin(s) + f * Math.cos(s)) * l / 2, 0).applyQuaternion(q); p.push(px + V2.x, py + V2.y, pz + V2.z); n.push(V1.x, V1.y, V1.z); u.push(e * .5 + .5, f * .5 + .5); { const t = V1.dot(M) + T0 + V2.dot(M) * .55; t < .1 ? w.copy(gelap).lerp(tengah, jep((t + .6) / .7, 0, 1)) : w.copy(tengah).lerp(terang, jep((t - .1) / .7, 0, 1)) } c.push(w.r, w.g, w.b) } id.push(b, b + 1, b + 2, b, b + 2, b + 3) }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(n, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(u, 2)); g.setAttribute('color', new T.Float32BufferAttribute(c, 3)); g.setIndex(id); return g;
 }
-function pohonBesar(adegan, titik) { // putaran kecil saja: sisi terang sudah dilukis menghadap matahari
-  titik = titik.map(([x, z, s, p]) => [x, z, s, Math.sin(p * 3) * .45]);
+let kayuBesar; function pohonBesar(adegan, titik) { // putaran kecil saja: sisi terang sudah dilukis menghadap matahari
+  titik = titik.map(([x, z, s, p, y]) => [x, z, s, Math.sin(p * 3) * .45, y]); if (kayuBesar) { tebar(adegan, kayuBesar[0], titik, BAHAN); tebar(adegan, kayuBesar[1], titik, bahanDaun); return }
   const G = [[0, 6, 0, 2.1], [-2.3, 5.2, .3, 1.7], [2.4, 5.4, .2, 1.8], [-1.3, 7.2, -.2, 1.6], [1.4, 7.4, .1, 1.7], [.3, 4.9, 1.6, 1.3], [-3.9, 4.7, -.2, 1.25], [4.1, 4.8, 0, 1.3], [-3.1, 6.4, -.3, 1.2], [3.4, 6.6, -.3, 1.25], [.1, 8.4, 0, 1.2], [-1.6, 4.5, 1.2, .9], [1.9, 4.5, 1.1, .95]], b = new Rakit(false), dahan = (a, c, R, r) => { const u = new T.Vector3(...a), v = new T.Vector3(...c), q = v.clone().sub(u), e = new T.Euler().setFromQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 1, 0), q.clone().normalize()), 'YXZ'), m = u.add(v).multiplyScalar(.5); b.pasang(tabung(r, R, q.length(), 9), '#6b4630', m.x, m.y, m.z, e.x, e.y, e.z) };
   dahan([0, -.1, 0], [.1, 1.9, 0], .5, .33); dahan([.1, 1.8, 0], [-.3, 3.8, 0], .33, .22); dahan([-.2, 3, 0], [-3.2, 4.8, .1], .2, .08); dahan([0, 2.6, 0], [3.3, 5, .1], .22, .08); dahan([-.3, 3.5, 0], [.3, 5.8, 0], .19, .08); for (const [x, z] of [[.4, .3], [-.42, .22], [.1, -.4]]) dahan([x, -.1, z], [x * .2, .8, z * .2], .13, .1);
-  for (const [x, y, z, r] of G) b.pasang(new T.IcosahedronGeometry(r * .82, 1), '#1d5232', x, y, z, 0, 0, 0, 1, .8, 1); tebar(adegan, b.bentuk(), titik, BAHAN); tebar(adegan, tajuk(G, 34, 1.35), titik, bahanDaun);
+  for (const [x, y, z, r] of G) b.pasang(new T.IcosahedronGeometry(r * .82, 1), '#1d5232', x, y, z, 0, 0, 0, 1, .8, 1); kayuBesar = [b.bentuk(), tajuk(G, 34, 1.35)]; tebar(adegan, kayuBesar[0], titik, BAHAN); tebar(adegan, kayuBesar[1], titik, bahanDaun);
 }
-function semak(adegan, titik) { tebar(adegan, tajuk([[0, .45, 0, .6], [.7, .35, .1, .45], [-.7, .38, 0, .5]], 13, .75), titik, bahanDaun, false) }
+let bentukSemak; function semak(adegan, titik) { bentukSemak ??= tajuk([[0, .45, 0, .6], [.7, .35, .1, .45], [-.7, .38, 0, .5]], 13, .75); tebar(adegan, bentukSemak, titik, bahanDaun, false) }
 
 /* ---------- lapangan: peta teduh, lukisan tanah, helai rumput ---------- */
 function teduhPohon(daftar) { // daftar: [x, z, jari-jari]
@@ -110,6 +110,7 @@ const petaWajah = {}; function bahanWajah(j) {
 }
 const petaNomor = {}; function bahanNomor(n, warna) { return petaNomor[n + warna] ??= (() => { const [k, x] = kanvas(128, 128); x.font = '110px "Lilita One",Impact,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = warna; x.fillText(n, 64, 70); return anime({ map: petaK(k), transparent: true, polygonOffset: true, polygonOffsetFactor: -2 }) })() }
 function rambutAnak(r, gaya, warna, H) {
+  if (gaya < 0) return; // gundul, untuk di bawah helm
   const c = new T.Vector3(0, KY + .14 * KS, -.004), Y = new T.Vector3(0, 1, 0), M = new T.Matrix4(), q = new T.Quaternion(), taruh = (g, d, R, arah, s = [1, 1, 1], w = warna) => { q.setFromUnitVectors(Y, arah.clone().normalize()); r.tempel(g, w, 2, M.compose(c.clone().addScaledVector(d, R), q, new T.Vector3(...s))) }, v = (x, y, z) => new T.Vector3(x, y, z);
   const g = new T.SphereGeometry(1, 22, 16), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), batas = z > .2 ? .34 + .1 * z : z > -.35 ? .02 : -.42, k = y < batas ? .86 : 1; P.setXYZ(i, x * .133 * KS * k, y * .137 * KS * k, z * .138 * KS * k) } g.computeVertexNormals(); r.tempel(g, warna, 2, M.makeTranslation(c.x, c.y, c.z));
   if (!H) return; const R = .128 * KS;
@@ -144,7 +145,7 @@ class Orang {
       r.tempel(new T.SphereGeometry(1, 9, 7), kulit, 2, M.compose(new T.Vector3(s * .124 * KS, KY + .098 * KS, -.006), new T.Quaternion(), new T.Vector3(.014, .032, .022)));
       if (!H) r.tempel(new T.SphereGeometry(1, 6, 5), '#24140f', 2, M.compose(new T.Vector3(s * .043 * KS, KY + .1 * KS, .121 * KS), new T.Quaternion(), new T.Vector3(.012, .019, .008)));
     }
-    rambutAnak(r, rambut, ['#2b1b18', '#1d1413', '#33201a', '#241614'][rambut % 4], H);
+    rambutAnak(r, rambut, ['#2b1b18', '#1d1413', '#33201a', '#241614'][(rambut + 4) % 4], H);
     const bentuk = this.bentuk = r.jadi(); this.tulang = tulang; g.updateMatrixWorld(true); this.balik = tulang.map(b => b.matrixWorld.clone().invert());
     if (H) { const rangka = new T.Skeleton(tulang, this.balik.map(m => m.clone())); for (const b of [BAHAN_TOKOH, TINTA]) { const m = new T.SkinnedMesh(bentuk, b); m.bind(rangka, new T.Matrix4()); m.frustumCulled = false; m.castShadow = m.receiveShadow = b == BAHAN_TOKOH; g.add(m) }
       const N = 12, P = [], U = [], I = [], A = 1.02; for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) { const y = .2 - j / N * .2, [a, b, z] = jariKepala(y), t = (i / N * 2 - 1) * A; P.push(Math.sin(t) * a * KS * 1.012, y * KS, z * KS + Math.cos(t) * b * KS * 1.012); U.push(i / N, 1 - j / N); if (i < N && j < N) { const q = j * (N + 1) + i; I.push(q, q + N + 1, q + 1, q + 1, q + N + 1, q + N + 2) } } const w = new T.BufferGeometry(); w.setAttribute('position', new T.Float32BufferAttribute(P, 3)); w.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); w.setIndex(I); w.computeVertexNormals(); this.wajah = new T.Mesh(w, bahanWajah('biasa')); S.kepala.add(this.wajah);
