@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Baku Tanding: Basket Ambon</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="description" content="Basket 3 lawan 3 di GOR Ambon, dari tembakan tiga angka sampai dunk.">
+<meta name="theme-color" content="#14302a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Lilita+One&family=Saira+Condensed:wght@600;800&display=swap">
+<link rel="stylesheet" href="gaya.css?v=4">
+</head><body style="--w:#ffcf3f">
+<canvas id="c" aria-label="Lapangan basket di GOR Ambon"></canvas>
+<div id="hud" hidden>
+  <div id="papan"><div id="skor" role="img" aria-label="0 - 0"><b id="sA">0</b><b id="sB">0</b></div><div id="ket"><small id="jam">1:15</small><span>Galala, <span id="nB">Halong</span></span></div></div>
+  <div id="balon" hidden aria-hidden="true"><b>Oper!</b></div>
+  <button id="bJeda" class="kecil" aria-label="Jeda">II</button>
+  <div id="kabar" role="status"></div>
+  <button id="ulang" hidden>Tayangan ulang. Ketuk untuk lewati</button>
+  <div id="daya" class="basket" hidden><i></i></div>
+  <div id="sentuh"><button data-t="lari">Lari</button><button data-t="oper" id="tOper">Oper</button><button data-t="gocek" id="tGocek">Trik</button><button data-t="tembak" id="tTembak" class="besar">Tembak</button></div>
+</div>
+<div id="analog" hidden><i></i></div>
+<div id="menu" class="layar"><div class="isi">
+  <h1>Baku <br>Tanding</h1>
+  <p>Basket 3 lawan 3 di GOR Ambon. Kalahkan tiga negeri untuk jadi juara.</p>
+  <div id="lawan"></div>
+  <div class="baris"><button id="bCara" class="polos">Cara main</button><button id="bSuara" class="polos">Suara: hidup</button><a class="polos" href="../game/">Game Center</a></div>
+</div></div>
+<div id="cara" class="layar" hidden><div class="kotak">
+  <h2>Cara main</h2>
+  <dl>
+    <dt>Gerak, lari</dt><dd>WASD atau panah, tahan <kbd>Shift</kbd>. HP: geser jari di kiri.</dd>
+    <dt>Tembak</dt><dd>Tahan <kbd>J</kbd>, lepas saat garis masuk bagian hijau.</dd>
+    <dt>Layup, dunk</dt><dd><kbd>J</kbd> di dekat ring. Sambil lari dan jalannya kosong: dunk.</dd>
+    <dt>Oper</dt><dd><kbd>K</kbd>, ke teman di arah gerak.</dd>
+    <dt>Bertahan</dt><dd><kbd>J</kbd> lompat memblok atau rebound, <kbd>L</kbd> merebut bola, <kbd>K</kbd> ganti pemain.</dd>
+    <dt>Di HP</dt><dd><kbd>J</kbd> = Tembak, <kbd>K</kbd> = Oper, <kbd>L</kbd> = Trik.</dd>
+  </dl>
+  <h3>Trik (<kbd>L</kbd> saat membawa bola)</h3>
+  <dl>
+    <dt>Ke arah ring</dt><dd>Crossover</dd><dt>Atas, bawah</dt><dd>Lewat belakang badan</dd><dt>Menjauhi ring</dt><dd>Mundur selangkah</dd><dt>Sambil lari</dt><dd>Putaran</dd>
+  </dl><button id="bTutup" class="utama">Mengerti</button></div></div>
+<div id="jeda" class="layar" hidden><div class="kotak"><h2>Jeda</h2><button id="bLanjut" class="utama">Lanjutkan</button><button id="bUlang">Ulangi</button><button class="kemenu">Menu utama</button></div></div>
+<div id="usai" class="layar" hidden><div class="kotak"><h2 id="uJudul"></h2><p id="uSkor"></p><p id="uIsi"></p><button id="bBerikut" class="utama">Lawan berikutnya</button><button id="bLagi">Main lagi</button><button class="kemenu">Menu utama</button></div></div>
+<script src="three.min.js"></script><script src="alam.js?v=4"></script><script src="lukis.js?v=4"></script><script>
+// tulisan spanduk digambar di kanvas, jadi tunggu hurufnya dulu (paling lama 1,5 detik)
+Promise.race([document.fonts.load('40px "Lilita One"'), new Promise(r => setTimeout(r, 1500))]).catch(() => { }).then(() => { for (const f of ['gor.js?v=1', 'basket.js?v=1']) { const s = document.createElement('script'); s.src = f; s.async = false; document.body.append(s) } });
+</script>
+</body></html>
