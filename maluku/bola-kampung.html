@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Bola Kampung</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="description" content="Sepak bola kampung 4 lawan 4 tanpa alas kaki di lapangan tepi Teluk Ambon.">
+<meta name="theme-color" content="#14363c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Saira+Condensed:wght@600;800&display=swap">
+<link rel="stylesheet" href="gaya.css?v=1">
+</head><body style="--w:#ffcf3f">
+<canvas id="c" aria-label="Lapangan bola tepi Teluk Ambon"></canvas>
+<div id="hud" hidden>
+  <div id="papan"><span class="tim"><i id="wA"></i><b id="nA">Galala</b></span><strong id="skor">0 - 0</strong><span class="tim"><b id="nB">Suli</b><i id="wB"></i></span><small id="jam">0'</small></div>
+  <button id="bJeda" class="kecil" aria-label="Jeda">II</button>
+  <div id="kabar" role="status"></div>
+  <div id="daya" hidden><i></i></div>
+  <div id="sentuh"><button data-t="lari">Lari</button><button data-t="oper" id="tOper">Oper</button><button data-t="tembak" id="tTembak" class="besar">Tembak</button></div>
+</div>
+<div id="analog" hidden><i></i></div>
+<div id="menu" class="layar"><div class="isi">
+  <h1>Bola <br>Kampung</h1>
+  <p>4 lawan 4, kaki kosong, di tepi Teluk Ambon. Kalahkan tiga negeri untuk jadi juara.</p>
+  <div id="lawan"></div>
+  <div class="baris"><button id="bCara" class="polos">Cara main</button><button id="bSuara" class="polos">Suara: hidup</button><a class="polos" href="../game/">Game Center</a></div>
+</div></div>
+<div id="cara" class="layar" hidden><div class="kotak">
+  <h2>Cara main</h2>
+  <dl>
+    <dt>Gerak</dt><dd>WASD atau panah. HP: geser jari di sisi kiri.</dd>
+    <dt>Tembak</dt><dd>Tahan <kbd>J</kbd> atau <kbd>Spasi</kbd>, lalu lepas. Terlalu lama, bola melambung ke atas gawang.</dd>
+    <dt>Oper</dt><dd><kbd>K</kbd>, ke teman di arah lari Anda.</dd>
+    <dt>Tekel</dt><dd>Tombol Tembak saat lawan membawa bola.</dd>
+    <dt>Ganti pemain</dt><dd>Tombol Oper saat lawan membawa bola.</dd>
+    <dt>Lari</dt><dd>Tahan <kbd>Shift</kbd>. Tenaga bisa habis.</dd>
+  </dl><button id="bTutup" class="utama">Mengerti</button></div></div>
+<div id="jeda" class="layar" hidden><div class="kotak"><h2>Jeda</h2><button id="bLanjut" class="utama">Lanjutkan</button><button id="bUlang">Ulangi</button><button class="kemenu">Menu utama</button></div></div>
+<div id="usai" class="layar" hidden><div class="kotak"><h2 id="uJudul"></h2><p id="uSkor"></p><p id="uIsi"></p><button id="bBerikut" class="utama">Lawan berikutnya</button><button id="bLagi">Main lagi</button><button class="kemenu">Menu utama</button></div></div>
+<script src="three.min.js"></script><script src="alam.js?v=1"></script><script src="bola-kampung.js?v=1"></script>
+</body></html>
