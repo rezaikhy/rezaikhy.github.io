@@ -24,7 +24,7 @@ button:disabled{cursor:default;filter:none}
 #lawan button:disabled{opacity:.6}
 #lawan span:last-child{flex:none;font-size:17px}
 .baris{display:flex;flex-wrap:wrap;gap:8px}.polos{background:#123b43c0!important;font-size:17px!important}
-.kotak{margin:auto;width:min(430px,100%);background:#0f343bf2;border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.kotak{margin:auto;width:min(500px,100%);background:#0f343b;border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px}
 .kotak p{font-size:21px}
 dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:18px}dt{color:var(--w);font-weight:800}dd{margin:0}
 kbd{font:inherit;background:#1d4a52;border-radius:4px;padding:0 6px}
@@ -37,10 +37,12 @@ kbd{font:inherit;background:#1d4a52;border-radius:4px;padding:0 6px}
 #kabar.ada{opacity:1}#kabar.kecil{font-size:clamp(26px,4.5vw,42px);color:#fff}
 #daya{position:fixed;z-index:2;width:78px;height:10px;margin:-5px 0 0 -39px;left:0;top:0;border-radius:5px;background:#0009;padding:2px;pointer-events:none}
 #daya i{display:block;height:100%;border-radius:3px;width:0}
-#sentuh{display:none;position:fixed;z-index:3;right:var(--r);bottom:var(--b);width:214px;height:176px}
+#sentuh{display:none;position:fixed;z-index:3;right:var(--r);bottom:var(--b);width:220px;height:200px}
 #sentuh button{position:absolute;width:78px;height:78px;border-radius:50%;padding:0;background:#0f343bb8;touch-action:none;font-size:18px}
 #sentuh .besar{width:98px;height:98px;right:0;bottom:0;background:var(--w);color:#17282b;font-size:21px}
-#sentuh [data-t=oper]{right:110px;bottom:4px}#sentuh [data-t=lari]{right:62px;top:0}
+#sentuh [data-t=oper]{right:110px;bottom:4px}#sentuh [data-t=gocek]{right:88px;bottom:88px}#sentuh [data-t=lari]{right:2px;bottom:110px}#sentuh button:disabled{opacity:.4}
+#ulang{position:fixed;z-index:4;left:50%;bottom:var(--b);transform:translateX(-50%);background:#0f343be0;white-space:nowrap}
+h3{margin:4px 0 0;font:800 23px/1.1 "Saira Condensed",sans-serif}
 @media(pointer:coarse){#sentuh{display:block}}
 #analog{position:fixed;z-index:3;width:116px;height:116px;margin:-58px 0 0 -58px;border-radius:50%;background:#0f343b80;pointer-events:none}
 #analog i{position:absolute;left:31px;top:31px;width:54px;height:54px;border-radius:50%;background:#ffffffd0}
